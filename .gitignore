@@ -1,0 +1,7 @@
+# 绝对不要把本地 API Key 上传到公开 GitHub 仓库！
+.env
+__pycache__/
+*.pyc
+docs/photo_preview.png
+docs/preview_*.png
+*.log

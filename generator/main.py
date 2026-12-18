@@ -1,0 +1,100 @@
+"""Main entry point for Kindle AI Canvas generator."""
+
+import argparse
+import os
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+# Allow running directly via `python generator/main.py`
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+
+def _load_dotenv_file(env_path: Path) -> None:
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = val
+
+
+_load_dotenv_file(ROOT_DIR / ".env")
+
+from generator.ai_client import AIClient
+from generator.eink_render import save_kindle_png
+from generator.scenes import SCENES, pick_scene_by_time
+from generator.weather import fetch_weather
+
+SCENE_OUTPUT_FILENAMES = {
+    "art_frame": "art.png",
+    "dashboard": "dashboard.png",
+    "literary_clock": "clock.png",
+}
+
+
+def get_local_now() -> datetime:
+    offset_hours = int(os.getenv("TZ_OFFSET_HOURS", "8"))
+    tz = timezone(timedelta(hours=offset_hours))
+    return datetime.now(tz)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate 600x800 E-Ink PNG(s) for Kindle 8.")
+    parser.add_argument(
+        "--scene",
+        default=(os.getenv("SCENE") or "auto").strip() or "auto",
+        choices=["auto", *SCENES.keys()],
+        help="Primary scene to render into display.png (default: auto based on time of day)",
+    )
+    parser.add_argument(
+        "--all-scenes",
+        action="store_true",
+        help="Also generate art.png, dashboard.png, clock.png alongside display.png so Kindle can switch scenes anytime",
+    )
+    parser.add_argument(
+        "--city",
+        default=(os.getenv("CITY") or "上海").strip() or "上海",
+        help="City name for live weather",
+    )
+    parser.add_argument(
+        "--output",
+        default=str(ROOT_DIR / "docs" / "display.png"),
+        help="Primary output PNG path (default: docs/display.png)",
+    )
+    args = parser.parse_args()
+
+    now = get_local_now()
+    primary_scene = pick_scene_by_time(now) if args.scene == "auto" else args.scene
+    out_path = Path(args.output)
+    out_dir = out_path.parent
+
+    print(f"[Kindle AI Canvas] Time={now.strftime('%Y-%m-%d %H:%M')} | City={args.city} | Primary={primary_scene}")
+    weather = fetch_weather(args.city)
+    ai = AIClient()
+
+    if args.all_scenes:
+        rendered_images = {}
+        for name, render_fn in SCENES.items():
+            img = render_fn(now, weather, ai)
+            rendered_images[name] = img
+            fname = SCENE_OUTPUT_FILENAMES.get(name, f"{name}.png")
+            saved = save_kindle_png(img, out_dir / fname)
+            print(f"[Kindle AI Canvas] Saved {name} -> {saved}")
+        saved_primary = save_kindle_png(rendered_images[primary_scene], out_path)
+        print(f"[Kindle AI Canvas] Saved primary ({primary_scene}) -> {saved_primary}")
+    else:
+        img = SCENES[primary_scene](now, weather, ai)
+        saved = save_kindle_png(img, out_path)
+        print(f"[Kindle AI Canvas] Saved 600x800 grayscale PNG -> {saved}")
+
+
+if __name__ == "__main__":
+    main()

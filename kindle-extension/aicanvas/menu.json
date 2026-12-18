@@ -1,0 +1,167 @@
+{
+    "items": [
+        {
+            "name": "AI Canvas",
+            "priority": -1,
+            "items": [
+                {
+                    "name": "Refresh Once (Test)",
+                    "priority": 1,
+                    "action": "sh bin/aicanvas.sh",
+                    "params": "once",
+                    "exitmenu": true
+                },
+                {
+                    "name": "Start Auto Refresh (Plugged-in)",
+                    "priority": 2,
+                    "action": "sh bin/aicanvas.sh",
+                    "params": "start",
+                    "exitmenu": true
+                },
+                {
+                    "name": "Start Battery Saver (RTC Sleep)",
+                    "priority": 3,
+                    "action": "sh bin/aicanvas.sh",
+                    "params": "start_battery",
+                    "exitmenu": true
+                },
+                {
+                    "name": "Stop Auto Refresh",
+                    "priority": 4,
+                    "action": "sh bin/aicanvas.sh",
+                    "params": "stop",
+                    "exitmenu": false
+                },
+                {
+                    "name": "Switch Source (GitHub / Local / Custom)",
+                    "priority": 5,
+                    "items": [
+                        {
+                            "name": "Use GitHub Cloud (GitHub Pages)",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_source github",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Use Local PC (LAN)",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_source local",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Use Custom URL",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_source custom",
+                            "exitmenu": false
+                        }
+                    ]
+                },
+                {
+                    "name": "Switch Scene (Art / Dashboard / Clock)",
+                    "priority": 6,
+                    "items": [
+                        {
+                            "name": "Auto by Time (display.png)",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_scene display.png",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "AI Art Frame (art.png)",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_scene art.png",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "AI Dashboard (dashboard.png)",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_scene dashboard.png",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Literary Clock (clock.png)",
+                            "priority": 4,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_scene clock.png",
+                            "exitmenu": false
+                        }
+                    ]
+                },
+                {
+                    "name": "Switch Interval (Minutes)",
+                    "priority": 7,
+                    "items": [
+                        {
+                            "name": "Every 5 Minutes",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 5",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Every 15 Minutes",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 15",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Every 30 Minutes",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 30",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Every 60 Minutes",
+                            "priority": 4,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 60",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Every 120 Minutes",
+                            "priority": 5,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 120",
+                            "exitmenu": false
+                        }
+                    ]
+                },
+                {
+                    "name": "Config Portal (Edit URL on Kindle/Phone)",
+                    "priority": 8,
+                    "items": [
+                        {
+                            "name": "Start Web Config & Open Browser",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "web_start",
+                            "exitmenu": true
+                        },
+                        {
+                            "name": "Stop Web Config Server",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "web_stop",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Show Current Config & Status",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "status",
+                            "exitmenu": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

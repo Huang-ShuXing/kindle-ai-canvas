@@ -1,0 +1,22 @@
+# ==========================================================
+# Kindle AI Canvas 配置文件（以后可在 Kindle 菜单/网页直接修改）
+# ==========================================================
+
+# 当前图片来源：local | github | custom
+SOURCE=local
+
+# 当前画面文件：display.png (自动时段) | art.png | dashboard.png | clock.png
+SCENE_FILE=display.png
+
+# 自动刷新间隔（分钟）
+INTERVAL_MINUTES=60
+
+# 本地电脑局域网地址（结尾不要带 /）
+LOCAL_BASE_URL=http://192.168.0.103:8000
+
+# GitHub Pages 配置（用于 SOURCE=github，自动拼成 https://用户名.github.io/仓库名/画面）
+GITHUB_USER=your_github_username
+GITHUB_REPO=kindle-ai-canvas
+
+# 自定义完整图片链接（用于 SOURCE=custom）
+CUSTOM_URL=https://example.com/display.png
