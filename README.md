@@ -1,54 +1,34 @@
-# Kindle AI Canvas（专为 Kindle 8 / 600×800 定制）
+# Kindle 8 AI 万能墨水屏画布（AI 天气早报 · 实时画框 · 机内网页配置）
 
-一套**前后端解耦、模块化可扩展**的 Kindle AI 墨水屏画框与智能看板系统：
-- **Kindle 端**（`kindle-extension/aicanvas`）：一次性装入 KUAL，以后不管云端加什么新玩法，Kindle 端完全不用改！
-- **云端/电脑端**（`generator/`）：内置 **AI 每日看板**、**AI 实时艺术画框**、**AI 文学时钟** 3 套场景，支持按时间段自动切换，随时可扩充新玩法。
+把一台闲置的 **Kindle 第 8 代（`600×800` / 固件 `5.16.2.1.1`）** 改造成一台**脱离电脑、0 元云端 24 小时自动更新、支持手机/机内网页改配置**的 AI 墨水屏艺术画框与《今日墨报》新闻看板！
 
 ---
 
-## 1. 快速在本地跑通（3 分钟看到第一张图上屏！）
+## 📚 完整保姆级教程目录
 
-### 步骤 A：电脑生成第一张 600×800 墨水屏图
-```bash
-pip install -r requirements.txt
-# 复制 .env.example 为 .env 并填入你的 CITY 和 AI_API_KEY（不填也能先跑演示模式）
-python generator/main.py --scene art_frame
+按顺序阅读下面 4 篇专题文档，从零到完全体一步步照做即可（所有真实踩过的坑都已标注避雷）：
+
+1. **[第 1 篇：Kindle 8（5.16.2.1.1）离线越狱与 KUAL 安装保姆级指南](guides/01-kindle-jailbreak.md)**  
+   *涵盖 `armel` 软浮点版本避坑、`LanguageBreak` 离线越狱、防弹窗静音文件、`Universal Hotfix` + `PEKI` 装 KUAL、40 秒硬重启自救法。*
+2. **[第 2 篇：给 Kindle 装上「万能画布」与手机/机内网页配置后台](guides/02-kindle-web-control.md)**  
+   *涵盖前后端解耦架构、KUAL 秒切源与玩法、静态 ARM `busybox` 搭建 8888 网页配置后台、0 白屏/0 卡死省电方案。*
+3. **[第 3 篇：0 元 GitHub 云端部署 — 关掉电脑也能 24 小时自动换天气与 AI 热点早报](guides/03-github-cloud-auto.md)**  
+   *涵盖免费 GitHub Actions + GitHub Pages 自动部署、免费 Gemini（`AQ.` 新版 Key）+ 免费 FLUX 组合、Cloudflare Pages 加速、自有 Linux 云服务器一键部署与场景扩展指南。*
+4. **[番外篇：Kindle 8 AI 墨水屏艺术工坊（照片美化 / AI 看图配台词 / AI 风格重绘）](guides/04-ai-photo-studio.md)**  
+   *涵盖 6 大墨水屏大师滤镜 × 6 套海报模板、AI 看图写王家卫台词、8 大流派 AI 风格重绘、一句话 AI 绘图与批量相册转换。*
+
+---
+
+## ⚡ 项目目录一览
+
+```text
+kindle-ai-canvas/
+├── guides/                        # 4 篇完整中文保姆级教程文档
+├── kindle-extension/aicanvas/     # Kindle 端 KUAL 插件 + 内置 8888 网页后台
+├── generator/                     # 模块化 AI 内容引擎（天气 / 热点新闻 / 艺术画框 / 文学时钟）
+├── .github/workflows/             # GitHub Actions 每小时免费云端定时任务
+├── docs/                          # GitHub Pages 托管目录（自动输出 display/art/dashboard/clock.png）
+├── convert_photo.py               # 照片转 600×800 墨水屏艺术 PNG 引擎
+├── local_server.py                # 本地测试服务器 + /studio AI 艺术工坊网页
+└── deploy_vps.sh                  # 自有 Linux 云服务器（阿里云/腾讯云）一键部署脚本
 ```
-生成的图片在 `docs/display.png`。
-
-### 步骤 B：启动本地局域网测试服务
-```bash
-python local_server.py
-```
-终端会打印出类似 `http://192.168.1.88:8000/display.png` 的局域网链接。
-
-### 步骤 C：把插件拷进你的 Kindle 8
-1. 连上电脑，把本项目的 `kindle-extension/aicanvas` 整个文件夹复制到 Kindle 根目录的 `extensions/` 下面（路径应为 `Kindle根目录/extensions/aicanvas/`）。
-2. 用记事本打开 `extensions/aicanvas/config.txt`，把 `IMAGE_URL=` 改成上一步的局域网链接（或部署好 GitHub Pages 后的固定链接）。
-3. 安全弹出拔线，打开 Kindle 的 Wi-Fi。
-4. 点开书库里的 **KUAL** $\rightarrow$ **AI Canvas** $\rightarrow$ 先点 **`1. Refresh Once (Test)`** 立即体验！
-5. 测试成功后：
-   - 插着电源常亮用：点 **`2. Start Auto Refresh (Plugged-in)`**
-   - 离线省电续航用：点 **`3. Start Battery Saver (RTC Sleep)`**
-   - 想恢复正常看书：长按电源键重启 Kindle 即可回到正常阅读界面！
-
----
-
-## 2. 零成本上云（电脑关机也每小时自动换画！）
-
-1. 在 GitHub 新建一个公开仓库，把本项目推送上去。
-2. 进入仓库 **Settings $\rightarrow$ Pages**，Source 选 **Deploy from a branch**，分支选 `main`，目录选 **`/docs`**，保存后即可得到固定图片地址：
-   `https://你的用户名.github.io/你的仓库名/display.png`
-3. 进入仓库 **Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions**，添加以下 Secrets：
-   - `CITY`：你的城市（如 `北京` / `上海`）
-   - `AI_API_KEY`：硅基流动（SiliconFlow）或其他 OpenAI 兼容平台的 Key
-   - *(可选)* `AI_BASE_URL`、`AI_TEXT_MODEL`、`AI_IMAGE_MODEL`、`ART_STYLE`
-4. 把 Kindle 里 `extensions/aicanvas/config.txt` 的 `IMAGE_URL` 改成你的 GitHub Pages 图片链接，以后电脑关机也能全天候自动更新！
-
----
-
-## 3. 以后怎么加更多好玩的新玩法？
-
-只需两步：
-1. 在 `generator/scenes/` 下新建一个 Python 文件（如 `comic.py`、`countdown.py`），返回一张 `600×800` 的 `PIL.Image`；
-2. 在 `generator/scenes/__init__.py` 的 `SCENES` 字典里注册一行名字即可！
