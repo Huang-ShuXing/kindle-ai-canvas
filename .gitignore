@@ -4,4 +4,6 @@ __pycache__/
 *.pyc
 docs/photo_preview.png
 docs/preview_*.png
+docs/style_*.png
+docs/styles_preview.html
 *.log
