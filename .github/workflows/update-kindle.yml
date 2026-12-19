@@ -2,8 +2,10 @@ name: Update Kindle AI Weather & Hot News
 
 on:
   schedule:
-    # 每小时整点自动运行一次（电脑关机也全天候自动更新！）
-    - cron: "0 * * * *"
+    # 白天高频 + 夜间静默（严格控制在 Cloudflare Pages 免费 500 次/月额度内）：
+    # UTC 23, 0-12, 14 = 北京时间 07:00~20:00 每小时一次 + 22:00 晚间一次（共 15 次/天 ≈ 450 次/月）
+    # 北京时间 23:00~次日 06:59（含夜间 1-5 点）完全不更新
+    - cron: "0 0-12,14,23 * * *"
   workflow_dispatch:
     inputs:
       scene:
