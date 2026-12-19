@@ -166,9 +166,17 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     sub_cards_html = "\n".join(
         f"""
         <div class="mini-card">
-          <div class="m-name">{esc(idx.name)}</div>
+          <div class="m-top">
+            <span class="m-name">{esc(idx.name)}</span>
+            <div class="m-spark">
+              {_svg_sparkline(idx.intraday, ref_price=idx.prev_close, width=68.0, height=22.0, stroke_w=1.8, dot_r=2.2, fill_color='#e3e3e3')}
+            </div>
+          </div>
           <div class="m-val">{idx.price:,.2f}</div>
-          <div class="m-bot">{_fmt_pct_pill(idx.change_pct, 'pct-sm')}</div>
+          <div class="m-bot">
+            {_fmt_pct_pill(idx.change_pct, 'pct-sm')}
+            <span class="m-pts">{'+' if idx.change >= 0 else ''}{idx.change:.2f}</span>
+          </div>
         </div>
         """
         for idx in snap.sub_indices[:3]
@@ -255,33 +263,40 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     padding: 9px 14px 10px 14px;
   }}
 
-  /* 1. Top Hero Row (136px) */
+  /* 1. Top Hero Row (132px) */
   .hero-grid {{
     display: grid;
     grid-template-columns: 1.06fr 1.18fr;
     gap: 10px;
-    height: 136px;
+    height: 132px;
     flex-shrink: 0;
   }}
   .sh-card {{
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: 10px 14px 11px 14px;
   }}
   .kicker {{
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    color: #555;
+    font-size: 13px;
+    font-weight: 900;
+    color: #111;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+  }}
+  .kicker-code {{
+    font-size: 11px;
+    font-weight: 700;
+    color: #666;
+    letter-spacing: 0.6px;
   }}
   .sh-val {{
-    font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
-    font-size: 46px;
-    font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -1px;
+    font-size: 42px;
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -1.2px;
+    font-variant-numeric: tabular-nums;
     color: #0b0b0b;
   }}
   .sh-bot {{
@@ -289,11 +304,14 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     align-items: center;
     justify-content: space-between;
     gap: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #dedede;
   }}
   .sh-pts {{
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 800;
     color: #333;
+    font-variant-numeric: tabular-nums;
   }}
 
   .spark-card {{
@@ -305,14 +323,15 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #222;
+    font-size: 12px;
+    font-weight: 900;
+    color: #111;
   }}
   .sp-range {{
     font-size: 11px;
     font-weight: 700;
     color: #555;
+    font-variant-numeric: tabular-nums;
   }}
   .sp-wrap {{ margin: 1px 0; }}
   .sp-bot {{
@@ -321,39 +340,64 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     align-items: center;
     border-top: 1px solid #bdbdbd;
     padding-top: 5px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     color: #111;
   }}
 
-  /* 2. Broad Indices 3-Column Row (76px) */
+  /* 2. Broad Indices 3-Column Row (84px) */
   .idx-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 9px;
-    height: 76px;
+    height: 84px;
     flex-shrink: 0;
   }}
   .mini-card {{
     background: #ffffff;
     border: 2px solid #111;
     border-radius: 10px;
-    padding: 6px 11px;
+    padding: 7px 10px 8px 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }}
+  .m-top {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }}
   .m-name {{
-    font-size: 12px;
-    font-weight: 800;
-    color: #444;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #222;
+    white-space: nowrap;
+  }}
+  .m-spark {{
+    width: 68px;
+    height: 22px;
+    flex-shrink: 0;
   }}
   .m-val {{
-    font-family: Georgia, "Liberation Serif", serif;
     font-size: 21px;
-    font-weight: 700;
-    line-height: 1.05;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
     color: #0b0b0b;
+  }}
+  .m-bot {{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }}
+  .m-pts {{
+    font-size: 11px;
+    font-weight: 700;
+    color: #555;
+    font-variant-numeric: tabular-nums;
   }}
 
   /* High-Contrast E-Ink Up/Down Badges */
@@ -607,11 +651,11 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   <main class="page">
     <section class="hero-grid">
       <div class="card sh-card">
-        <div class="kicker"><span>A-SHARE · 上证指数</span><span>000001</span></div>
+        <div class="kicker"><span>● 上证指数</span><span class="kicker-code">SH 000001</span></div>
         <div class="sh-val">{sh.price:,.2f}</div>
         <div class="sh-bot">
           {_fmt_pct_pill(sh.change_pct)}
-          <span class="sh-pts">{delta_sign}{sh.change:.2f}</span>
+          <span class="sh-pts">{delta_sign}{sh.change:.2f} 点</span>
         </div>
       </div>
 

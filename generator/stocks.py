@@ -256,10 +256,12 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
         print(f"[Stock WARN] Tencent Finance fetch failed: {exc}")
 
     if "sh000001" in quotes:
-        # Fetch intraday minute charts for SH index + all 6 watchlist stocks in parallel (~0.2s)
-        chart_targets = ["sh000001"] + [sym for sym in watch_syms if sym in quotes]
+        # Fetch intraday minute charts for all 4 major indices + all 6 watchlist stocks in parallel (~0.25s)
+        chart_targets = [sym for sym, _ in CORE_INDICES if sym in quotes] + [
+            sym for sym in watch_syms if sym in quotes
+        ]
         intraday_map: dict[str, list[float]] = {}
-        with ThreadPoolExecutor(max_workers=7) as pool:
+        with ThreadPoolExecutor(max_workers=10) as pool:
             futs = {sym: pool.submit(_fetch_intraday_minutes, sym) for sym in chart_targets}
             for sym, fut in futs.items():
                 try:
@@ -282,6 +284,7 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
             if sym in quotes:
                 item = quotes[sym]
                 item.name = label
+                item.intraday = intraday_map.get(sym, [])
                 sub_indices.append(item)
 
         watchlist: list[QuoteItem] = []
@@ -324,9 +327,9 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
     return AShareSnapshot(
         sh_index=fallback_sh,
         sub_indices=[
-            QuoteItem("sz399001", "399001", "深证成指", 10722.55, 10813.00, -90.45, -0.84, 0, 0, 7300.0),
-            QuoteItem("sz399006", "399006", "创业板指", 2338.39, 2366.50, -28.11, -1.19),
-            QuoteItem("sh000688", "000688", "科创50", 1343.90, 1340.15, 3.75, 0.28),
+            QuoteItem("sz399001", "399001", "深证成指", 10722.55, 10813.00, -90.45, -0.84, 0, 0, 7300.0, intraday=[10810, 10790, 10770, 10740, 10722]),
+            QuoteItem("sz399006", "399006", "创业板指", 2338.39, 2366.50, -28.11, -1.19, intraday=[2365, 2358, 2345, 2340, 2338]),
+            QuoteItem("sh000688", "000688", "科创50", 1343.90, 1340.15, 3.75, 0.28, intraday=[1339, 1341, 1346, 1342, 1344]),
         ],
         watchlist=[
             QuoteItem("sz002594", "002594", "比亚迪", 74.45, 74.59, -0.14, -0.19, turnover_yi=13.2, intraday=[75.1, 74.8, 74.6, 74.9, 74.5, 74.45]),
