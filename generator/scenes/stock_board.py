@@ -1,8 +1,8 @@
 """Scene 5 / Deck Page 5 (Style C Pro — China A-Share Market Dashboard):
 - Dedicated 40px white top safe-zone for Kindle's native status bar
-- Top Bento Row: Shanghai Composite Hero Card + Light-Gray 20-Day SVG Sparkline & Turnover Card
+- Top Bento Row: Shanghai Composite Hero Card + Light-Gray Intraday Trend & Turnover Card
 - 3-Column Broad Indices Row: SZSE Component / ChiNext / STAR 50
-- Center Card: 6-Stock Customizable A-Share Watchlist + Hot Sector ETF Wind Vane
+- Center Card: 6-Stock Customizable A-Share Watchlist WITH per-stock Intraday Sparkline SVG + Sector ETFs
 - Bottom Card: Gemini AI Concise A-Share Market Commentary
 """
 
@@ -40,43 +40,56 @@ def _fmt_pct_pill(pct: float, extra_cls: str = "") -> str:
     return f'<span class="pct pct-flat {extra_cls}">• 0.00%</span>'
 
 
-def _svg_sparkline(values: list[float]) -> str:
+def _svg_sparkline(
+    values: list[float],
+    ref_price: float = 0.0,
+    width: float = 240.0,
+    height: float = 58.0,
+    stroke_w: float = 2.3,
+    dot_r: float = 3.4,
+    fill_color: str = "#d2d2d2",
+) -> str:
     if len(values) < 2:
+        mid = height / 2.0
         return (
-            '<svg width="100%" height="58" viewBox="0 0 240 58" xmlns="http://www.w3.org/2000/svg">'
-            '<line x1="4" y1="29" x2="236" y2="29" stroke="#555" stroke-width="2" stroke-dasharray="4 4"/>'
+            f'<svg width="100%" height="{height:.0f}" viewBox="0 0 {width:.0f} {height:.0f}" '
+            f'xmlns="http://www.w3.org/2000/svg">'
+            f'<line x1="4" y1="{mid:.1f}" x2="{width - 4:.1f}" y2="{mid:.1f}" '
+            f'stroke="#888" stroke-width="1.4" stroke-dasharray="3 3"/>'
             "</svg>"
         )
 
-    w, h = 240.0, 58.0
-    pad_x, pad_top, pad_bot = 6.0, 7.0, 7.0
-    vmin, vmax = min(values), max(values)
-    span = max(vmax - vmin, 1e-6)
-    step = (w - 2 * pad_x) / max(len(values) - 1, 1)
+    pad_x = 4.0
+    pad_y = 5.0
+    all_vals = list(values)
+    if ref_price > 0:
+        all_vals.append(ref_price)
+    vmin, vmax = min(all_vals), max(all_vals)
+    span = max(vmax - vmin, max(vmax * 0.002, 1e-6))
+    step = (width - 2 * pad_x) / max(len(values) - 1, 1)
 
-    pts = []
-    for i, v in enumerate(values):
-        x = pad_x + i * step
-        y = pad_top + (vmax - v) / span * (h - pad_top - pad_bot)
-        pts.append((x, y))
+    def y_of(v: float) -> float:
+        return pad_y + (vmax - v) / span * (height - 2 * pad_y)
 
+    pts = [(pad_x + i * step, y_of(v)) for i, v in enumerate(values)]
     poly_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
     area_pts = (
-        f"{pts[0][0]:.1f},{h - pad_bot:.1f} "
+        f"{pts[0][0]:.1f},{height - pad_y:.1f} "
         + poly_pts
-        + f" {pts[-1][0]:.1f},{h - pad_bot:.1f}"
+        + f" {pts[-1][0]:.1f},{height - pad_y:.1f}"
     )
     lx, ly = pts[-1]
-    mid_y = (pad_top + (h - pad_bot)) / 2.0
+    base_y = y_of(ref_price) if ref_price > 0 else height / 2.0
 
     return (
-        f'<svg width="100%" height="58" viewBox="0 0 240 58" xmlns="http://www.w3.org/2000/svg">'
-        f'<line x1="{pad_x}" y1="{mid_y:.1f}" x2="{w - pad_x}" y2="{mid_y:.1f}" '
-        f'stroke="#a8a8a8" stroke-width="1" stroke-dasharray="3 3"/>'
-        f'<polygon points="{area_pts}" fill="#d2d2d2" opacity="0.65"/>'
-        f'<polyline points="{poly_pts}" fill="none" stroke="#111111" stroke-width="2.4" '
+        f'<svg width="100%" height="{height:.0f}" viewBox="0 0 {width:.0f} {height:.0f}" '
+        f'xmlns="http://www.w3.org/2000/svg">'
+        f'<polygon points="{area_pts}" fill="{fill_color}" opacity="0.65"/>'
+        f'<line x1="{pad_x:.1f}" y1="{base_y:.1f}" x2="{width - pad_x:.1f}" y2="{base_y:.1f}" '
+        f'stroke="#8e8e8e" stroke-width="1.1" stroke-dasharray="3 2.5"/>'
+        f'<polyline points="{poly_pts}" fill="none" stroke="#111111" stroke-width="{stroke_w:.1f}" '
         f'stroke-linejoin="round" stroke-linecap="round"/>'
-        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="3.6" fill="#111111"/>'
+        f'<circle cx="{lx:.1f}" cy="{ly:.1f}" r="{dot_r:.1f}" fill="#111111"/>'
         f"</svg>"
     )
 
@@ -100,9 +113,9 @@ def _compose_market_note(ai: AIClient, now: datetime, snap: AShareSnapshot) -> s
             f"当前时间：{now.strftime('%Y-%m-%d %H:%M')}（{snap.market_status}）。\n"
             f"主要指数：{idx_summary}；沪深成交额约：{turn_str}。\n"
             f"行业 ETF 风向：{sec_summary}。\n"
-            f"关注个股：{watch_summary}。\n\n"
+            f"关注自选股：{watch_summary}。\n\n"
             "请结合以上真实盘面数字，写一段适合墨水屏底部的极简盘面观察，严格返回 JSON：\n"
-            '{"note": "严格 26-40 字中文点评（不要超过 42 字，确保两行内完整说完不截断），客观概括指数、量能与分化方向"}'
+            '{"note": "严格 26-40 字中文点评（不要超过 42 字，确保两行内完整说完不截断），客观概括指数、量能与自选/板块分化"}'
         ),
     )
     if payload and payload.get("note"):
@@ -110,21 +123,26 @@ def _compose_market_note(ai: AIClient, now: datetime, snap: AShareSnapshot) -> s
 
     sh = snap.sh_index
     dir_word = "震荡走强" if sh.change_pct >= 0 else "震荡整理"
-    lead_sec = snap.sectors[0].name if snap.sectors else "科技权重"
-    return (
-        f"上证报 {sh.price:.2f} 点（{sh.change_pct:+.2f}%），沪深成交约 {turn_str}，"
-        f"盘面整体{dir_word}，{lead_sec}方向相对活跃。"
-    )
+    lead_sec = snap.sectors[0].name if snap.sectors else "科技成长"
+    return f"上证报 {sh.price:.2f} 点（{sh.change_pct:+.2f}%），沪深成交 {turn_str}，整体{dir_word}，{lead_sec}方向偏强。"
 
 
 def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     esc = html_lib.escape
     sh = snap.sh_index
     turn_str = _fmt_turnover(snap.total_turnover_yi)
-    spark_svg = _svg_sparkline(snap.sh_kline)
+    sh_spark_svg = _svg_sparkline(
+        snap.sh_series,
+        ref_price=sh.prev_close if snap.sh_series_label == "上证当日分时" else 0.0,
+        width=240.0,
+        height=56.0,
+        stroke_w=2.3,
+        dot_r=3.5,
+        fill_color="#cfcfcf",
+    )
 
-    k_min = f"{min(snap.sh_kline):.0f}" if snap.sh_kline else f"{sh.low:.0f}"
-    k_max = f"{max(snap.sh_kline):.0f}" if snap.sh_kline else f"{sh.high:.0f}"
+    k_min = f"{min(snap.sh_series):.0f}" if snap.sh_series else f"{sh.low:.0f}"
+    k_max = f"{max(snap.sh_series):.0f}" if snap.sh_series else f"{sh.high:.0f}"
     delta_sign = "+" if sh.change >= 0 else ""
 
     sub_cards_html = "\n".join(
@@ -142,18 +160,19 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
         f"""
         <div class="st-row">
           <div class="st-left">
-            <span class="st-name">{esc(st.name)}</span>
-            <span class="st-code">{esc(st.code)}</span>
+            <div class="st-name">{esc(st.name)}</div>
+            <div class="st-meta">{esc(st.code)} · {_fmt_turnover(st.turnover_yi)}</div>
+          </div>
+          <div class="st-chart">
+            {_svg_sparkline(st.intraday, ref_price=st.prev_close, width=116.0, height=34.0, stroke_w=1.9, dot_r=2.6, fill_color='#e0e0e0')}
           </div>
           <div class="st-price">{st.price:,.2f}</div>
           <div class="st-chg">{_fmt_pct_pill(st.change_pct)}</div>
-          <div class="st-turn">{_fmt_turnover(st.turnover_yi)}</div>
         </div>
         """
         for st in snap.watchlist[:6]
     )
 
-    # Top 3 sectors (or top 2 up + bottom 1 down for clear contrast)
     shown_sectors: list[QuoteItem] = []
     if len(snap.sectors) >= 4:
         shown_sectors = [snap.sectors[0], snap.sectors[1], snap.sectors[2], snap.sectors[-1]]
@@ -209,12 +228,12 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     padding: 9px 14px 10px 14px;
   }}
 
-  /* 1. Top Hero Row (138px) */
+  /* 1. Top Hero Row (136px) */
   .hero-grid {{
     display: grid;
-    grid-template-columns: 1.08fr 1.15fr;
+    grid-template-columns: 1.06fr 1.18fr;
     gap: 10px;
-    height: 138px;
+    height: 136px;
     flex-shrink: 0;
   }}
   .sh-card {{
@@ -225,7 +244,7 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   .kicker {{
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.1px;
+    letter-spacing: 1px;
     color: #555;
     display: flex;
     justify-content: space-between;
@@ -261,16 +280,14 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     align-items: center;
     font-size: 11.5px;
     font-weight: 800;
-    color: #333;
+    color: #222;
   }}
   .sp-range {{
     font-size: 11px;
     font-weight: 700;
     color: #555;
   }}
-  .sp-wrap {{
-    margin: 2px 0;
-  }}
+  .sp-wrap {{ margin: 1px 0; }}
   .sp-bot {{
     display: flex;
     justify-content: space-between;
@@ -282,19 +299,19 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     color: #111;
   }}
 
-  /* 2. Broad Indices 3-Column Row (78px) */
+  /* 2. Broad Indices 3-Column Row (76px) */
   .idx-grid {{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 9px;
-    height: 78px;
+    height: 76px;
     flex-shrink: 0;
   }}
   .mini-card {{
     background: #ffffff;
     border: 2px solid #111;
     border-radius: 10px;
-    padding: 7px 11px;
+    padding: 6px 11px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -312,10 +329,10 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     color: #0b0b0b;
   }}
 
-  /* Crisp E-Ink Up/Down Badges (Solid Black = UP/红涨, Outlined White = DOWN/绿跌) */
+  /* High-Contrast E-Ink Up/Down Badges */
   .pct {{
     display: inline-block;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 800;
     padding: 2px 7px;
     border-radius: 5px;
@@ -342,12 +359,12 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     border: 1.5px solid #888888;
   }}
 
-  /* 3. Center Watchlist & Sectors Card */
+  /* 3. Center Watchlist + Per-Stock Intraday Charts Card */
   .watch-card {{
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 10px 14px 10px 14px;
+    padding: 10px 14px 9px 14px;
     min-height: 0;
   }}
   .sec-head {{
@@ -355,14 +372,14 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     justify-content: space-between;
     align-items: center;
     padding-bottom: 6px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     border-bottom: 2px solid #111;
     flex-shrink: 0;
   }}
   .sec-title {{
     font-size: 14px;
     font-weight: 900;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
   }}
   .sec-upd {{
     font-size: 11.5px;
@@ -371,69 +388,71 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   }}
   .tbl-head {{
     display: grid;
-    grid-template-columns: 1.55fr 0.95fr 1.05fr 0.78fr;
-    font-size: 11.5px;
+    grid-template-columns: 1.32fr 1.16fr 0.78fr 0.94fr;
+    font-size: 11px;
     font-weight: 700;
     color: #666;
-    padding: 4px 2px 5px 2px;
+    padding: 3px 2px 4px 2px;
     border-bottom: 1px solid #d5d5d5;
     flex-shrink: 0;
   }}
-  .tbl-head span:nth-child(n+2) {{ text-align: right; }}
+  .tbl-head span:nth-child(2) {{ text-align: center; }}
+  .tbl-head span:nth-child(n+3) {{ text-align: right; }}
 
   .st-list {{
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 2px 0;
+    padding: 1px 0;
   }}
   .st-row {{
     display: grid;
-    grid-template-columns: 1.55fr 0.95fr 1.05fr 0.78fr;
+    grid-template-columns: 1.32fr 1.16fr 0.78fr 0.94fr;
     align-items: center;
-    padding: 6px 2px;
+    padding: 4px 2px;
     border-bottom: 1px solid #e2e2e2;
   }}
   .st-row:last-child {{ border-bottom: none; }}
   .st-left {{
     display: flex;
-    align-items: baseline;
-    gap: 6px;
+    flex-direction: column;
     min-width: 0;
   }}
   .st-name {{
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
     color: #0d0d0d;
+    line-height: 1.15;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }}
-  .st-code {{
-    font-size: 11.5px;
+  .st-meta {{
+    font-size: 11px;
     font-weight: 600;
     color: #666;
+    margin-top: 2px;
     font-variant-numeric: tabular-nums;
+  }}
+  .st-chart {{
+    padding: 0 6px;
+    display: flex;
+    align-items: center;
   }}
   .st-price {{
     text-align: right;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     color: #111;
   }}
   .st-chg {{ text-align: right; }}
-  .st-turn {{
-    text-align: right;
-    font-size: 13px;
-    font-weight: 700;
-    color: #444;
-    font-variant-numeric: tabular-nums;
-  }}
 
   /* Sector Wind Vane Strip */
   .sector-bar {{
-    margin-top: 6px;
-    padding-top: 8px;
+    margin-top: 5px;
+    padding-top: 7px;
     border-top: 1.5px solid #111;
     display: flex;
     align-items: center;
@@ -524,10 +543,10 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
 
       <div class="card-tint spark-card">
         <div class="sp-top">
-          <span>上证 20 日趋势</span>
+          <span>{esc(snap.sh_series_label)}</span>
           <span class="sp-range">{k_min} – {k_max}</span>
         </div>
-        <div class="sp-wrap">{spark_svg}</div>
+        <div class="sp-wrap">{sh_spark_svg}</div>
         <div class="sp-bot">
           <span>沪深成交 {turn_str}</span>
           <span>{esc(snap.market_status)}</span>
@@ -541,14 +560,14 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
 
     <section class="card watch-card">
       <div class="sec-head">
-        <span class="sec-title">● A 股核心自选追踪</span>
+        <span class="sec-title">● A 股自选追踪 · 当日分时</span>
         <span class="sec-upd">{"LIVE QUOTE · 5 / 5" if snap.live_ok else "OFFLINE DEMO · 5 / 5"}</span>
       </div>
       <div class="tbl-head">
-        <span>名称 / 代码</span>
+        <span>名称 / 成交</span>
+        <span>当日分时</span>
         <span>最新价</span>
         <span>涨跌幅</span>
-        <span>成交额</span>
       </div>
       <div class="st-list">
         {watch_rows_html}

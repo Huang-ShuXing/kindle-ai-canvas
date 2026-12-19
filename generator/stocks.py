@@ -1,5 +1,6 @@
-"""Free, zero-dependency China A-share live market & K-line fetcher (Tencent Finance + fallback)."""
+"""Free, zero-dependency China A-share live market & intraday minute fetcher (Tencent Finance)."""
 
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 import json
@@ -9,12 +10,12 @@ from urllib.request import Request, urlopen
 
 
 DEFAULT_WATCHLIST = [
-    "sh600519",  # 贵州茅台
-    "sz300750",  # 宁德时代
     "sz002594",  # 比亚迪
-    "sh688981",  # 中芯国际
-    "sh601318",  # 中国平安
-    "sh600036",  # 招商银行
+    "sh688825",  # 长鑫科技
+    "sz000063",  # 中兴通讯
+    "sz002555",  # 三七互娱
+    "sz002624",  # 完美世界
+    "sz300328",  # 宜安科技
 ]
 
 CORE_INDICES = [
@@ -47,6 +48,7 @@ class QuoteItem:
     low: float = 0.0
     turnover_yi: float = 0.0  # 成交额（亿元）
     quote_date: str = ""      # MM.DD
+    intraday: list[float] = field(default_factory=list)  # 当日分时价格曲线
 
 
 @dataclass
@@ -55,7 +57,8 @@ class AShareSnapshot:
     sub_indices: list[QuoteItem] = field(default_factory=list)
     watchlist: list[QuoteItem] = field(default_factory=list)
     sectors: list[QuoteItem] = field(default_factory=list)
-    sh_kline: list[float] = field(default_factory=list)
+    sh_series: list[float] = field(default_factory=list)
+    sh_series_label: str = "上证当日分时"
     total_turnover_yi: float = 0.0
     market_status: str = "收盘"
     quote_date: str = ""
@@ -63,7 +66,7 @@ class AShareSnapshot:
 
 
 def normalize_ashare_symbol(raw: str) -> str:
-    """Accept 'sh600519', '600519', or 'sh600519:茅台' and return normalized Tencent symbol."""
+    """Accept 'sh688825', '688825', or 'sz002594:比亚迪' and return normalized Tencent symbol."""
     token = raw.strip().split(":")[0].strip().lower()
     if not token:
         return ""
@@ -153,10 +156,43 @@ def _parse_tencent_quotes(raw_text: str) -> dict[str, QuoteItem]:
     return result
 
 
+def _fetch_intraday_minutes(symbol: str) -> list[float]:
+    """Fetch intraday minute-by-minute prices (09:30~15:00) from Tencent Finance."""
+    try:
+        url = f"https://web.ifzq.gtimg.cn/appstock/app/minute/query?code={symbol}"
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 KindleAICanvas/3.2"})
+        with urlopen(req, timeout=8) as resp:
+            payload = json.loads(resp.read().decode("utf-8", errors="ignore"))
+        rows = payload.get("data", {}).get(symbol, {}).get("data", {}).get("data", [])
+        prices: list[float] = []
+        for row in rows:
+            if not isinstance(row, str):
+                continue
+            cols = row.split()
+            if len(cols) >= 2:
+                hhmm = cols[0]
+                # Keep regular A-share continuous trading session (09:30 ~ 15:00)
+                if hhmm.isdigit() and int(hhmm) > 1500:
+                    continue
+                p = _safe_float(cols[1])
+                if p > 0:
+                    prices.append(p)
+        # Downsample smoothly to <= 60 points for ultra-crisp E-Ink SVG polyline
+        if len(prices) > 60:
+            step = len(prices) / 60.0
+            sampled = [prices[int(i * step)] for i in range(59)]
+            sampled.append(prices[-1])
+            return sampled
+        return prices
+    except Exception as exc:
+        print(f"[Stock WARN] Intraday fetch failed for {symbol}: {exc}")
+        return []
+
+
 def _fetch_sh_kline(days: int = 20) -> list[float]:
     try:
         url = f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sh000001,day,,,{days},qfq"
-        req = Request(url, headers={"User-Agent": "Mozilla/5.0 KindleAICanvas/3.1"})
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 KindleAICanvas/3.2"})
         with urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read().decode("utf-8", errors="ignore"))
         rows = data.get("data", {}).get("sh000001", {}).get("day", [])
@@ -182,7 +218,7 @@ def _infer_market_status(now: datetime, quote_date: str) -> str:
 
 
 def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
-    """Fetch A-share core indices, customizable watchlist, sector ETFs, and 20-day SH kline."""
+    """Fetch A-share core indices, customizable watchlist + intraday minute charts, and sector ETFs."""
     watch_syms = get_configured_watchlist()
     all_syms: list[str] = []
     for s, _ in CORE_INDICES:
@@ -197,18 +233,35 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
     quotes: dict[str, QuoteItem] = {}
     try:
         url = "https://qt.gtimg.cn/q=" + ",".join(all_syms)
-        req = Request(url, headers={"User-Agent": "Mozilla/5.0 KindleAICanvas/3.1"})
+        req = Request(url, headers={"User-Agent": "Mozilla/5.0 KindleAICanvas/3.2"})
         with urlopen(req, timeout=10) as resp:
             raw_text = resp.read().decode("gbk", errors="ignore")
         quotes = _parse_tencent_quotes(raw_text)
     except Exception as exc:
         print(f"[Stock WARN] Tencent Finance fetch failed: {exc}")
 
-    kline = _fetch_sh_kline(days=20) if quotes else []
-
     if "sh000001" in quotes:
+        # Fetch intraday minute charts for SH index + all 6 watchlist stocks in parallel (~0.2s)
+        chart_targets = ["sh000001"] + [sym for sym in watch_syms if sym in quotes]
+        intraday_map: dict[str, list[float]] = {}
+        with ThreadPoolExecutor(max_workers=7) as pool:
+            futs = {sym: pool.submit(_fetch_intraday_minutes, sym) for sym in chart_targets}
+            for sym, fut in futs.items():
+                try:
+                    intraday_map[sym] = fut.result()
+                except Exception:
+                    intraday_map[sym] = []
+
         sh = quotes["sh000001"]
         sh.name = "上证指数"
+        sh.intraday = intraday_map.get("sh000001", [])
+
+        sh_series = sh.intraday
+        sh_series_label = "上证当日分时"
+        if len(sh_series) < 2:
+            sh_series = _fetch_sh_kline(days=20)
+            sh_series_label = "上证 20 日趋势"
+
         sub_indices: list[QuoteItem] = []
         for sym, label in CORE_INDICES[1:]:
             if sym in quotes:
@@ -216,7 +269,12 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
                 item.name = label
                 sub_indices.append(item)
 
-        watchlist = [quotes[sym] for sym in watch_syms if sym in quotes]
+        watchlist: list[QuoteItem] = []
+        for sym in watch_syms:
+            if sym in quotes:
+                st = quotes[sym]
+                st.intraday = intraday_map.get(sym, [])
+                watchlist.append(st)
 
         sectors: list[QuoteItem] = []
         for sym, short_name in SECTOR_ETFS:
@@ -235,7 +293,8 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
             sub_indices=sub_indices,
             watchlist=watchlist,
             sectors=sectors,
-            sh_kline=kline,
+            sh_series=sh_series,
+            sh_series_label=sh_series_label,
             total_turnover_yi=total_turn,
             market_status=_infer_market_status(now, qdate),
             quote_date=qdate,
@@ -243,30 +302,34 @@ def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:
         )
 
     # Graceful offline fallback so rendering never crashes
-    fallback_sh = QuoteItem("sh000001", "000001", "上证指数", 3380.00, 3365.00, 15.00, 0.45, 3392.0, 3358.0, 5800.0, now.strftime("%m.%d"))
+    fallback_sh = QuoteItem(
+        "sh000001", "000001", "上证指数", 3619.74, 3616.04, 3.70, 0.10, 3641.24, 3603.73, 6204.0, now.strftime("%m.%d"),
+        intraday=[3625, 3618, 3610, 3608, 3615, 3622, 3630, 3628, 3619, 3620],
+    )
     return AShareSnapshot(
         sh_index=fallback_sh,
         sub_indices=[
-            QuoteItem("sz399001", "399001", "深证成指", 10680.00, 10610.00, 70.00, 0.66, 0, 0, 8200.0),
-            QuoteItem("sz399006", "399006", "创业板指", 2215.00, 2195.00, 20.00, 0.91),
-            QuoteItem("sh000688", "000688", "科创50", 995.50, 984.20, 11.30, 1.15),
+            QuoteItem("sz399001", "399001", "深证成指", 10722.55, 10813.00, -90.45, -0.84, 0, 0, 7300.0),
+            QuoteItem("sz399006", "399006", "创业板指", 2338.39, 2366.50, -28.11, -1.19),
+            QuoteItem("sh000688", "000688", "科创50", 1343.90, 1340.15, 3.75, 0.28),
         ],
         watchlist=[
-            QuoteItem("sh600519", "600519", "贵州茅台", 1528.00, 1515.00, 13.00, 0.86, turnover_yi=46.2),
-            QuoteItem("sz300750", "300750", "宁德时代", 268.50, 264.10, 4.40, 1.67, turnover_yi=68.5),
-            QuoteItem("sz002594", "002594", "比亚迪", 289.20, 290.80, -1.60, -0.55, turnover_yi=39.1),
-            QuoteItem("sh688981", "688981", "中芯国际", 94.60, 92.30, 2.30, 2.49, turnover_yi=74.8),
-            QuoteItem("sh601318", "601318", "中国平安", 54.80, 54.50, 0.30, 0.55, turnover_yi=31.4),
-            QuoteItem("sh600036", "600036", "招商银行", 39.20, 39.45, -0.25, -0.63, turnover_yi=22.7),
+            QuoteItem("sz002594", "002594", "比亚迪", 74.45, 74.59, -0.14, -0.19, turnover_yi=13.2, intraday=[75.1, 74.8, 74.6, 74.9, 74.5, 74.45]),
+            QuoteItem("sh688825", "688825", "长鑫科技", 68.20, 66.80, 1.40, 2.10, turnover_yi=42.5, intraday=[66.9, 67.3, 67.8, 67.5, 68.0, 68.2]),
+            QuoteItem("sz000063", "000063", "中兴通讯", 34.80, 34.50, 0.30, 0.87, turnover_yi=26.1, intraday=[34.5, 34.6, 34.9, 34.7, 34.8, 34.8]),
+            QuoteItem("sz002555", "002555", "三七互娱", 18.65, 18.80, -0.15, -0.80, turnover_yi=8.4, intraday=[18.8, 18.7, 18.6, 18.7, 18.65, 18.65]),
+            QuoteItem("sz002624", "002624", "完美世界", 13.40, 13.20, 0.20, 1.52, turnover_yi=7.8, intraday=[13.2, 13.3, 13.25, 13.35, 13.42, 13.4]),
+            QuoteItem("sz300328", "300328", "宜安科技", 11.25, 11.10, 0.15, 1.35, turnover_yi=6.2, intraday=[11.1, 11.15, 11.2, 11.18, 11.28, 11.25]),
         ],
         sectors=[
-            QuoteItem("sh512480", "512480", "半导体", 1.0, 0.98, 0.02, 2.15),
-            QuoteItem("sz159819", "159819", "人工智能", 1.0, 0.99, 0.01, 1.42),
-            QuoteItem("sh512000", "512000", "券商", 1.0, 1.0, 0.0, 0.48),
-            QuoteItem("sh512800", "512800", "银行", 1.0, 1.01, -0.01, -0.35),
+            QuoteItem("sh512010", "512010", "医药", 1.0, 0.99, 0.01, 0.79),
+            QuoteItem("sh512800", "512800", "银行", 1.0, 0.99, 0.01, 0.56),
+            QuoteItem("sh512000", "512000", "券商", 1.0, 1.0, 0.0, 0.00),
+            QuoteItem("sz159819", "159819", "人工智能", 1.0, 1.01, -0.01, -1.50),
         ],
-        sh_kline=[3310, 3325, 3318, 3340, 3332, 3350, 3362, 3348, 3355, 3370, 3365, 3380],
-        total_turnover_yi=14000.0,
+        sh_series=fallback_sh.intraday,
+        sh_series_label="上证当日分时",
+        total_turnover_yi=13504.0,
         market_status="离线示例",
         quote_date=now.strftime("%m.%d"),
         live_ok=False,
