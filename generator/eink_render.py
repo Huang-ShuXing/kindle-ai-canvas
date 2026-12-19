@@ -64,7 +64,10 @@ def new_canvas(bg: int = 255) -> tuple[Image.Image, ImageDraw.ImageDraw]:
     return img, draw
 
 
+import re
+
 _NO_LINE_START = set("，。！？；：、）》」』”’,.!?;:)]}")
+_TOKEN_RE = re.compile(r"[A-Za-z0-9_.\-+%°:/]+|\s+|.")
 
 
 def wrap_text(
@@ -73,24 +76,42 @@ def wrap_text(
     font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
     max_width: int,
 ) -> list[str]:
-    """Character-aware line wrapper with Chinese punctuation line-start avoidance."""
+    """Mixed Chinese/English wrapper: keeps ASCII words intact and avoids line-start punctuation."""
     lines: list[str] = []
     for paragraph in text.splitlines():
         if not paragraph.strip():
             lines.append("")
             continue
+        tokens = _TOKEN_RE.findall(paragraph)
         current = ""
-        for ch in paragraph:
-            test = current + ch
+        for tok in tokens:
+            if not current and tok.isspace():
+                continue
+            test = current + tok
             bbox = draw.textbbox((0, 0), test, font=font)
-            if bbox[2] - bbox[0] <= max_width or (ch in _NO_LINE_START and current):
+            if bbox[2] - bbox[0] <= max_width or (tok in _NO_LINE_START and current):
                 current = test
             else:
                 if current:
-                    lines.append(current)
-                current = ch
-        if current:
-            lines.append(current)
+                    lines.append(current.rstrip())
+                if tok.isspace():
+                    current = ""
+                else:
+                    # If a single long ASCII token exceeds max_width on its own, split char-by-char
+                    tb = draw.textbbox((0, 0), tok, font=font)
+                    if tb[2] - tb[0] > max_width:
+                        sub = ""
+                        for ch in tok:
+                            if draw.textbbox((0, 0), sub + ch, font=font)[2] <= max_width or not sub:
+                                sub += ch
+                            else:
+                                lines.append(sub)
+                                sub = ch
+                        current = sub
+                    else:
+                        current = tok
+        if current.strip():
+            lines.append(current.rstrip())
     return lines
 
 
@@ -105,18 +126,21 @@ def draw_wrapped_text(
     align: str = "left",
     max_lines: Optional[int] = None,
 ) -> int:
-    """Draw wrapped text and return the bottom Y coordinate."""
+    """Draw wrapped text using consistent font metrics and return the bottom Y coordinate."""
     lines = wrap_text(draw, text, font, max_width)
     if max_lines is not None and len(lines) > max_lines:
         lines = lines[:max_lines]
         if lines[-1]:
-            lines[-1] = lines[-1][:-1] + "…"
+            lines[-1] = lines[-1].rstrip("，。、；： ")[:-1] + "…"
+
+    # Use a fixed reference glyph height so Linux NotoCJK and Windows fonts never drift vertically
+    ref_bbox = draw.textbbox((0, 0), "国Ag", font=font)
+    fixed_line_h = max(12, ref_bbox[3] - ref_bbox[1])
 
     x, y = xy
     for line in lines:
-        bbox = draw.textbbox((0, 0), line or "字", font=font)
+        bbox = draw.textbbox((0, 0), line or "国", font=font)
         line_w = bbox[2] - bbox[0]
-        line_h = bbox[3] - bbox[1]
         if align == "center":
             draw_x = x + (max_width - line_w) // 2
         elif align == "right":
@@ -124,7 +148,7 @@ def draw_wrapped_text(
         else:
             draw_x = x
         draw.text((draw_x, y), line, font=font, fill=fill)
-        y += line_h + line_spacing
+        y += fixed_line_h + line_spacing
     return y
 
 

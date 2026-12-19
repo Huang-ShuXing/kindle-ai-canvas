@@ -104,8 +104,8 @@ def render_art_frame(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image
     img, draw = new_canvas(bg=255)
     brief = _compose_art_brief(ai, now, weather)
 
-    # Gallery frame box
-    frame_box = (30, 30, KINDLE_WIDTH - 30, 610)
+    # Gallery frame box (44px top safe-zone avoids Kindle native top status bar)
+    frame_box = (30, 44, KINDLE_WIDTH - 30, 614)
     art_w = frame_box[2] - frame_box[0] - 8
     art_h = frame_box[3] - frame_box[1] - 8
 

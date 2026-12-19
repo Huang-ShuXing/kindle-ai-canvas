@@ -40,39 +40,39 @@ def render_literary_clock(now: datetime, weather: WeatherInfo, ai: AIClient) -> 
     img, draw = new_canvas(bg=255)
     content = _compose_clock_text(ai, now, weather)
 
-    # Minimalist Swiss poster frame
-    draw.rectangle([28, 28, KINDLE_WIDTH - 28, 772], outline=25, width=2)
+    # Minimalist Swiss poster frame (44px top safe-zone avoids Kindle native top status bar)
+    draw.rectangle([28, 44, KINDLE_WIDTH - 28, 776], outline=25, width=2)
 
     f_tag = load_font(18, bold=True)
-    f_clock = load_font(118, bold=True)
+    f_clock = load_font(114, bold=True)
     f_date = load_font(22)
-    f_passage = load_font(28)
+    f_passage = load_font(27)
     f_footer = load_font(15)
 
     # Top tag pill
     tag_text = f"  {content['tag']}  "
     tb = draw.textbbox((0, 0), tag_text, font=f_tag)
     tw = tb[2] - tb[0] + 16
-    draw.rectangle([48, 52, 48 + tw, 88], fill=20)
-    draw.text((56, 59), tag_text, font=f_tag, fill=255)
+    draw.rectangle([48, 66, 48 + tw, 102], fill=20)
+    draw.text((56, 73), tag_text, font=f_tag, fill=255)
 
     # Giant time display
     time_str = now.strftime("%H:%M")
     cb = draw.textbbox((0, 0), time_str, font=f_clock)
     cw = cb[2] - cb[0]
-    draw.text(((KINDLE_WIDTH - cw) // 2, 130), time_str, font=f_clock, fill=10)
+    draw.text(((KINDLE_WIDTH - cw) // 2, 142), time_str, font=f_clock, fill=10)
 
     sub_str = f"{now.strftime('%Y.%m.%d')}  ·  {weather.city}  {weather.condition} {weather.temp_c:.0f}°C"
     sb = draw.textbbox((0, 0), sub_str, font=f_date)
-    draw.text(((KINDLE_WIDTH - (sb[2] - sb[0])) // 2, 275), sub_str, font=f_date, fill=90)
+    draw.text(((KINDLE_WIDTH - (sb[2] - sb[0])) // 2, 282), sub_str, font=f_date, fill=90)
 
-    draw.line([(68, 330), (KINDLE_WIDTH - 68, 330)], fill=30, width=2)
+    draw.line([(68, 336), (KINDLE_WIDTH - 68, 336)], fill=30, width=2)
 
     # Main poetic passage
     draw_wrapped_text(
         draw,
         content["passage"],
-        (60, 380),
+        (60, 382),
         font=f_passage,
         max_width=KINDLE_WIDTH - 120,
         fill=20,
