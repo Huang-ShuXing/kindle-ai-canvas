@@ -1,6 +1,12 @@
 # 番外篇：Kindle 8 AI 墨水屏艺术工坊（照片美化 / AI 看图配台词 / AI 风格重绘）
 
-除了云端自动更新天气和热点新闻，本项目还内置了一个**本地可视化 AI 艺术工坊（`/studio`）**，支持电脑和手机同一 Wi-Fi 下直接打开，把任意照片变成艺术版画、电影剧照，或者输入一句话让 AI 实时画到 Kindle 上！
+> **语言 / Language**：🇨🇳 **中文** | [🇺🇸 English](en/04-ai-photo-studio.md) | [🏠 返回主页](../README.md)
+
+除了云端自动更新 4 页画报，本项目还内置了一个**本地可视化 AI 艺术工坊（`/studio`）**，支持电脑和手机同一 Wi-Fi 下直接打开，把任意照片变成艺术版画、电影剧照，或者输入一句话让 AI 实时画到 Kindle 上！
+
+<p align="center">
+  <img src="../docs/photo_preview.png" alt="Kindle AI Photo Studio Preview" width="320" />
+</p>
 
 ---
 

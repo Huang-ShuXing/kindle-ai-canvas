@@ -3,16 +3,87 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kindle AI Canvas Preview</title>
+  <title>Kindle 8 AI Canvas — Live 4-Page E-Ink Showcase</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #1c1c1e; color: #f2f2f7; display: flex; flex-direction: column; align-items: center; padding: 24px; }
-    img { max-width: 100%; border: 12px solid #2c2c2e; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
-    p { opacity: .75; font-size: 14px; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      background: #141416;
+      color: #f2f2f7;
+      margin: 0;
+      padding: 28px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header { text-align: center; max-width: 820px; margin-bottom: 24px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p.sub { margin: 0; opacity: 0.72; font-size: 14px; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      width: 100%;
+      max-width: 1200px;
+    }
+    .bezel {
+      background: #242426;
+      border-radius: 18px;
+      padding: 14px 14px 18px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .bezel img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #fff;
+      display: block;
+    }
+    .cap {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.9;
+      text-align: center;
+    }
+    .cap span { display: block; font-weight: 400; opacity: 0.65; font-size: 12px; margin-top: 3px; }
+    a { color: #8ab4f8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 28px; font-size: 13px; opacity: 0.7; text-align: center; }
   </style>
 </head>
 <body>
-  <h2>Kindle 8 AI Canvas 实时预览（600×800）</h2>
-  <img src="./display.png" alt="Kindle Display" />
-  <p>图片直链：<code>./display.png</code></p>
+  <header>
+    <h1>Kindle 8 AI Canvas · 4 页墨水屏画报实时预览</h1>
+    <p class="sub">
+      600×800 8-bit Grayscale E-Ink Deck · Updated Hourly by GitHub Actions<br />
+      Manifest: <a href="./deck.txt">deck.txt</a> ·
+      <a href="https://github.com/Huang-ShuXing/kindle-ai-canvas">GitHub Repo (中文 / English Docs)</a>
+    </p>
+  </header>
+
+  <main class="grid">
+    <figure class="bezel">
+      <a href="./deck_1.png"><img src="./deck_1.png" alt="Page 1: Daily Brief Cover" /></a>
+      <figcaption class="cap">P1 · 今日墨报封面<span>Daily Brief Cover · deck_1.png</span></figcaption>
+    </figure>
+    <figure class="bezel">
+      <a href="./deck_2.png"><img src="./deck_2.png" alt="Page 2: Deep-Dive Extra" /></a>
+      <figcaption class="cap">P2 · 深度续刊<span>Deep-Dive Extra · deck_2.png</span></figcaption>
+    </figure>
+    <figure class="bezel">
+      <a href="./deck_3.png"><img src="./deck_3.png" alt="Page 3: AI Art Frame" /></a>
+      <figcaption class="cap">P3 · AI 每日画框<span>AI Art Frame · deck_3.png</span></figcaption>
+    </figure>
+    <figure class="bezel">
+      <a href="./deck_4.png"><img src="./deck_4.png" alt="Page 4: AI Literary Clock" /></a>
+      <figcaption class="cap">P4 · AI 文学时钟<span>AI Literary Clock · deck_4.png</span></figcaption>
+    </figure>
+  </main>
+
+  <footer>Powered by GitHub Actions + GitHub Pages + Gemini 2.5 Flash + Pollinations FLUX</footer>
 </body>
 </html>
