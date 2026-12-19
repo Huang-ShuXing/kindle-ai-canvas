@@ -5,158 +5,159 @@
             "priority": -1,
             "items": [
                 {
-                    "name": "Refresh Once (Test)",
+                    "name": "Start 4-Page Deck (Battery + Touch Flip)",
                     "priority": 1,
                     "action": "sh bin/aicanvas.sh",
-                    "params": "once",
+                    "params": "start_deck_battery",
                     "exitmenu": true
                 },
                 {
-                    "name": "Start Auto Refresh (Plugged-in)",
+                    "name": "Start 4-Page Deck (Plugged + Touch Flip)",
                     "priority": 2,
                     "action": "sh bin/aicanvas.sh",
-                    "params": "start",
+                    "params": "start_deck",
                     "exitmenu": true
                 },
                 {
-                    "name": "Start Battery Saver (RTC Sleep)",
+                    "name": "Sync 4-Page Deck Now (Cache + Page 1)",
                     "priority": 3,
                     "action": "sh bin/aicanvas.sh",
-                    "params": "start_battery",
+                    "params": "sync_once",
                     "exitmenu": true
                 },
                 {
-                    "name": "Stop Auto Refresh",
+                    "name": "Local Page Controls (Offline Flip & Slide)",
                     "priority": 4,
+                    "items": [
+                        {
+                            "name": "Next Page (Offline)",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "next",
+                            "exitmenu": true
+                        },
+                        {
+                            "name": "Previous Page (Offline)",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "prev",
+                            "exitmenu": true
+                        },
+                        {
+                            "name": "Toggle Local Slideshow (ON / OFF)",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "toggle_slide",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Enable Touch Page-Flip Only",
+                            "priority": 4,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "touch_start",
+                            "exitmenu": true
+                        },
+                        {
+                            "name": "Stop Touch Page-Flip",
+                            "priority": 5,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "touch_stop",
+                            "exitmenu": false
+                        }
+                    ]
+                },
+                {
+                    "name": "Stop All (Sync + Touch + Slideshow)",
+                    "priority": 5,
                     "action": "sh bin/aicanvas.sh",
                     "params": "stop",
                     "exitmenu": false
                 },
                 {
-                    "name": "Switch Source (GitHub / Local / Custom)",
-                    "priority": 5,
-                    "items": [
-                        {
-                            "name": "Use GitHub Cloud (GitHub Pages)",
-                            "priority": 1,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_source github",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Use Local PC (LAN)",
-                            "priority": 2,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_source local",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Use Custom URL",
-                            "priority": 3,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_source custom",
-                            "exitmenu": false
-                        }
-                    ]
-                },
-                {
-                    "name": "Switch Scene (Art / Dashboard / Clock)",
+                    "name": "Config Portal & Phone Remote (Port 8888)",
                     "priority": 6,
                     "items": [
                         {
-                            "name": "Auto by Time (display.png)",
-                            "priority": 1,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_scene display.png",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "AI Art Frame (art.png)",
-                            "priority": 2,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_scene art.png",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "AI Dashboard (dashboard.png)",
-                            "priority": 3,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_scene dashboard.png",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Literary Clock (clock.png)",
-                            "priority": 4,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_scene clock.png",
-                            "exitmenu": false
-                        }
-                    ]
-                },
-                {
-                    "name": "Switch Interval (Minutes)",
-                    "priority": 7,
-                    "items": [
-                        {
-                            "name": "Every 5 Minutes",
-                            "priority": 1,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_interval 5",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Every 15 Minutes",
-                            "priority": 2,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_interval 15",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Every 30 Minutes",
-                            "priority": 3,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_interval 30",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Every 60 Minutes",
-                            "priority": 4,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_interval 60",
-                            "exitmenu": false
-                        },
-                        {
-                            "name": "Every 120 Minutes",
-                            "priority": 5,
-                            "action": "sh bin/aicanvas.sh",
-                            "params": "set_interval 120",
-                            "exitmenu": false
-                        }
-                    ]
-                },
-                {
-                    "name": "Config Portal (Edit URL on Kindle/Phone)",
-                    "priority": 8,
-                    "items": [
-                        {
-                            "name": "Start Web Config & Open Browser",
+                            "name": "Start Web Remote & Open Browser",
                             "priority": 1,
                             "action": "sh bin/aicanvas.sh",
                             "params": "web_start",
                             "exitmenu": true
                         },
                         {
-                            "name": "Stop Web Config Server",
+                            "name": "Stop Web Remote Server",
                             "priority": 2,
                             "action": "sh bin/aicanvas.sh",
                             "params": "web_stop",
                             "exitmenu": false
                         },
                         {
-                            "name": "Show Current Config & Status",
+                            "name": "Show Current Status & Gestures",
                             "priority": 3,
                             "action": "sh bin/aicanvas.sh",
                             "params": "status",
+                            "exitmenu": true
+                        }
+                    ]
+                },
+                {
+                    "name": "Settings (Source / Intervals / Single Scene)",
+                    "priority": 7,
+                    "items": [
+                        {
+                            "name": "Source: GitHub Cloud",
+                            "priority": 1,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_source github",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Source: Local PC (LAN)",
+                            "priority": 2,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_source local",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Sync Every 60 Minutes",
+                            "priority": 3,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 60",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Sync Every 30 Minutes",
+                            "priority": 4,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_interval 30",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Slideshow Every 3 Minutes",
+                            "priority": 5,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_slide_interval 3",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Slideshow Every 5 Minutes",
+                            "priority": 6,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_slide_interval 5",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Slideshow Every 10 Minutes",
+                            "priority": 7,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "set_slide_interval 10",
+                            "exitmenu": false
+                        },
+                        {
+                            "name": "Legacy Single-Image Refresh Once",
+                            "priority": 8,
+                            "action": "sh bin/aicanvas.sh",
+                            "params": "once",
                             "exitmenu": true
                         }
                     ]

@@ -68,22 +68,37 @@ def _fetch_hacker_news(limit: int = 6) -> list[dict]:
 
 
 def fetch_trending_news(max_items: int = 16) -> list[dict]:
-    """Fetch live trending headlines from multiple free public feeds."""
-    collected: list[dict] = []
-    seen: set[str] = set()
+    """Fetch live trending headlines interleaved across multiple free public feeds."""
+    per_source_limit = 8 if max_items > 16 else 5
+    buckets: list[list[dict]] = []
 
     for name, url in RSS_SOURCES:
-        for item in _fetch_rss(name, url, limit=5):
-            if item["title"] not in seen:
-                seen.add(item["title"])
-                collected.append(item)
-        if len(collected) >= max_items:
-            break
+        items = _fetch_rss(name, url, limit=per_source_limit)
+        if items:
+            buckets.append(items)
 
-    if len(collected) < 8:
-        for item in _fetch_hacker_news(limit=6):
-            if item["title"] not in seen:
-                seen.add(item["title"])
-                collected.append(item)
+    if sum(len(b) for b in buckets) < max_items:
+        hn_items = _fetch_hacker_news(limit=8)
+        if hn_items:
+            buckets.append(hn_items)
+
+    # Round-robin interleave across sources so both Page 1 and Page 2 get balanced diversity
+    collected: list[dict] = []
+    seen: set[str] = set()
+    idx = 0
+    while len(collected) < max_items:
+        added_any = False
+        for bucket in buckets:
+            if idx < len(bucket):
+                item = bucket[idx]
+                if item["title"] not in seen:
+                    seen.add(item["title"])
+                    collected.append(item)
+                    if len(collected) >= max_items:
+                        break
+                added_any = True
+        if not added_any:
+            break
+        idx += 1
 
     return collected[:max_items]

@@ -1,0 +1,43 @@
+name: Build Kindle ARM Touch Helper (armel)
+
+on:
+  push:
+    paths:
+      - "kindle-extension/aicanvas/src/touch_flip.c"
+      - ".github/workflows/build-kindle-helper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ziglang (static arm-linux-musleabi compiler)
+        run: |
+          pip install --no-cache-dir ziglang
+
+      - name: Compile touch_flip for Kindle 8 (armel soft-float, Linux 3.0.35 compatible)
+        run: |
+          python3 -m ziglang cc \
+            -target arm-linux-musleabi \
+            -mcpu=cortex_a9 \
+            -O2 -static -s \
+            -Wall -Wextra \
+            -o kindle-extension/aicanvas/bin/touch_flip \
+            kindle-extension/aicanvas/src/touch_flip.c
+          file kindle-extension/aicanvas/bin/touch_flip
+          readelf -h kindle-extension/aicanvas/bin/touch_flip | grep -E "Class|Machine|Flags"
+          ls -lh kindle-extension/aicanvas/bin/touch_flip
+
+      - name: Commit compiled ARM binary back to repo
+        run: |
+          git config user.name "kindle-ai-bot"
+          git config user.email "kindle-ai-bot@users.noreply.github.com"
+          git add kindle-extension/aicanvas/bin/touch_flip
+          git diff --staged --quiet || git commit -m "build: compile armel static touch_flip for Kindle 8"
+          git push

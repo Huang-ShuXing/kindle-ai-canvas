@@ -1,21 +1,30 @@
 # ==========================================================
-# Kindle AI Canvas 配置文件（以后可在 Kindle 菜单/网页直接修改）
+# Kindle AI Canvas 配置文件（可在 Kindle 菜单或 8888 网页修改）
 # ==========================================================
 
-# 当前图片来源：local | github | custom
-SOURCE=local
+# 当前图片来源：github | local | custom
+SOURCE=github
 
-# 当前画面文件：display.png (自动时段) | art.png | dashboard.png | clock.png
+# 单图兼容模式画面：display.png | dashboard.png | news2.png | art.png | clock.png
 SCENE_FILE=display.png
 
-# 自动刷新间隔（分钟）
+# 云端定时同步间隔（分钟，默认每 60 分钟批量下载整组 4 张图到本地）
 INTERVAL_MINUTES=60
 
-# 本地电脑局域网地址（结尾不要带 /）
+# 本地离线自动轮播开关：0=关闭（默认停在第1张，手动翻页） | 1=开启（离线定时轮播本地缓存图）
+SLIDESHOW_ENABLED=0
+
+# 本地离线轮播间隔（分钟，开启轮播后每隔几分钟切换下一张本地图）
+SLIDESHOW_MINUTES=5
+
+# 启动画册模式时是否自动开启屏幕左右点击翻页：1=开启 | 0=关闭
+TOUCH_FLIP=1
+
+# 本地电脑局域网地址（用于 SOURCE=local，结尾不要带 /）
 LOCAL_BASE_URL=http://192.168.0.103:8000
 
-# GitHub Pages 配置（用于 SOURCE=github，自动拼成 https://用户名.github.io/仓库名/画面）
-GITHUB_USER=your_github_username
+# GitHub Pages 配置（用于 SOURCE=github）
+GITHUB_USER=Huang-ShuXing
 GITHUB_REPO=kindle-ai-canvas
 
 # 自定义完整图片链接（用于 SOURCE=custom）

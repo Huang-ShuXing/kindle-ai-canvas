@@ -34,10 +34,19 @@ from generator.scenes import SCENES, pick_scene_by_time
 from generator.weather import fetch_weather
 
 SCENE_OUTPUT_FILENAMES = {
-    "art_frame": "art.png",
     "dashboard": "dashboard.png",
+    "news_more": "news2.png",
+    "art_frame": "art.png",
     "literary_clock": "clock.png",
 }
+
+# Ordered 4-page deck for Kindle local cache, touch page-flipping & offline slideshow
+DECK_ORDER = [
+    ("dashboard", "deck_1.png"),
+    ("news_more", "deck_2.png"),
+    ("art_frame", "deck_3.png"),
+    ("literary_clock", "deck_4.png"),
+]
 
 
 def get_local_now() -> datetime:
@@ -100,6 +109,18 @@ def main() -> None:
             print(f"[Kindle AI Canvas] Saved fallback primary ({fallback_name}) -> {saved_primary}")
         else:
             raise RuntimeError("All scenes failed to render.")
+
+        # Export ordered multi-page deck (deck_1.png .. deck_4.png) + plain-text deck.txt manifest
+        deck_files: list[str] = []
+        for scene_name, deck_fname in DECK_ORDER:
+            if scene_name in rendered_images:
+                saved_deck = save_kindle_png(rendered_images[scene_name], out_dir / deck_fname)
+                deck_files.append(deck_fname)
+                print(f"[Kindle AI Canvas] Saved deck page -> {saved_deck}")
+        if deck_files:
+            manifest_path = out_dir / "deck.txt"
+            manifest_path.write_bytes(("\n".join(deck_files) + "\n").encode("utf-8"))
+            print(f"[Kindle AI Canvas] Wrote deck manifest ({len(deck_files)} pages) -> {manifest_path}")
     else:
         img = SCENES[primary_scene](now, weather, ai)
         saved = save_kindle_png(img, out_path)
