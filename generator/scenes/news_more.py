@@ -364,7 +364,7 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
       <div class="card cover-card">
         <div class="c-kicker">DAILY BRIEF · EXTRA</div>
         <div class="c-title">深度续刊</div>
-        <div class="c-meta"><span>{now.strftime('%m.%d')} {weekday}</span><span>PAGE 2 / 4</span></div>
+        <div class="c-meta"><span>{now.strftime('%m.%d')} {weekday}</span><span>PAGE 2 / 5</span></div>
       </div>
       <div class="card-tint">
         <div class="t-label">◆ AI 趋势雷达 · TREND RADAR</div>
@@ -376,7 +376,7 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
     <section class="card news-card">
       <div class="sec-head">
         <span class="sec-title">● 延伸精选 #06–#10</span>
-        <span class="sec-upd">{"AI DEEP DIVE · 2 / 4" if data["ai_powered"] else "LIVE FEED · 2 / 4"}</span>
+        <span class="sec-upd">{"AI DEEP DIVE · 2 / 5" if data["ai_powered"] else "LIVE FEED · 2 / 5"}</span>
       </div>
       <div class="rows-wrap">
         {rows_html}

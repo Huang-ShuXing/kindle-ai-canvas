@@ -38,14 +38,16 @@ SCENE_OUTPUT_FILENAMES = {
     "news_more": "news2.png",
     "art_frame": "art.png",
     "literary_clock": "clock.png",
+    "stock_board": "stock.png",
 }
 
-# Ordered 4-page deck for Kindle local cache, touch page-flipping & offline slideshow
+# Ordered 5-page deck for Kindle local cache, touch page-flipping & offline slideshow
 DECK_ORDER = [
     ("dashboard", "deck_1.png"),
     ("news_more", "deck_2.png"),
     ("art_frame", "deck_3.png"),
     ("literary_clock", "deck_4.png"),
+    ("stock_board", "deck_5.png"),
 ]
 
 

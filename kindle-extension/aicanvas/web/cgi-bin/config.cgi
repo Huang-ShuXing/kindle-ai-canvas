@@ -223,6 +223,7 @@ cat <<EOF
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=2">2 深度</a>
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=3">3 画作</a>
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=4">4 时钟</a>
+      <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=5">5 A股</a>
     </div>
 
     <div class="row">
@@ -271,6 +272,7 @@ cat <<EOF
         <option value="news2.png" $(sel "$SCENE_FILE" "news2.png")>深度续刊 (news2.png)</option>
         <option value="art.png" $(sel "$SCENE_FILE" "art.png")>AI 艺术画框 (art.png)</option>
         <option value="clock.png" $(sel "$SCENE_FILE" "clock.png")>AI 文学时钟 (clock.png)</option>
+        <option value="stock.png" $(sel "$SCENE_FILE" "stock.png")>A 股行情看板 (stock.png)</option>
       </select>
 
       <label>GitHub 用户名</label>

@@ -451,7 +451,7 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     <section class="card news-card">
       <div class="sec-head">
         <span class="sec-title">● 今日精选热点</span>
-        <span class="sec-upd">{"AI CURATED · 1 / 4" if data["ai_powered"] else "LIVE FEED · 1 / 4"}</span>
+        <span class="sec-upd">{"AI CURATED · 1 / 5" if data["ai_powered"] else "LIVE FEED · 1 / 5"}</span>
       </div>
       <div class="rows-wrap">
         {rows_html}

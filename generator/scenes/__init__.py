@@ -10,6 +10,7 @@ from generator.scenes.art_frame import render_art_frame
 from generator.scenes.dashboard import render_dashboard
 from generator.scenes.literary_clock import render_literary_clock
 from generator.scenes.news_more import render_news_more
+from generator.scenes.stock_board import render_stock_board
 
 SceneFunc = Callable[[datetime, WeatherInfo, AIClient], Image.Image]
 
@@ -18,6 +19,7 @@ SCENES: dict[str, SceneFunc] = {
     "news_more": render_news_more,
     "art_frame": render_art_frame,
     "literary_clock": render_literary_clock,
+    "stock_board": render_stock_board,
 }
 
 

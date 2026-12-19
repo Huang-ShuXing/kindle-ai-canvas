@@ -1,4 +1,4 @@
-# Kindle 8 AI E-Ink Canvas (4-Page Flipping Magazine · Touch Controls · $0 Serverless Cloud)
+# Kindle 8 AI E-Ink Canvas (5-Page Flipping Magazine · A-Share Board · Touch Controls · $0 Cloud)
 
 > **Language / 语言**：[🇨🇳 中文](README.md) | 🇺🇸 **English**
 
@@ -8,12 +8,12 @@ Turn an idle **Kindle 8th Generation (2016 Basic / KT3, `600×800`, Firmware `5.
 
 ## 🖼️ Live Rendered Showcase (Updated Automatically in the Cloud)
 
-All 4 images below are **real `600×800` 8-bit grayscale E-Ink PNGs** rendered directly by this project via **2x Headless Chrome Bento rendering + 16-level Floyd-Steinberg dithering** (featuring a dedicated 40px top safe-zone for Kindle's native clock/battery status bar and ink-bleed-free contrast tuning for 167ppi E-Ink):
+All 5 images below are **real `600×800` 8-bit grayscale E-Ink PNGs** rendered directly by this project via **2x Headless Chrome Bento rendering + 16-level Floyd-Steinberg dithering** (featuring a dedicated 40px top safe-zone for Kindle's native clock/battery status bar and ink-bleed-free contrast tuning for 167ppi E-Ink):
 
-| P1 · Daily Brief Cover (`deck_1.png`) | P2 · Deep-Dive Extra (`deck_2.png`) | P3 · AI Art Frame (`deck_3.png`) | P4 · AI Literary Clock (`deck_4.png`) |
-| :---: | :---: | :---: | :---: |
-| ![Page 1 Daily Brief](docs/deck_1.png) | ![Page 2 Deep Dive](docs/deck_2.png) | ![Page 3 AI Art Frame](docs/deck_3.png) | ![Page 4 Literary Clock](docs/deck_4.png) |
-| Crisp light-gray weather card + Top 5 AI-curated headlines | AI Trend Radar + 5 extra stories (`#06–#10`) | Free FLUX ink-wash/woodcut art + original AI poem | Editorial serif clock + real-time atmospheric micro-prose |
+| P1 · Daily Brief Cover (`deck_1.png`) | P2 · Deep-Dive Extra (`deck_2.png`) | P3 · AI Art Frame (`deck_3.png`) | P4 · AI Literary Clock (`deck_4.png`) | P5 · China A-Share Board (`deck_5.png`) |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Page 1 Daily Brief](docs/deck_1.png) | ![Page 2 Deep Dive](docs/deck_2.png) | ![Page 3 AI Art Frame](docs/deck_3.png) | ![Page 4 Literary Clock](docs/deck_4.png) | ![Page 5 A-Share Board](docs/deck_5.png) |
+| Crisp light-gray weather card + Top 5 AI-curated headlines | AI Trend Radar + 5 extra stories (`#06–#10`) | Free FLUX ink-wash/woodcut art + original AI poem | Editorial serif clock + real-time atmospheric micro-prose | SSE 20-day sparkline + core indices + custom watchlist + AI market note |
 
 <details>
 <summary>🎨 Expand: Local AI Photo Studio & 5 Editorial Layout Explorations</summary>

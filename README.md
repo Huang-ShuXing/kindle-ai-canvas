@@ -1,4 +1,4 @@
-# Kindle 8 AI 万能墨水屏画册（4 页翻页画报 · 触控翻页 · 0 元云端自动更新）
+# Kindle 8 AI 万能墨水屏画册（5 页翻页画报 · A 股看板 · 触控翻页 · 0 元云端自动更新）
 
 > **语言 / Language**：🇨🇳 **中文** | [🇺🇸 English](README.en.md)
 
@@ -8,12 +8,12 @@
 
 ## 🖼️ 真实渲染效果展示（每小时云端实时更新）
 
-以下 4 张图片均为本项目通过 **2x Headless Chrome Bento 排版引擎 + 16 级灰阶 Floyd-Steinberg 抖动**直接渲染出的 `600×800` 8-bit 灰度实机画报（已针对 Kindle 顶部原生状态栏预留 40px 安全区，并优化了 167ppi 墨水屏防黑墨扩散对比度）：
+以下 5 张图片均为本项目通过 **2x Headless Chrome Bento 排版引擎 + 16 级灰阶 Floyd-Steinberg 抖动**直接渲染出的 `600×800` 8-bit 灰度实机画报（已针对 Kindle 顶部原生状态栏预留 40px 安全区，并优化了 167ppi 墨水屏防黑墨扩散对比度）：
 
-| P1 · 今日墨报封面 (`deck_1.png`) | P2 · 深度续刊 (`deck_2.png`) | P3 · AI 每日画框 (`deck_3.png`) | P4 · AI 文学时钟 (`deck_4.png`) |
-| :---: | :---: | :---: | :---: |
-| ![Page 1 Daily Brief](docs/deck_1.png) | ![Page 2 Deep Dive](docs/deck_2.png) | ![Page 3 AI Art Frame](docs/deck_3.png) | ![Page 4 Literary Clock](docs/deck_4.png) |
-| 浅灰护眼天气卡 + AI 精选热点 Top 5 | AI 趋势雷达 + 延伸热点 `#06–#10` | 免费 FLUX 实时水墨/版画 + AI 题诗 | 杂志风大字时钟 + 实时氛围微散文 |
+| P1 · 今日墨报封面 (`deck_1.png`) | P2 · 深度续刊 (`deck_2.png`) | P3 · AI 每日画框 (`deck_3.png`) | P4 · AI 文学时钟 (`deck_4.png`) | P5 · A 股行情看板 (`deck_5.png`) |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Page 1 Daily Brief](docs/deck_1.png) | ![Page 2 Deep Dive](docs/deck_2.png) | ![Page 3 AI Art Frame](docs/deck_3.png) | ![Page 4 Literary Clock](docs/deck_4.png) | ![Page 5 A-Share Board](docs/deck_5.png) |
+| 浅灰护眼天气卡 + AI 精选热点 Top 5 | AI 趋势雷达 + 延伸热点 `#06–#10` | 免费 FLUX 实时水墨/版画 + AI 题诗 | 杂志风大字时钟 + 实时氛围微散文 | 上证20日走势 + 宽基指数 + 自选股 + 行业风向 + AI 复盘 |
 
 <details>
 <summary>🎨 点击展开：AI 艺术工坊照片精修 & 5 套探索版式预览</summary>

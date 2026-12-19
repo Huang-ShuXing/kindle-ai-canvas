@@ -196,7 +196,7 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     <section class="hero-card">
       <div class="hero-top">
         <span class="tag-pill">◆ {esc(content['tag'])}</span>
-        <span class="page-badge">LITERARY CLOCK · 4 / 4</span>
+        <span class="page-badge">LITERARY CLOCK · 4 / 5</span>
       </div>
       <div class="clock-big">{time_str}</div>
       <div class="clock-sub">{now.strftime('%Y.%m.%d')} · {weekday} · {esc(weather.city)} {esc(weather.condition)} {weather.temp_c:.0f}°C</div>
@@ -243,7 +243,7 @@ def _pillow_fallback_clock(now: datetime, weather: WeatherInfo, content: dict) -
 
     draw_wrapped_text(draw, content["passage"], (60, 382), font=f_passage, max_width=KINDLE_WIDTH - 120, fill=20, line_spacing=18, max_lines=7)
     draw.line([(68, 718), (KINDLE_WIDTH - 68, 718)], fill=180, width=1)
-    draw.text((68, 734), "LITERARY CLOCK · 4 / 4", font=f_footer, fill=120)
+    draw.text((68, 734), "LITERARY CLOCK · 4 / 5", font=f_footer, fill=120)
     return img
 
 

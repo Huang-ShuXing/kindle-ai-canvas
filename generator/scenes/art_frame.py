@@ -157,7 +157,7 @@ def render_art_frame(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image
     )
 
     draw.text((34, 764), f"Kindle AI Canvas · {art_source}", font=load_font(13), fill=135)
-    pg_text = "3 / 4"
+    pg_text = "3 / 5"
     pg_bbox = draw.textbbox((0, 0), pg_text, font=load_font(13, bold=True))
     draw.text((KINDLE_WIDTH - 34 - (pg_bbox[2] - pg_bbox[0]), 764), pg_text, font=load_font(13, bold=True), fill=95)
     return img
