@@ -1,0 +1,4 @@
+*.sh text eol=lf
+*.cgi text eol=lf
+kindle-extension/aicanvas/config.txt text eol=lf
+docs/deck.txt text eol=lf
