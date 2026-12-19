@@ -101,38 +101,38 @@ def _curate_bento_content(
     }
 
 
-def _svg_weather_icon_white(condition: str) -> str:
-    """Minimalist crisp white stroke SVG icon for the jet-black weather card."""
+def _svg_weather_icon_dark(condition: str) -> str:
+    """Minimalist crisp black stroke SVG icon for the light-gray E-Ink weather card."""
     if "雷" in condition:
         return (
-            '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+            '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M9 22h17a5 5 0 0 0 1-9.9A7 7 0 0 0 13.5 10 5.5 5.5 0 0 0 9 22z"/>'
             '<polyline points="19 22 15 28 19 28 16 34"/>'
             "</svg>"
         )
     if "雨" in condition:
         return (
-            '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+            '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
             '<path d="M9 21h17a5 5 0 0 0 1-9.9A7 7 0 0 0 13.5 9 5.5 5.5 0 0 0 9 21z"/>'
             '<line x1="13" y1="25" x2="11" y2="31"/><line x1="19" y1="25" x2="17" y2="31"/><line x1="25" y1="25" x2="23" y2="31"/>'
             "</svg>"
         )
     if "雪" in condition:
         return (
-            '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">'
+            '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round">'
             '<path d="M9 21h17a5 5 0 0 0 1-9.9A7 7 0 0 0 13.5 9 5.5 5.5 0 0 0 9 21z"/>'
-            '<circle cx="13" cy="27" r="1.6" fill="#fff"/><circle cx="19" cy="30" r="1.6" fill="#fff"/><circle cx="25" cy="27" r="1.6" fill="#fff"/>'
+            '<circle cx="13" cy="27" r="1.6" fill="#111"/><circle cx="19" cy="30" r="1.6" fill="#111"/><circle cx="25" cy="27" r="1.6" fill="#111"/>'
             "</svg>"
         )
     if "云" in condition or "阴" in condition:
         return (
-            '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+            '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
             '<circle cx="23" cy="12" r="4.5"/><path d="M23 4v2M31 12h-2M28.6 6.4l-1.4 1.4"/>'
-            '<path d="M8 25h17a5 5 0 0 0 .8-9.9A6.5 6.5 0 0 0 13 13.5 5 5 0 0 0 8 25z" fill="#111"/>'
+            '<path d="M8 25h17a5 5 0 0 0 .8-9.9A6.5 6.5 0 0 0 13 13.5 5 5 0 0 0 8 25z" fill="#ebebeb"/>'
             "</svg>"
         )
     return (
-        '<svg width="26" height="26" viewBox="0 0 36 36" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round">'
+        '<svg width="28" height="28" viewBox="0 0 36 36" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round">'
         '<circle cx="18" cy="18" r="6"/>'
         '<path d="M18 5v3M18 28v3M5 18h3M28 18h3M8.8 8.8l2.1 2.1M25.1 25.1l2.1 2.1M27.2 8.8l-2.1 2.1M10.9 25.1l-2.1 2.1"/>'
         "</svg>"
@@ -143,7 +143,7 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     esc = html_lib.escape
     edition = _edition_label(now.hour)
     weekday = WEEKDAYS_ZH[now.weekday()]
-    w_icon = _svg_weather_icon_white(weather.condition)
+    w_icon = _svg_weather_icon_dark(weather.condition)
 
     stories = data["stories"][:5]
     rows_html_parts = []
@@ -216,11 +216,12 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     padding: 12px 15px;
   }}
   .card-dark {{
-    background: #111111;
-    color: #ffffff;
+    background: #e9e9e9;
+    color: #111111;
     border: 2px solid #111111;
+    border-top: 6px solid #111111;
     border-radius: 12px;
-    padding: 12px 15px;
+    padding: 10px 15px 12px 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -279,14 +280,16 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     line-height: 1.2;
   }}
   .w-sub {{
-    font-size: 12px;
-    color: #d4d4d4;
+    font-size: 12.5px;
+    color: #3f3f3f;
+    font-weight: 600;
     margin-top: 4px;
   }}
   .w-tip {{
-    font-size: 13px;
-    color: #f4f4f4;
-    border-top: 1px solid #3f3f3f;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1a1a1a;
+    border-top: 1px solid #b8b8b8;
     padding-top: 7px;
     white-space: nowrap;
     overflow: hidden;
