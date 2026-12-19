@@ -39,11 +39,21 @@ _FONT_CANDIDATES_BOLD = [
 ]
 
 
+def _load_ttc_sc(path: str, size: int) -> ImageFont.FreeTypeFont:
+    # Noto CJK .ttc bundles JP(0), KR(1), SC(2), TC(3), HK(4) — pick SC(2) so Chinese glyphs never look Japanese!
+    if "Noto" in path and path.endswith(".ttc"):
+        try:
+            return ImageFont.truetype(path, size=size, index=2)
+        except Exception:
+            pass
+    return ImageFont.truetype(path, size=size)
+
+
 def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     custom_font = os.getenv("CUSTOM_FONT_PATH", "").strip()
     if custom_font and Path(custom_font).exists():
         try:
-            return ImageFont.truetype(custom_font, size=size)
+            return _load_ttc_sc(custom_font, size=size)
         except Exception:
             pass
 
@@ -51,7 +61,7 @@ def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFo
     for path in candidates:
         if Path(path).exists():
             try:
-                return ImageFont.truetype(path, size=size)
+                return _load_ttc_sc(path, size=size)
             except Exception:
                 continue
     return ImageFont.load_default()
