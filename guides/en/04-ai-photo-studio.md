@@ -5,7 +5,7 @@
 Alongside the cloud 4-page magazine, this project includes a **local visual AI Photo Studio (`/studio`)** that you can open from your PC or phone over Wi-Fi to turn any photo into a museum-grade E-Ink print, cinema still, or AI-repainted monochrome artwork!
 
 <p align="center">
-  <img src="../../docs/photo_preview.png" alt="Kindle AI Photo Studio Preview" width="320" />
+  <img src="../../docs/showcase/photo_studio.png" alt="Kindle AI Photo Studio Preview" width="320" />
 </p>
 
 ---

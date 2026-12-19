@@ -18,9 +18,9 @@
 <details>
 <summary>🎨 点击展开：AI 艺术工坊照片精修 & 5 套探索版式预览</summary>
 
-| 照片精修工坊 (`photo_preview.png`) | 瑞士网格风 (`style_A`) | 复古纽约时报 (`style_B`) | 新中式画报 (`style_D`) | 极简分栏 (`style_E`) |
+| 照片精修工坊 (`photo_studio.png`) | 瑞士网格风 (`style_A`) | 复古纽约时报 (`style_B`) | 新中式画报 (`style_D`) | 极简分栏 (`style_E`) |
 | :---: | :---: | :---: | :---: | :---: |
-| ![Photo Studio](docs/photo_preview.png) | ![Style A](docs/style_A_swiss.png) | ![Style B](docs/style_B_nyt.png) | ![Style D](docs/style_D_oriental.png) | ![Style E](docs/style_E_splitnoir.png) |
+| ![Photo Studio](docs/showcase/photo_studio.png) | ![Style A](docs/showcase/style_A_swiss.png) | ![Style B](docs/showcase/style_B_nyt.png) | ![Style D](docs/showcase/style_D_oriental.png) | ![Style E](docs/showcase/style_E_splitnoir.png) |
 
 </details>
 

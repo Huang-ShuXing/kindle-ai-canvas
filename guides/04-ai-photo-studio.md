@@ -5,7 +5,7 @@
 除了云端自动更新 4 页画报，本项目还内置了一个**本地可视化 AI 艺术工坊（`/studio`）**，支持电脑和手机同一 Wi-Fi 下直接打开，把任意照片变成艺术版画、电影剧照，或者输入一句话让 AI 实时画到 Kindle 上！
 
 <p align="center">
-  <img src="../docs/photo_preview.png" alt="Kindle AI Photo Studio Preview" width="320" />
+  <img src="../docs/showcase/photo_studio.png" alt="Kindle AI Photo Studio Preview" width="320" />
 </p>
 
 ---

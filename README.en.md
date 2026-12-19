@@ -18,9 +18,9 @@ All 4 images below are **real `600×800` 8-bit grayscale E-Ink PNGs** rendered d
 <details>
 <summary>🎨 Expand: Local AI Photo Studio & 5 Editorial Layout Explorations</summary>
 
-| Photo Studio (`photo_preview.png`) | Swiss Grid (`style_A`) | Vintage NYT (`style_B`) | Oriental Editorial (`style_D`) | Split Noir (`style_E`) |
+| Photo Studio (`photo_studio.png`) | Swiss Grid (`style_A`) | Vintage NYT (`style_B`) | Oriental Editorial (`style_D`) | Split Noir (`style_E`) |
 | :---: | :---: | :---: | :---: | :---: |
-| ![Photo Studio](docs/photo_preview.png) | ![Style A](docs/style_A_swiss.png) | ![Style B](docs/style_B_nyt.png) | ![Style D](docs/style_D_oriental.png) | ![Style E](docs/style_E_splitnoir.png) |
+| ![Photo Studio](docs/showcase/photo_studio.png) | ![Style A](docs/showcase/style_A_swiss.png) | ![Style B](docs/showcase/style_B_nyt.png) | ![Style D](docs/showcase/style_D_oriental.png) | ![Style E](docs/showcase/style_E_splitnoir.png) |
 
 </details>
 
