@@ -46,8 +46,13 @@ class QuoteItem:
     change_pct: float
     high: float = 0.0
     low: float = 0.0
-    turnover_yi: float = 0.0  # 成交额（亿元）
-    quote_date: str = ""      # MM.DD
+    turnover_yi: float = 0.0    # 成交额（亿元）
+    turnover_rate: float = 0.0  # 换手率（%）
+    vol_ratio: float = 0.0      # 量比
+    pe_ttm: float = 0.0         # 市盈率 PE
+    amplitude: float = 0.0      # 振幅（%）
+    total_cap_yi: float = 0.0   # 总市值（亿元）
+    quote_date: str = ""        # MM.DD
     intraday: list[float] = field(default_factory=list)  # 当日分时价格曲线
 
 
@@ -125,6 +130,11 @@ def _parse_tencent_quotes(raw_text: str) -> dict[str, QuoteItem]:
         # Field 37 is turnover in 万元 (10,000 RMB); convert to 亿元 (/ 10000)
         turnover_wan = _safe_float(parts[37])
         turnover_yi = turnover_wan / 10000.0 if turnover_wan > 0 else 0.0
+        turnover_rate = _safe_float(parts[38]) if len(parts) > 38 else 0.0
+        pe_ttm = _safe_float(parts[39]) if len(parts) > 39 else 0.0
+        amplitude = _safe_float(parts[43]) if len(parts) > 43 else 0.0
+        total_cap_yi = _safe_float(parts[45]) if len(parts) > 45 else 0.0
+        vol_ratio = _safe_float(parts[49]) if len(parts) > 49 else 0.0
 
         # Fallback: field 35 format "price/vol/turnover_yuan"
         if turnover_yi <= 0 and "/" in parts[35]:
@@ -151,6 +161,11 @@ def _parse_tencent_quotes(raw_text: str) -> dict[str, QuoteItem]:
             high=high,
             low=low,
             turnover_yi=turnover_yi,
+            turnover_rate=turnover_rate,
+            vol_ratio=vol_ratio,
+            pe_ttm=pe_ttm,
+            amplitude=amplitude,
+            total_cap_yi=total_cap_yi,
             quote_date=qdate,
         )
     return result

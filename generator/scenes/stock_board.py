@@ -32,6 +32,24 @@ def _fmt_turnover(yi: float) -> str:
     return "—"
 
 
+def _fmt_cap(yi: float) -> str:
+    if yi >= 10000:
+        return f"{yi / 10000:.2f}万亿"
+    if yi >= 10:
+        return f"{yi:.0f}亿"
+    return "—"
+
+
+def _fmt_pe(pe: float) -> str:
+    if pe > 999:
+        return "999+"
+    if pe > 0:
+        return f"{pe:.1f}"
+    if pe < 0:
+        return "亏损"
+    return "—"
+
+
 def _fmt_pct_pill(pct: float, extra_cls: str = "") -> str:
     if pct > 0.005:
         return f'<span class="pct pct-up {extra_cls}">▲ +{pct:.2f}%</span>'
@@ -161,13 +179,22 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
         <div class="st-row">
           <div class="st-left">
             <div class="st-name">{esc(st.name)}</div>
-            <div class="st-meta">{esc(st.code)} · {_fmt_turnover(st.turnover_yi)}</div>
+            <div class="st-meta">{esc(st.code)} · 市值{_fmt_cap(st.total_cap_yi)}</div>
           </div>
-          <div class="st-chart">
-            {_svg_sparkline(st.intraday, ref_price=st.prev_close, width=116.0, height=34.0, stroke_w=1.9, dot_r=2.6, fill_color='#e0e0e0')}
+          <div class="st-chart-col">
+            <div class="st-chart">
+              {_svg_sparkline(st.intraday, ref_price=st.prev_close, width=114.0, height=30.0, stroke_w=1.9, dot_r=2.5, fill_color='#e0e0e0')}
+            </div>
+            <div class="st-hl">{st.low:.2f}–{st.high:.2f} · 振{st.amplitude:.1f}%</div>
           </div>
-          <div class="st-price">{st.price:,.2f}</div>
-          <div class="st-chg">{_fmt_pct_pill(st.change_pct)}</div>
+          <div class="st-metrics">
+            <div class="sm-line"><span>换手<b>{st.turnover_rate:.2f}%</b></span><span>量比<b>{st.vol_ratio:.2f}</b></span></div>
+            <div class="sm-line"><span>成交<b>{_fmt_turnover(st.turnover_yi)}</b></span><span>PE<b>{_fmt_pe(st.pe_ttm)}</b></span></div>
+          </div>
+          <div class="st-right">
+            <div class="st-price">{st.price:,.2f}</div>
+            <div class="st-chg">{_fmt_pct_pill(st.change_pct, 'pct-sm')}</div>
+          </div>
         </div>
         """
         for st in snap.watchlist[:6]
@@ -388,7 +415,7 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   }}
   .tbl-head {{
     display: grid;
-    grid-template-columns: 1.32fr 1.16fr 0.78fr 0.94fr;
+    grid-template-columns: 1.18fr 1.18fr 1.48fr 0.88fr;
     font-size: 11px;
     font-weight: 700;
     color: #666;
@@ -397,7 +424,8 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     flex-shrink: 0;
   }}
   .tbl-head span:nth-child(2) {{ text-align: center; }}
-  .tbl-head span:nth-child(n+3) {{ text-align: right; }}
+  .tbl-head span:nth-child(3) {{ text-align: center; }}
+  .tbl-head span:nth-child(4) {{ text-align: right; }}
 
   .st-list {{
     flex: 1;
@@ -408,8 +436,9 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   }}
   .st-row {{
     display: grid;
-    grid-template-columns: 1.32fr 1.16fr 0.78fr 0.94fr;
+    grid-template-columns: 1.18fr 1.18fr 1.48fr 0.88fr;
     align-items: center;
+    gap: 4px;
     padding: 4px 2px;
     border-bottom: 1px solid #e2e2e2;
   }}
@@ -423,29 +452,74 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     font-size: 16px;
     font-weight: 900;
     color: #0d0d0d;
-    line-height: 1.15;
+    line-height: 1.18;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .st-meta {{
-    font-size: 11px;
-    font-weight: 600;
-    color: #666;
-    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #555;
+    margin-top: 3px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }}
+  .st-chart-col {{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 3px;
   }}
   .st-chart {{
-    padding: 0 6px;
+    width: 100%;
     display: flex;
     align-items: center;
   }}
+  .st-hl {{
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #555;
+    margin-top: 1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }}
+  .st-metrics {{
+    background: #f5f5f5;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    padding: 4px 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }}
+  .sm-line {{
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: #555;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }}
+  .sm-line b {{
+    color: #111;
+    font-weight: 800;
+    margin-left: 2px;
+  }}
+  .st-right {{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+  }}
   .st-price {{
     text-align: right;
-    font-size: 16px;
-    font-weight: 800;
+    font-size: 16.5px;
+    font-weight: 900;
+    line-height: 1.05;
     font-variant-numeric: tabular-nums;
-    color: #111;
+    color: #0d0d0d;
   }}
   .st-chg {{ text-align: right; }}
 
@@ -564,10 +638,10 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
         <span class="sec-upd">{"LIVE QUOTE · 5 / 5" if snap.live_ok else "OFFLINE DEMO · 5 / 5"}</span>
       </div>
       <div class="tbl-head">
-        <span>名称 / 成交</span>
-        <span>当日分时</span>
-        <span>最新价</span>
-        <span>涨跌幅</span>
+        <span>名称 / 市值</span>
+        <span>当日分时 / 振幅</span>
+        <span>换手 · 量比 · 成交 · PE</span>
+        <span>最新价 / 涨跌</span>
       </div>
       <div class="st-list">
         {watch_rows_html}
