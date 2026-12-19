@@ -83,13 +83,23 @@ def main() -> None:
     if args.all_scenes:
         rendered_images = {}
         for name, render_fn in SCENES.items():
-            img = render_fn(now, weather, ai)
-            rendered_images[name] = img
-            fname = SCENE_OUTPUT_FILENAMES.get(name, f"{name}.png")
-            saved = save_kindle_png(img, out_dir / fname)
-            print(f"[Kindle AI Canvas] Saved {name} -> {saved}")
-        saved_primary = save_kindle_png(rendered_images[primary_scene], out_path)
-        print(f"[Kindle AI Canvas] Saved primary ({primary_scene}) -> {saved_primary}")
+            try:
+                img = render_fn(now, weather, ai)
+                rendered_images[name] = img
+                fname = SCENE_OUTPUT_FILENAMES.get(name, f"{name}.png")
+                saved = save_kindle_png(img, out_dir / fname)
+                print(f"[Kindle AI Canvas] Saved {name} -> {saved}")
+            except Exception as exc:
+                print(f"[Kindle AI Canvas WARN] Scene '{name}' failed, continuing: {exc}")
+        if primary_scene in rendered_images:
+            saved_primary = save_kindle_png(rendered_images[primary_scene], out_path)
+            print(f"[Kindle AI Canvas] Saved primary ({primary_scene}) -> {saved_primary}")
+        elif rendered_images:
+            fallback_name, fallback_img = next(iter(rendered_images.items()))
+            saved_primary = save_kindle_png(fallback_img, out_path)
+            print(f"[Kindle AI Canvas] Saved fallback primary ({fallback_name}) -> {saved_primary}")
+        else:
+            raise RuntimeError("All scenes failed to render.")
     else:
         img = SCENES[primary_scene](now, weather, ai)
         saved = save_kindle_png(img, out_path)

@@ -187,28 +187,36 @@ class AIClient:
 
     def _pollinations_generate(self, prompt: str, width: int = 600, height: int = 800) -> bytes:
         """100% free, zero-billing, zero-key FLUX image generation via Pollinations.ai."""
-        model = "flux"
+        preferred = "flux"
         if ":" in self.image_model:
-            model = self.image_model.split(":", 1)[1].strip() or "flux"
-        # Keep URL prompt concise (< 450 chars) so proxies/servers never reject long URLs
-        short_prompt = " ".join(prompt.split())[:420]
-        seed = random.randint(1, 999999)
-        params = urlencode(
-            {
-                "width": width,
-                "height": height,
-                "model": model,
-                "nologo": "true",
-                "seed": seed,
-            }
-        )
-        url = f"https://image.pollinations.ai/prompt/{quote(short_prompt)}?{params}"
-        req = Request(url, headers={"User-Agent": "KindleAICanvas/2.2"})
-        with urlopen(req, timeout=90) as resp:
-            data = resp.read()
-            if len(data) < 2000:
-                raise RuntimeError("Pollinations returned empty/invalid image, please retry.")
-            return data
+            preferred = self.image_model.split(":", 1)[1].strip() or "flux"
+        short_prompt = " ".join(prompt.split())[:380]
+        last_err: Optional[Exception] = None
+
+        for model in dict.fromkeys([preferred, "turbo"]):
+            try:
+                seed = random.randint(1, 999999)
+                params = urlencode(
+                    {
+                        "width": width,
+                        "height": height,
+                        "model": model,
+                        "nologo": "true",
+                        "seed": seed,
+                    }
+                )
+                url = f"https://image.pollinations.ai/prompt/{quote(short_prompt)}?{params}"
+                req = Request(url, headers={"User-Agent": "KindleAICanvas/2.2"})
+                with urlopen(req, timeout=45) as resp:
+                    ctype = (resp.headers.get("Content-Type") or "").lower()
+                    data = resp.read()
+                    if not ctype.startswith("image/") or len(data) < 2000:
+                        raise RuntimeError(f"Pollinations returned non-image response ({ctype or 'unknown'})")
+                    return data
+            except Exception as exc:
+                last_err = exc
+                print(f"[Pollinations WARN] model={model} failed: {exc}")
+        raise last_err or RuntimeError("Pollinations image generation failed")
 
     def _http_post_json(self, url: str, headers: dict, payload: dict, timeout: int = 60) -> dict:
         body = json.dumps(payload).encode("utf-8")

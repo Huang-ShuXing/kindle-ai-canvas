@@ -109,14 +109,25 @@ def render_art_frame(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image
     art_w = frame_box[2] - frame_box[0] - 8
     art_h = frame_box[3] - frame_box[1] - 8
 
-    raw_bytes = ai.generate_image(brief["image_prompt"], size="768x1024")
+    raw_bytes = None
+    try:
+        raw_bytes = ai.generate_image(brief["image_prompt"], size="768x1024")
+    except Exception as exc:
+        print(f"[Art Frame WARN] AI image generation failed, falling back to built-in ink art: {exc}")
+
+    artwork = None
+    art_source = "Built-in Ink Art"
     if raw_bytes:
-        artwork = prepare_eink_artwork(raw_bytes, (art_w, art_h), contrast=1.28, dither_16_levels=True)
-        art_source = "AI Generated Art"
-    else:
+        try:
+            artwork = prepare_eink_artwork(raw_bytes, (art_w, art_h), contrast=1.28, dither_16_levels=True)
+            art_source = "AI Generated Art"
+        except Exception as exc:
+            print(f"[Art Frame WARN] Invalid AI image payload, falling back to built-in ink art: {exc}")
+
+    if artwork is None:
         seed = int(now.strftime("%Y%m%d%H"))
         artwork = _procedural_ink_landscape((art_w, art_h), seed=seed, is_night=(now.hour >= 19 or now.hour < 6))
-        art_source = "Built-in Ink Art (配置 AI_IMAGE_MODEL 解锁 AI 实时绘画)"
+        art_source = "Built-in Ink Art"
 
     # Double museum mat border
     draw.rectangle(frame_box, outline=20, width=3)
