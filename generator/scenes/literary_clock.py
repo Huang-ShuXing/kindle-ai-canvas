@@ -63,8 +63,8 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     width: 600px;
     height: 800px;
     overflow: hidden;
-    background: #efefef;
-    color: #111111;
+    background: #ffffff;
+    color: #000000;
     font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "Noto Sans CJK SC", serif;
     -webkit-font-smoothing: antialiased;
   }}
@@ -99,19 +99,19 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     margin-bottom: 10px;
   }}
   .tag-pill {{
-    background: #e9e9e9;
-    border: 1.5px solid #111;
+    background: #f5f5f5;
+    border: 1.8px solid #000;
     border-radius: 6px;
     padding: 4px 12px;
-    font-size: 13px;
+    font-size: 13.5px;
     font-weight: 900;
     letter-spacing: 1.5px;
-    color: #111;
+    color: #000;
   }}
   .page-badge {{
-    font-size: 12px;
-    font-weight: 700;
-    color: #555;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #2c2c2c;
     letter-spacing: 1px;
   }}
 
@@ -126,12 +126,12 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
   }}
   .clock-sub {{
     font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    color: #3a3a3a;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #1a1a1a;
     letter-spacing: 1px;
     padding-top: 10px;
-    border-top: 1px solid #d0d0d0;
+    border-top: 1px solid #b5b5b5;
     width: 100%;
   }}
 
@@ -154,17 +154,17 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     margin-bottom: 14px;
   }}
   .passage-txt {{
-    font-size: 25px;
-    font-weight: 600;
-    line-height: 1.68;
-    color: #141414;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.66;
+    color: #000000;
     letter-spacing: 0.5px;
     text-align: justify;
   }}
 
   .foot-card {{
-    background: #e9e9e9;
-    border: 2px solid #111;
+    background: #f5f5f5;
+    border: 2px solid #000;
     border-radius: 12px;
     padding: 12px 18px;
     display: flex;
@@ -175,9 +175,9 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   }}
   .epigraph {{
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #111;
+    font-size: 15px;
+    font-weight: 800;
+    color: #000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

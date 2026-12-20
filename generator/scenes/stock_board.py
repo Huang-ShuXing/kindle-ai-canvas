@@ -234,8 +234,8 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     width: 600px;
     height: 800px;
     overflow: hidden;
-    background: #efefef;
-    color: #111111;
+    background: #ffffff;
+    color: #000000;
     font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
@@ -251,14 +251,14 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
 
   .card {{
     background: #ffffff;
-    border: 2px solid #111111;
+    border: 2px solid #000000;
     border-radius: 12px;
     padding: 11px 14px;
   }}
   .card-tint {{
-    background: #e9e9e9;
-    border: 2px solid #111111;
-    border-top: 6px solid #111111;
+    background: #f5f5f5;
+    border: 2px solid #000000;
+    border-top: 6px solid #000000;
     border-radius: 12px;
     padding: 9px 14px 10px 14px;
   }}
@@ -493,18 +493,18 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     min-width: 0;
   }}
   .st-name {{
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 900;
-    color: #0d0d0d;
+    color: #000000;
     line-height: 1.18;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .st-meta {{
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    color: #555;
+    color: #2b2b2b;
     margin-top: 3px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -521,16 +521,16 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     align-items: center;
   }}
   .st-hl {{
-    font-size: 9.8px;
+    font-size: 10px;
     font-weight: 700;
-    color: #555;
+    color: #2b2b2b;
     margin-top: 1px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }}
   .st-metrics {{
-    background: #f5f5f5;
-    border: 1px solid #d4d4d4;
+    background: #fafafa;
+    border: 1px solid #aaaaaa;
     border-radius: 6px;
     padding: 4px 7px;
     display: flex;
@@ -540,15 +540,15 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   .sm-line {{
     display: flex;
     justify-content: space-between;
-    font-size: 10.5px;
-    color: #555;
-    font-weight: 600;
+    font-size: 10.8px;
+    color: #333333;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }}
   .sm-line b {{
-    color: #111;
-    font-weight: 800;
+    color: #000000;
+    font-weight: 900;
     margin-left: 2px;
   }}
   .st-right {{
@@ -590,8 +590,8 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     gap: 6px;
   }}
   .sec-chip {{
-    background: #f2f2f2;
-    border: 1.5px solid #333;
+    background: #f8f8f8;
+    border: 1.5px solid #000;
     border-radius: 6px;
     padding: 4px 5px;
     text-align: center;
@@ -599,24 +599,24 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   }}
   .sc-n {{
     display: block;
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #111;
+    font-size: 12px;
+    font-weight: 900;
+    color: #000;
   }}
   .sc-v {{
     display: block;
-    font-size: 11.5px;
+    font-size: 11.8px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
     margin-top: 1px;
   }}
   .sc-up {{ color: #000; }}
-  .sc-dn {{ color: #555; }}
+  .sc-dn {{ color: #333; }}
 
   /* 4. Bottom AI Market Note Card */
   .note-card {{
     background: #ffffff;
-    border: 2px solid #111;
+    border: 2px solid #000;
     border-radius: 12px;
     padding: 9px 14px;
     display: flex;
@@ -627,8 +627,8 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
   .note-badge {{
     font-size: 11.5px;
     font-weight: 900;
-    background: #e9e9e9;
-    border: 1.5px solid #111;
+    background: #f5f5f5;
+    border: 1.5px solid #000;
     border-radius: 6px;
     padding: 5px 8px;
     line-height: 1.15;
@@ -636,10 +636,10 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     flex-shrink: 0;
   }}
   .note-txt {{
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     line-height: 1.42;
-    color: #111;
+    color: #000;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;

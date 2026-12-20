@@ -185,8 +185,8 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     width: 600px;
     height: 800px;
     overflow: hidden;
-    background: #efefef;
-    color: #111111;
+    background: #ffffff;
+    color: #000000;
     font-family: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
     -webkit-font-smoothing: antialiased;
   }}
@@ -211,15 +211,15 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
   }}
   .card {{
     background: #ffffff;
-    border: 2px solid #111111;
+    border: 2px solid #000000;
     border-radius: 12px;
     padding: 12px 15px;
   }}
   .card-dark {{
-    background: #e9e9e9;
-    color: #111111;
-    border: 2px solid #111111;
-    border-top: 6px solid #111111;
+    background: #f5f5f5;
+    color: #000000;
+    border: 2px solid #000000;
+    border-top: 6px solid #000000;
     border-radius: 12px;
     padding: 10px 15px 12px 15px;
     display: flex;
@@ -280,16 +280,16 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     line-height: 1.2;
   }}
   .w-sub {{
-    font-size: 12.5px;
-    color: #3f3f3f;
-    font-weight: 600;
+    font-size: 13px;
+    color: #222222;
+    font-weight: 700;
     margin-top: 4px;
   }}
   .w-tip {{
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #1a1a1a;
-    border-top: 1px solid #b8b8b8;
+    font-size: 14px;
+    font-weight: 700;
+    color: #000000;
+    border-top: 1px solid #999999;
     padding-top: 7px;
     white-space: nowrap;
     overflow: hidden;
@@ -334,27 +334,27 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
 
   /* Featured #1 Story Band */
   .lead-row {{
-    background: #f2f2f2;
-    border-left: 5px solid #111;
+    background: #f7f7f7;
+    border-left: 5px solid #000;
     border-radius: 0 7px 7px 0;
     padding: 8px 11px;
     margin-bottom: 4px;
   }}
   .lead-pill {{
-    background: #111 !important;
+    background: #000 !important;
     color: #fff !important;
   }}
   .lead-h {{
-    font-size: 19.5px !important;
+    font-size: 20px !important;
   }}
   .lead-p {{
-    color: #2b2b2b !important;
+    color: #111111 !important;
   }}
 
   /* Secondary Stories #2-#5 */
   .row {{
     padding: 6px 2px 7px 2px;
-    border-bottom: 1px solid #dcdcdc;
+    border-bottom: 1px solid #cccccc;
   }}
   .row:last-child {{
     border-bottom: none;
@@ -367,27 +367,28 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     margin-bottom: 4px;
   }}
   .pill {{
-    font-size: 11.5px;
-    font-weight: 700;
-    background: #111;
+    font-size: 12px;
+    font-weight: 800;
+    background: #000;
     color: #fff;
     border-radius: 4px;
     padding: 2px 7px;
     flex-shrink: 0;
   }}
   .r-h {{
-    font-size: 18.5px;
+    font-size: 19px;
     font-weight: 900;
-    line-height: 1.25;
-    color: #0d0d0d;
+    line-height: 1.24;
+    color: #000000;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .r-p {{
-    font-size: 14px;
-    color: #3d3d3d;
-    line-height: 1.44;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #1c1c1c;
+    line-height: 1.42;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
