@@ -18,6 +18,7 @@ from generator.eink_render import (
     new_canvas,
 )
 from generator.html_render import render_html_to_kindle_image
+from generator.news_curation import fit_complete_text
 from generator.stocks import AShareSnapshot, QuoteItem, fetch_ashare_snapshot
 from generator.weather import WeatherInfo
 
@@ -137,7 +138,7 @@ def _compose_market_note(ai: AIClient, now: datetime, snap: AShareSnapshot) -> s
         ),
     )
     if payload and payload.get("note"):
-        return str(payload["note"]).strip()
+        return fit_complete_text(str(payload["note"]), 46.0, is_sentence=True)
 
     sh = snap.sh_index
     dir_word = "震荡走强" if sh.change_pct >= 0 else "震荡整理"
@@ -636,14 +637,10 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     flex-shrink: 0;
   }}
   .note-txt {{
-    font-size: 14px;
+    font-size: 13.8px;
     font-weight: 800;
     line-height: 1.42;
     color: #000;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 </style>
 </head>

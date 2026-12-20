@@ -18,7 +18,7 @@ from generator.eink_render import (
     new_canvas,
 )
 from generator.html_render import render_html_to_kindle_image
-from generator.news import fetch_trending_news
+from generator.news_curation import display_units, get_curated_daily_brief
 from generator.weather import WeatherInfo
 
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -103,13 +103,15 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
     rows_parts = []
     for idx, st in enumerate(stories):
         num = idx + 6
+        hl = st["headline"]
+        compact_cls = " r-h-sm" if display_units(hl) > 16.5 else ""
         if idx == 0:
             rows_parts.append(
                 f"""
                 <div class="lead-row">
                   <div class="r-top">
                     <span class="pill lead-pill">0{num} · {esc(st['tag'])}</span>
-                    <div class="r-h lead-h">{esc(st['headline'])}</div>
+                    <div class="r-h lead-h{compact_cls}">{esc(hl)}</div>
                   </div>
                   <div class="r-p lead-p">{esc(st['summary'])}</div>
                 </div>
@@ -122,7 +124,7 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
                 <div class="row">
                   <div class="r-top">
                     <span class="pill">{num_str} · {esc(st['tag'])}</span>
-                    <div class="r-h">{esc(st['headline'])}</div>
+                    <div class="r-h{compact_cls}">{esc(hl)}</div>
                   </div>
                   <div class="r-p">{esc(st['summary'])}</div>
                 </div>
@@ -214,25 +216,19 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
     color: #3f3f3f;
   }}
   .t-kw {{
-    font-size: 21px;
+    font-size: 20px;
     font-weight: 900;
     color: #0d0d0d;
     line-height: 1.2;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }}
   .t-note {{
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #000000;
     line-height: 1.38;
     border-top: 1px solid #999999;
     padding-top: 6px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 
   /* 2. Center Full-Density News Card */
@@ -310,18 +306,15 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
     line-height: 1.25;
     color: #0b0b0b;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }}
+  .r-h-sm {{
+    font-size: 16.5px !important;
   }}
   .r-p {{
     font-size: 14px;
     font-weight: 400;
     color: #242424;
     line-height: 1.44;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 
   /* 3. Bottom Insight Card */
@@ -352,10 +345,6 @@ def _build_news_more_html(now: datetime, data: dict) -> str:
     font-weight: 700;
     line-height: 1.42;
     color: #111;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 </style>
 </head>
@@ -408,8 +397,14 @@ def _pillow_fallback_news_more(now: datetime, data: dict) -> Image.Image:
 
 
 def render_news_more(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image.Image:
-    raw_news = fetch_trending_news(max_items=26)
-    data = _curate_extended_news(ai, now, weather, raw_news)
+    brief = get_curated_daily_brief(ai, now, weather)
+    data = {
+        "trend_keyword": brief["trend_keyword"],
+        "trend_note": brief["trend_note"],
+        "tip": brief["extra_tip"],
+        "stories": brief["page2_stories"],
+        "ai_powered": brief["ai_powered"],
+    }
     html_doc = _build_news_more_html(now, data)
     rendered = render_html_to_kindle_image(html_doc)
     if rendered is not None:

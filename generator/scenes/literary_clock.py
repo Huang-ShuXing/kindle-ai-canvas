@@ -12,6 +12,7 @@ from generator.eink_render import (
     new_canvas,
 )
 from generator.html_render import render_html_to_kindle_image
+from generator.news_curation import fit_complete_text
 from generator.weather import WeatherInfo
 
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -32,9 +33,9 @@ def _compose_clock_text(ai: AIClient, now: datetime, weather: WeatherInfo) -> di
     )
     if payload and all(k in payload for k in ("passage", "tag")):
         return {
-            "tag": str(payload.get("tag", "静谧时刻")).strip()[:10],
-            "passage": str(payload.get("passage", "")).strip(),
-            "epigraph": str(payload.get("epigraph", "")).strip()
+            "tag": fit_complete_text(str(payload.get("tag", "静谧时刻")), 9.0) or "静谧时刻",
+            "passage": fit_complete_text(str(payload.get("passage", "")), 105.0, is_sentence=True),
+            "epigraph": fit_complete_text(str(payload.get("epigraph", "")), 22.0, is_sentence=True)
             or "慢下来，才听得见时间落纸的声音。",
         }
 
@@ -176,12 +177,10 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   }}
   .epigraph {{
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
     color: #000;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }}
   .brand {{
     font-size: 11px;

@@ -18,7 +18,7 @@ from generator.eink_render import (
     new_canvas,
 )
 from generator.html_render import render_html_to_kindle_image
-from generator.news import fetch_trending_news
+from generator.news_curation import display_units, get_curated_daily_brief
 from generator.weather import WeatherInfo
 
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -148,32 +148,35 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     stories = data["stories"][:5]
     rows_html_parts = []
     for idx, st in enumerate(stories):
+        hl = st["headline"]
         if idx == 0:
-            # Story #1 highlighted in a subtle soft-gray editorial lead card
+            compact_cls = " r-h-sm" if display_units(hl) > 16.0 else ""
             rows_html_parts.append(
                 f"""
                 <div class="lead-row">
                   <div class="r-top">
                     <span class="pill lead-pill">头条 · {esc(st['tag'])}</span>
-                    <div class="r-h lead-h">{esc(st['headline'])}</div>
+                    <div class="r-h lead-h{compact_cls}">{esc(hl)}</div>
                   </div>
                   <div class="r-p lead-p">{esc(st['summary'])}</div>
                 </div>
                 """
             )
         else:
+            compact_cls = " r-h-sm" if display_units(hl) > 17.5 else ""
             rows_html_parts.append(
                 f"""
                 <div class="row">
                   <div class="r-top">
                     <span class="pill">{esc(st['tag'])}</span>
-                    <div class="r-h">{esc(st['headline'])}</div>
+                    <div class="r-h{compact_cls}">{esc(hl)}</div>
                   </div>
                   <div class="r-p">{esc(st['summary'])}</div>
                 </div>
                 """
             )
     rows_html = "\n".join(rows_html_parts)
+    wtip_cls = " w-tip-sm" if display_units(data["weather_tip"]) > 17.0 else ""
 
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -288,14 +291,15 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     margin-top: 4px;
   }}
   .w-tip {{
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #000000;
     border-top: 1px solid #999999;
     padding-top: 7px;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }}
+  .w-tip-sm {{
+    font-size: 12.2px;
   }}
 
   /* 2. Center Full-Density 5-Story News Card (fills cleanly with ZERO dead space!) */
@@ -383,18 +387,15 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     line-height: 1.25;
     color: #0b0b0b;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  }}
+  .r-h-sm {{
+    font-size: 16.5px !important;
   }}
   .r-p {{
     font-size: 14px;
     font-weight: 400;
     color: #242424;
     line-height: 1.44;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 
   /* 3. Bottom Editorial Quote Card (height: ~68px) */
@@ -421,10 +422,6 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     font-weight: 700;
     line-height: 1.42;
     color: #111;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }}
 </style>
 </head>
@@ -447,7 +444,7 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
             <div class="w-sub">{weather.min_c:.0f}°~{weather.max_c:.0f}°C · 湿度{weather.humidity}%</div>
           </div>
         </div>
-        <div class="w-tip">{esc(data['weather_tip'])}</div>
+        <div class="w-tip{wtip_cls}">{esc(data['weather_tip'])}</div>
       </div>
     </section>
 
@@ -486,8 +483,13 @@ def _pillow_fallback_dashboard(now: datetime, weather: WeatherInfo, data: dict) 
 
 
 def render_dashboard(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image.Image:
-    raw_news = fetch_trending_news(max_items=16)
-    data = _curate_bento_content(ai, now, weather, raw_news)
+    brief = get_curated_daily_brief(ai, now, weather)
+    data = {
+        "weather_tip": brief["weather_tip"],
+        "quote": brief["quote"],
+        "stories": brief["page1_stories"],
+        "ai_powered": brief["ai_powered"],
+    }
     html_doc = _build_bento_html(now, weather, data)
     rendered = render_html_to_kindle_image(html_doc)
     if rendered is not None:
