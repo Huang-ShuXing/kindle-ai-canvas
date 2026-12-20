@@ -15,6 +15,7 @@ Every column strictly guarantees:
 from datetime import datetime
 import html as html_lib
 import json
+import os
 from pathlib import Path
 from typing import Any
 from PIL import Image
@@ -66,6 +67,40 @@ def existing_serial_pages(
             return valid
     found = sorted(p.name for p in out_dir.glob(f"{prefix}_*.png"))
     return found[:max_pages]
+
+
+def should_skip_serial_refresh(
+    now: datetime,
+    prev_meta: dict[str, Any],
+    prev_pages: list[str],
+    default_hours: float = 3.5,
+) -> tuple[bool, str]:
+    """Skip calling AI/APIs if previous serial pages exist and are younger than SERIAL_REFRESH_HOURS."""
+    if not prev_pages:
+        return False, "no previous pages"
+    if (os.getenv("FORCE_REFRESH_SERIALS") or "").strip().lower() in ("1", "true", "yes"):
+        return False, "forced refresh"
+
+    try:
+        min_hours = float((os.getenv("SERIAL_REFRESH_HOURS") or str(default_hours)).strip())
+    except ValueError:
+        min_hours = default_hours
+    if min_hours <= 0:
+        return False, "cooldown disabled"
+
+    updated_raw = str(prev_meta.get("updated_at") or "").strip()
+    if not updated_raw:
+        return False, "no timestamp"
+    try:
+        prev_dt = datetime.strptime(updated_raw, "%Y-%m-%d %H:%M")
+    except ValueError:
+        return False, "invalid timestamp"
+
+    now_naive = now.replace(tzinfo=None)
+    elapsed_hours = (now_naive - prev_dt).total_seconds() / 3600.0
+    if 0 <= elapsed_hours < min_hours:
+        return True, f"updated {elapsed_hours:.1f}h ago (< {min_hours:.1f}h cooldown)"
+    return False, f"elapsed {elapsed_hours:.1f}h >= {min_hours:.1f}h"
 
 
 def sanitize_serial_article(
@@ -680,6 +715,11 @@ def generate_deep_read_deck(
     prev_pages = existing_serial_pages(out_dir, "deep", prev_meta)
     prev_topic = str(prev_meta.get("title") or "").strip()
     history = prev_meta.get("history") if isinstance(prev_meta.get("history"), list) else []
+
+    skip, reason = should_skip_serial_refresh(now, prev_meta, prev_pages)
+    if skip:
+        print(f"[深度专题] Cooldown active ({reason}); reusing {len(prev_pages)} pages (0 tokens).")
+        return prev_pages
 
     raw_news = fetch_trending_news(max_items=45)
     article = _curate_deep_read(ai, now, raw_news, prev_topic=prev_topic, history=history)

@@ -16,6 +16,7 @@ from generator.scenes.deep_read import (
     load_serial_meta,
     render_and_save_serial,
     sanitize_serial_article,
+    should_skip_serial_refresh,
 )
 
 META_FILENAME = "gh_ai_meta.json"
@@ -136,6 +137,11 @@ def generate_github_ai_deck(
     prev_pages = existing_serial_pages(out_dir, "gh", prev_meta)
     prev_repo = str(prev_meta.get("repo") or "").strip()
     history = prev_meta.get("history") if isinstance(prev_meta.get("history"), list) else []
+
+    skip, reason = should_skip_serial_refresh(now, prev_meta, prev_pages)
+    if skip:
+        print(f"[GitHub AI] Cooldown active ({reason}); reusing {len(prev_pages)} pages (0 tokens).")
+        return prev_pages
 
     repos = fetch_trending_ai_repos(now, max_items=18)
     article, chosen_repo = _curate_github_ai(ai, now, repos, prev_repo=prev_repo, history=history)

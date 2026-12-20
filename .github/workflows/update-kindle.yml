@@ -19,6 +19,11 @@ on:
           - stock_board
           - art_frame
           - literary_clock
+      force_serials:
+        description: "强制立即刷新 3 大长文专栏（忽略 3.5 小时冷却）"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -53,6 +58,8 @@ jobs:
           ART_STYLE: ${{ secrets.ART_STYLE }}
           STOCK_WATCHLIST: ${{ secrets.STOCK_WATCHLIST }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERIAL_REFRESH_HOURS: ${{ secrets.SERIAL_REFRESH_HOURS || '3.5' }}
+          FORCE_REFRESH_SERIALS: ${{ github.event.inputs.force_serials || 'false' }}
           TZ_OFFSET_HOURS: "8"
         run: |
           python3 generator/main.py --all-scenes --output docs/display.png
