@@ -136,8 +136,15 @@ def _fetch_hacker_news(limit: int = 6) -> list[dict]:
     return items
 
 
+_NEWS_POOL_CACHE: list[dict] | None = None
+
+
 def fetch_trending_news(max_items: int = 55) -> list[dict]:
     """Fetch & round-robin interleave live headlines from 10 free Chinese & global platforms in parallel."""
+    global _NEWS_POOL_CACHE
+    if _NEWS_POOL_CACHE is not None and len(_NEWS_POOL_CACHE) >= min(max_items, 10):
+        return _NEWS_POOL_CACHE[:max_items]
+
     tasks = [
         lambda: _fetch_wallstreetcn(limit=10),
         lambda: _fetch_baidu_hot(limit=8),
@@ -181,4 +188,6 @@ def fetch_trending_news(max_items: int = 55) -> list[dict]:
         idx += 1
 
     print(f"[News] Collected {len(collected)} candidates from {len(buckets)} platforms")
+    if collected:
+        _NEWS_POOL_CACHE = collected
     return collected[:max_items]

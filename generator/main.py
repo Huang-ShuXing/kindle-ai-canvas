@@ -31,6 +31,7 @@ _load_dotenv_file(ROOT_DIR / ".env")
 from generator.ai_client import AIClient
 from generator.eink_render import save_kindle_png
 from generator.scenes import SCENES, pick_scene_by_time
+from generator.scenes.deep_read import generate_deep_read_deck
 from generator.weather import fetch_weather
 
 SCENE_OUTPUT_FILENAMES = {
@@ -112,13 +113,22 @@ def main() -> None:
         else:
             raise RuntimeError("All scenes failed to render.")
 
-        # Export ordered multi-page deck (deck_1.png .. deck_4.png) + plain-text deck.txt manifest
+        # Export ordered multi-page deck (deck_1.png .. deck_5.png + dynamic 1..5 deep_read pages)
         deck_files: list[str] = []
         for scene_name, deck_fname in DECK_ORDER:
             if scene_name in rendered_images:
                 saved_deck = save_kindle_png(rendered_images[scene_name], out_dir / deck_fname)
                 deck_files.append(deck_fname)
                 print(f"[Kindle AI Canvas] Saved deck page -> {saved_deck}")
+
+        try:
+            deep_pages = generate_deep_read_deck(now, weather, ai, out_dir)
+            deck_files.extend(deep_pages)
+        except Exception as exc:
+            print(f"[Kindle AI Canvas WARN] Deep Read failed, keeping prior deep pages if any: {exc}")
+            for existing in sorted(p.name for p in out_dir.glob("deep_*.png"))[:5]:
+                deck_files.append(existing)
+
         if deck_files:
             manifest_path = out_dir / "deck.txt"
             manifest_path.write_bytes(("\n".join(deck_files) + "\n").encode("utf-8"))

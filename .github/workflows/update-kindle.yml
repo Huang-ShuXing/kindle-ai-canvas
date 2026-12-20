@@ -61,5 +61,6 @@ jobs:
           git config user.name "kindle-ai-bot"
           git config user.email "kindle-ai-bot@users.noreply.github.com"
           git add docs/display.png docs/art.png docs/dashboard.png docs/clock.png docs/news2.png docs/stock.png docs/deck_*.png docs/deck.txt
-          git diff --staged --quiet || git commit -m "chore: update kindle 5-page deck"
+          git add -A -- 'docs/deep_*.png' docs/deep_read_meta.json || true
+          git diff --staged --quiet || git commit -m "chore: update kindle deck & deep read"
           git push

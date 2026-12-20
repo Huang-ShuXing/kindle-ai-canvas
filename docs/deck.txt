@@ -3,3 +3,6 @@ deck_2.png
 deck_3.png
 deck_4.png
 deck_5.png
+deep_1.png
+deep_2.png
+deep_3.png
