@@ -1,15 +1,22 @@
 # ==========================================================
-# Kindle AI Canvas 配置文件（可在 Kindle 菜单或 8888 网页修改）
+# Kindle AI Canvas v3.2 配置文件（可在 8888 网页或 KUAL 修改）
 # ==========================================================
 
 # 当前图片来源：github | local | custom
 SOURCE=github
 
-# 单图兼容模式画面：display.png | dashboard.png | news2.png | art.png | clock.png
+# 单图兼容模式画面：display.png | dashboard.png | news2.png | art.png | clock.png | stock.png
 SCENE_FILE=display.png
 
-# 云端定时同步间隔（分钟，默认每 60 分钟批量下载整组 4 张图到本地）
+# 云端定时同步间隔（分钟，默认 60 分钟；配合整点对齐按小时同步）
 INTERVAL_MINUTES=60
+
+# 整点对齐分钟：0~59=每小时第几分钟准时拉图（默认 5，即 :05 分拉刚出炉的新画报）；-1=关闭对齐按相对间隔
+SYNC_ALIGN_MINUTE=5
+
+# 夜间静默免打扰时段（24小时制，左闭右开；默认 1 到 6 即 01:00~05:59 不开 Wi-Fi、不轮播；设 -1 关闭）
+QUIET_START_HOUR=1
+QUIET_END_HOUR=6
 
 # 本地离线自动轮播开关：0=关闭（默认停在第1张，手动翻页） | 1=开启（离线定时轮播本地缓存图）
 SLIDESHOW_ENABLED=0

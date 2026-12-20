@@ -1,6 +1,6 @@
 #!/bin/sh
-# Pure POSIX / BusyBox-safe CGI Remote + Config Portal for Kindle AI Canvas v3.0
-# Accessible from your phone/PC over Wi-Fi OR directly on Kindle's browser!
+# Pure POSIX / BusyBox-safe CGI Remote + Config Portal for Kindle AI Canvas v3.2
+# Supports: Deck Remote (dynamic jump to all serial columns), Clock-Aligned Sync, Quiet Hours & Slideshow!
 
 export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:$PATH"
 
@@ -52,6 +52,13 @@ get_cfg() {
     fi
 }
 
+find_page_num() {
+    TARGET="$1"
+    if [ -f "$DECK_LIST" ]; then
+        grep -E '\.png$' "$DECK_LIST" | grep -n "^${TARGET}$" | head -n 1 | cut -d':' -f1
+    fi
+}
+
 MSG=""
 ACTION=$(get_param "action")
 
@@ -76,7 +83,7 @@ case "$ACTION" in
         ;;
     sync_now)
         sh "$MAIN_SH" sync_now </dev/null >/dev/null 2>&1 &
-        MSG="正在从云端批量下载最新 4 页画报到本地，约 5~10 秒后自动展示第 1 页..."
+        MSG="正在从云端批量下载最新整套画册到本地，约 8~15 秒后自动展示第 1 页..."
         ;;
     touch_on)
         sh "$MAIN_SH" touch_start_now >/dev/null 2>&1
@@ -90,6 +97,9 @@ case "$ACTION" in
         NEW_SOURCE=$(get_param "source")
         NEW_SCENE=$(get_param "scene")
         NEW_INTERVAL=$(get_param "interval")
+        NEW_ALIGN=$(get_param "align_min")
+        NEW_QSTART=$(get_param "quiet_start")
+        NEW_QEND=$(get_param "quiet_end")
         NEW_SLIDE_EN=$(get_param "slide_en")
         NEW_SLIDE_MIN=$(get_param "slide_min")
         NEW_TOUCH=$(get_param "touch_flip")
@@ -101,15 +111,21 @@ case "$ACTION" in
         [ -z "$NEW_SOURCE" ] && NEW_SOURCE="github"
         [ -z "$NEW_SCENE" ] && NEW_SCENE="display.png"
         [ -z "$NEW_INTERVAL" ] && NEW_INTERVAL="60"
+        [ -z "$NEW_ALIGN" ] && NEW_ALIGN="5"
+        [ -z "$NEW_QSTART" ] && NEW_QSTART="1"
+        [ -z "$NEW_QEND" ] && NEW_QEND="6"
         [ -z "$NEW_SLIDE_EN" ] && NEW_SLIDE_EN="0"
         [ -z "$NEW_SLIDE_MIN" ] && NEW_SLIDE_MIN="5"
         [ -z "$NEW_TOUCH" ] && NEW_TOUCH="1"
 
         cat > "$CONFIG_FILE" <<EOF
-# Kindle AI Canvas Config v3.0 (Updated via Web UI)
+# Kindle AI Canvas Config v3.2 (Updated via Web UI)
 SOURCE=${NEW_SOURCE}
 SCENE_FILE=${NEW_SCENE}
 INTERVAL_MINUTES=${NEW_INTERVAL}
+SYNC_ALIGN_MINUTE=${NEW_ALIGN}
+QUIET_START_HOUR=${NEW_QSTART}
+QUIET_END_HOUR=${NEW_QEND}
 SLIDESHOW_ENABLED=${NEW_SLIDE_EN}
 SLIDESHOW_MINUTES=${NEW_SLIDE_MIN}
 TOUCH_FLIP=${NEW_TOUCH}
@@ -120,10 +136,10 @@ CUSTOM_URL=${NEW_CUSTOM}
 EOF
 
         if [ "$ACTION" = "save_refresh" ]; then
-            MSG="配置已保存！正在立刻同步最新 4 页画报并刷新第 1 页..."
+            MSG="配置已保存！新同步时间与静默规则立即生效，正在立刻同步最新整套画册..."
             sh "$MAIN_SH" sync_now </dev/null >/dev/null 2>&1 &
         else
-            MSG="配置已保存成功！"
+            MSG="配置已保存！后台循环将在 15 秒内自动应用新时间设置。"
         fi
         ;;
 esac
@@ -131,6 +147,9 @@ esac
 SOURCE=$(get_cfg "SOURCE" "github")
 SCENE_FILE=$(get_cfg "SCENE_FILE" "display.png")
 INTERVAL=$(get_cfg "INTERVAL_MINUTES" "60")
+ALIGN_MIN=$(get_cfg "SYNC_ALIGN_MINUTE" "5")
+Q_START=$(get_cfg "QUIET_START_HOUR" "1")
+Q_END=$(get_cfg "QUIET_END_HOUR" "6")
 SLIDE_EN=$(get_cfg "SLIDESHOW_ENABLED" "0")
 SLIDE_MIN=$(get_cfg "SLIDESHOW_MINUTES" "5")
 TOUCH_CFG=$(get_cfg "TOUCH_FLIP" "1")
@@ -149,6 +168,20 @@ CUR_IDX="1"
 DECK_CNT="0"
 if [ -f "$DECK_LIST" ]; then
     DECK_CNT=$(grep -c -E '\.png$' "$DECK_LIST" 2>/dev/null || echo 0)
+fi
+
+PG_DEEP=$(find_page_num "deep_1.png")
+PG_GH=$(find_page_num "gh_1.png")
+PG_BIZ=$(find_page_num "biz_1.png")
+
+ALIGN_DESC="相对计时（每 ${INTERVAL} 分钟）"
+if [ "$ALIGN_MIN" -ge 0 ] 2>/dev/null && [ "$INTERVAL" -ge 60 ] 2>/dev/null; then
+    ALIGN_DESC="整点对齐（每小时 :$(printf '%02d' "$ALIGN_MIN") 分拉取）"
+fi
+
+QUIET_DESC="关闭（全天 24 小时同步）"
+if [ "$Q_START" -ge 0 ] 2>/dev/null && [ "$Q_END" -ge 0 ] 2>/dev/null && [ "$Q_START" -ne "$Q_END" ]; then
+    QUIET_DESC="$(printf '%02d:00 ~ %02d:00' "$Q_START" "$Q_END") 静默省电"
 fi
 
 SLIDE_LABEL="关闭（手动翻页）"
@@ -177,18 +210,21 @@ cat <<EOF
   h2 { font-size: 16px; margin: 0 0 10px 0; }
   .box { border: 2px solid #000; border-radius: 8px; padding: 12px; margin-bottom: 14px; background: #fafafa; }
   .msg { border: 2px solid #000; padding: 10px; font-weight: bold; margin-bottom: 14px; background: #e9e9e9; }
-  .status { font-size: 14px; line-height: 1.6; margin-bottom: 10px; background: #fff; border: 1px solid #888; padding: 8px 10px; border-radius: 6px; }
+  .status { font-size: 13.5px; line-height: 1.65; margin-bottom: 10px; background: #fff; border: 1px solid #888; padding: 8px 10px; border-radius: 6px; }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .grid2 { display: flex; gap: 10px; }
+  .grid2 > div { flex: 1; }
   .btn {
-    flex: 1; min-width: 96px; padding: 11px 8px; font-size: 15px; font-weight: bold;
+    flex: 1; min-width: 88px; padding: 11px 8px; font-size: 15px; font-weight: bold;
     border: 2px solid #000; border-radius: 6px; cursor: pointer; text-align: center;
     text-decoration: none; display: inline-block; box-sizing: border-box;
     background: #fff; color: #000;
   }
   .btn-dark { background: #000; color: #fff; }
   .btn-gray { background: #e9e9e9; color: #000; }
-  .btn-sm { min-width: 66px; padding: 9px 6px; font-size: 14px; }
+  .btn-sm { min-width: 60px; padding: 8px 5px; font-size: 13.5px; }
   label { display: block; font-weight: bold; margin-top: 12px; font-size: 14px; }
+  .hint { font-size: 12px; color: #555; margin-top: 3px; }
   input[type="text"], input[type="number"], select {
     width: 100%; box-sizing: border-box; font-size: 15px; padding: 8px; margin-top: 4px;
     border: 2px solid #000; border-radius: 6px; background: #fff; color: #000;
@@ -209,8 +245,9 @@ cat <<EOF
     <h2>📱 离线画册遥控器（零流量秒切）</h2>
     <div class="status">
       当前页面：<b>第 ${CUR_IDX} / ${DECK_CNT} 页</b><br/>
-      本地轮播：<b>${SLIDE_LABEL}</b><br/>
-      触屏翻页：<b>${TOUCH_LABEL}</b>
+      同步规则：<b>${ALIGN_DESC}</b><br/>
+      夜间静默：<b>${QUIET_DESC}</b><br/>
+      本地轮播：<b>${SLIDE_LABEL}</b> · 触屏翻页：<b>${TOUCH_LABEL}</b>
     </div>
 
     <div class="row">
@@ -220,15 +257,25 @@ cat <<EOF
 
     <div class="row">
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=1">1 墨报</a>
-      <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=2">2 深度</a>
-      <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=3">3 画作</a>
+      <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=2">2 续刊</a>
+      <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=3">3 画框</a>
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=4">4 时钟</a>
       <a class="btn btn-sm btn-gray" href="/cgi-bin/config.cgi?action=goto&page=5">5 A股</a>
     </div>
+EOF
 
+if [ -n "$PG_DEEP" ] || [ -n "$PG_GH" ] || [ -n "$PG_BIZ" ]; then
+    printf '    <div class="row">\n'
+    [ -n "$PG_DEEP" ] && printf '      <a class="btn btn-sm" href="/cgi-bin/config.cgi?action=goto&page=%s">📖 热点专题 (P%s)</a>\n' "$PG_DEEP" "$PG_DEEP"
+    [ -n "$PG_GH" ] && printf '      <a class="btn btn-sm" href="/cgi-bin/config.cgi?action=goto&page=%s">🐙 GitHub AI (P%s)</a>\n' "$PG_GH" "$PG_GH"
+    [ -n "$PG_BIZ" ] && printf '      <a class="btn btn-sm" href="/cgi-bin/config.cgi?action=goto&page=%s">💼 AI商业 (P%s)</a>\n' "$PG_BIZ" "$PG_BIZ"
+    printf '    </div>\n'
+fi
+
+cat <<EOF
     <div class="row">
       <a class="btn" href="/cgi-bin/config.cgi?action=toggle_slide">⏯ 开关本地轮播</a>
-      <a class="btn" href="/cgi-bin/config.cgi?action=sync_now">🔄 同步云端4张图</a>
+      <a class="btn" href="/cgi-bin/config.cgi?action=sync_now">🔄 立刻同步云端画册</a>
     </div>
 
     <div class="row">
@@ -238,32 +285,71 @@ cat <<EOF
   </div>
 
   <div class="box">
-    <h2>⚙ 同步与参数配置</h2>
+    <h2>⏰ 定时同步与夜间静默配置（改完立即生效）</h2>
     <form method="GET" action="/cgi-bin/config.cgi">
-      <label>图片来源模式 (Source)</label>
-      <select name="source">
-        <option value="github" $(sel "$SOURCE" "github")>GitHub Pages (免费云端 4 页画册)</option>
-        <option value="local" $(sel "$SOURCE" "local")>Local LAN (家里电脑局域网)</option>
-        <option value="custom" $(sel "$SOURCE" "custom")>Custom URL (自定义单张图片网址)</option>
-      </select>
+      <div class="grid2">
+        <div>
+          <label>同步间隔 (分钟)</label>
+          <input type="number" name="interval" value="${INTERVAL}" min="1" max="1440" />
+          <div class="hint">常用 60（每小时）或 120（每2小时）</div>
+        </div>
+        <div>
+          <label>整点对齐分钟 (0~59)</label>
+          <input type="number" name="align_min" value="${ALIGN_MIN}" min="-1" max="59" />
+          <div class="hint">填 5 = 每小时 :05 拉图；填 -1 关闭对齐</div>
+        </div>
+      </div>
 
-      <label>云端同步间隔 / 分钟 (默认 60 分钟批量下载到本地)</label>
-      <input type="number" name="interval" value="${INTERVAL}" min="1" max="1440" />
+      <div class="grid2">
+        <div>
+          <label>夜间静默开始 (小时)</label>
+          <input type="number" name="quiet_start" value="${Q_START}" min="-1" max="23" />
+          <div class="hint">默认 1（凌晨1点起）；填 -1 关闭静默</div>
+        </div>
+        <div>
+          <label>夜间静默结束 (小时)</label>
+          <input type="number" name="quiet_end" value="${Q_END}" min="0" max="23" />
+          <div class="hint">默认 6（早6点恢复，即 01:00~05:59 静默）</div>
+        </div>
+      </div>
 
-      <label>本地离线轮播默认开关</label>
-      <select name="slide_en">
-        <option value="0" $(sel "$SLIDE_EN" "0")>关闭（默认停在第 1 张，手动翻页/随时开启）</option>
-        <option value="1" $(sel "$SLIDE_EN" "1")>开启（离线按间隔自动循环播放本地 4 张图）</option>
-      </select>
-
-      <label>本地离线轮播间隔 / 分钟 (开启轮播后每几分钟换一页)</label>
-      <input type="number" name="slide_min" value="${SLIDE_MIN}" min="1" max="120" />
+      <div class="grid2">
+        <div>
+          <label>本地轮播默认开关</label>
+          <select name="slide_en">
+            <option value="0" $(sel "$SLIDE_EN" "0")>关闭（停在第 1 张）</option>
+            <option value="1" $(sel "$SLIDE_EN" "1")>开启（离线自动轮播）</option>
+          </select>
+        </div>
+        <div>
+          <label>本地轮播间隔 (分钟)</label>
+          <input type="number" name="slide_min" value="${SLIDE_MIN}" min="1" max="120" />
+        </div>
+      </div>
 
       <label>画册模式自动启用屏幕触控翻页</label>
       <select name="touch_flip">
         <option value="1" $(sel "$TOUCH_CFG" "1")>开启（点右侧=下页，点左侧=上页，点顶部=退出）</option>
         <option value="0" $(sel "$TOUCH_CFG" "0")>关闭（仅用手机网页或 KUAL 菜单翻页）</option>
       </select>
+
+      <label>图片来源模式 (Source)</label>
+      <select name="source">
+        <option value="github" $(sel "$SOURCE" "github")>GitHub Pages (免费云端多页画册)</option>
+        <option value="local" $(sel "$SOURCE" "local")>Local LAN (家里电脑局域网)</option>
+        <option value="custom" $(sel "$SOURCE" "custom")>Custom URL (自定义单张图片网址)</option>
+      </select>
+
+      <div class="grid2">
+        <div>
+          <label>GitHub 用户名</label>
+          <input type="text" name="gh_user" value="${GH_USER}" />
+        </div>
+        <div>
+          <label>GitHub 仓库名</label>
+          <input type="text" name="gh_repo" value="${GH_REPO}" />
+        </div>
+      </div>
 
       <label>单图兼容模式画面 (Legacy Scene)</label>
       <select name="scene">
@@ -275,12 +361,6 @@ cat <<EOF
         <option value="stock.png" $(sel "$SCENE_FILE" "stock.png")>A 股行情看板 (stock.png)</option>
       </select>
 
-      <label>GitHub 用户名</label>
-      <input type="text" name="gh_user" value="${GH_USER}" />
-
-      <label>GitHub 仓库名</label>
-      <input type="text" name="gh_repo" value="${GH_REPO}" />
-
       <label>本地电脑局域网地址 (Local 模式)</label>
       <input type="text" name="local_base" value="${LOCAL_BASE}" />
 
@@ -289,7 +369,7 @@ cat <<EOF
 
       <div class="row" style="margin-top:16px;">
         <button class="btn" type="submit" name="action" value="save">仅保存配置</button>
-        <button class="btn btn-dark" type="submit" name="action" value="save_refresh">保存并立刻同步4张图</button>
+        <button class="btn btn-dark" type="submit" name="action" value="save_refresh">保存并立刻同步画册</button>
       </div>
     </form>
   </div>

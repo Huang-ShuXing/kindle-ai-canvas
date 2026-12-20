@@ -66,6 +66,9 @@ load_config() {
     SOURCE=$(get_cfg "SOURCE" "github")
     SCENE_FILE=$(get_cfg "SCENE_FILE" "display.png")
     INTERVAL_MINUTES=$(get_cfg "INTERVAL_MINUTES" "60")
+    SYNC_ALIGN_MINUTE=$(get_cfg "SYNC_ALIGN_MINUTE" "5")
+    QUIET_START_HOUR=$(get_cfg "QUIET_START_HOUR" "1")
+    QUIET_END_HOUR=$(get_cfg "QUIET_END_HOUR" "6")
     SLIDESHOW_ENABLED=$(get_cfg "SLIDESHOW_ENABLED" "0")
     SLIDESHOW_MINUTES=$(get_cfg "SLIDESHOW_MINUTES" "5")
     TOUCH_FLIP=$(get_cfg "TOUCH_FLIP" "1")
@@ -393,6 +396,31 @@ stop_daemon() {
     log "Stopped AI Canvas daemon"
 }
 
+strip_zero() {
+    V=$(echo "$1" | sed 's/^0*//')
+    if [ -z "$V" ]; then
+        echo "0"
+    else
+        echo "$V"
+    fi
+}
+
+is_quiet_hour() {
+    # Args: cur_hour quiet_start quiet_end (0..23; start<0 or start==end disables quiet hours)
+    H="$1"
+    QS="$2"
+    QE="$3"
+    if [ "$QS" -lt 0 ] || [ "$QE" -lt 0 ] || [ "$QS" -eq "$QE" ]; then
+        return 1
+    fi
+    if [ "$QS" -lt "$QE" ]; then
+        [ "$H" -ge "$QS" ] && [ "$H" -lt "$QE" ] && return 0
+    else
+        [ "$H" -ge "$QS" ] || [ "$H" -lt "$QE" ] && return 0
+    fi
+    return 1
+}
+
 run_deck_loop() {
     MODE="$1"
     echo $$ > "$PID_FILE"
@@ -419,6 +447,13 @@ run_deck_loop() {
         start_touch_flip || true
     fi
 
+    # Record current hour slot if we already passed SYNC_ALIGN_MINUTE so we don't immediately double-sync
+    LAST_SYNC_SLOT=""
+    INIT_M=$(strip_zero "$(date '+%M')")
+    if [ "$SYNC_ALIGN_MINUTE" -ge 0 ] && [ "$INIT_M" -ge "$SYNC_ALIGN_MINUTE" ]; then
+        LAST_SYNC_SLOT=$(date '+%Y%m%d%H')
+    fi
+
     ELAPSED=0
     SLIDE_ELAPSED=0
     TICK=15
@@ -434,14 +469,40 @@ run_deck_loop() {
         SLIDE_SECS=$((SLIDESHOW_MINUTES * 60))
         [ "$SLIDE_SECS" -lt 30 ] && SLIDE_SECS=30
 
-        # 1. Scheduled cloud sync -> downloads all pages to cache/ & resets to Page 1
-        if [ "$ELAPSED" -ge "$SYNC_SECS" ]; then
-            log "Scheduled deck sync triggered (${INTERVAL_MINUTES}m)"
+        CUR_H=$(strip_zero "$(date '+%H')")
+        CUR_M=$(strip_zero "$(date '+%M')")
+        CUR_SLOT=$(date '+%Y%m%d%H')
+
+        # 0. Quiet hours (e.g. 01:00 ~ 05:59): skip Wi-Fi sync & auto-slideshow to save power
+        if is_quiet_hour "$CUR_H" "$QUIET_START_HOUR" "$QUIET_END_HOUR"; then
+            ELAPSED=0
+            SLIDE_ELAPSED=0
+            continue
+        fi
+
+        # 1. Decide whether a scheduled cloud sync is due
+        DO_SYNC=0
+        if [ "$SYNC_ALIGN_MINUTE" -ge 0 ] && [ "$SYNC_ALIGN_MINUTE" -le 59 ] && [ "$INTERVAL_MINUTES" -ge 60 ]; then
+            STEP_H=$((INTERVAL_MINUTES / 60))
+            [ "$STEP_H" -lt 1 ] && STEP_H=1
+            REM_H=$((CUR_H % STEP_H))
+            if [ "$REM_H" -eq 0 ] && [ "$CUR_M" -ge "$SYNC_ALIGN_MINUTE" ] && [ "$LAST_SYNC_SLOT" != "$CUR_SLOT" ]; then
+                DO_SYNC=1
+            fi
+        else
+            if [ "$ELAPSED" -ge "$SYNC_SECS" ]; then
+                DO_SYNC=1
+            fi
+        fi
+
+        if [ "$DO_SYNC" = "1" ]; then
+            log "Scheduled deck sync triggered (align=:${SYNC_ALIGN_MINUTE}, interval=${INTERVAL_MINUTES}m, time=${CUR_H}:${CUR_M})"
             sync_deck || true
             if [ "$MODE" = "battery" ]; then
                 log "Deck Battery Saver: turning Wi-Fi OFF after sync"
                 lipc-set-prop com.lab126.cmd wirelessEnable 0 2>/dev/null || true
             fi
+            LAST_SYNC_SLOT="$CUR_SLOT"
             ELAPSED=0
             SLIDE_ELAPSED=0
             continue
@@ -513,24 +574,32 @@ show_status_page() {
     SLIDE_STATE="OFF (Manual)"
     [ "$SLIDESHOW_ENABLED" = "1" ] && SLIDE_STATE="ON (Every ${SLIDESHOW_MINUTES}m)"
 
+    ALIGN_LABEL="Relative (${INTERVAL_MINUTES}m)"
+    [ "$SYNC_ALIGN_MINUTE" -ge 0 ] && ALIGN_LABEL="Clock :$(printf '%02d' "$SYNC_ALIGN_MINUTE") every ${INTERVAL_MINUTES}m"
+    QUIET_LABEL="Disabled"
+    if [ "$QUIET_START_HOUR" -ge 0 ] && [ "$QUIET_END_HOUR" -ge 0 ] && [ "$QUIET_START_HOUR" -ne "$QUIET_END_HOUR" ]; then
+        QUIET_LABEL="$(printf '%02d:00-%02d:00' "$QUIET_START_HOUR" "$QUIET_END_HOUR")"
+    fi
+
     "$EIPS" -c 2>/dev/null || true
-    "$EIPS" 2 2  "=== Kindle AI Canvas v3.0 Status ==="
+    "$EIPS" 2 2  "=== Kindle AI Canvas v3.2 Status ==="
     "$EIPS" 2 5  "Source      : $SOURCE (${GITHUB_USER}/${GITHUB_REPO})"
     "$EIPS" 2 7  "Cached Deck : Page ${CUR} / ${CNT}"
-    "$EIPS" 2 9  "Sync Every  : ${INTERVAL_MINUTES} min"
-    "$EIPS" 2 11 "Slideshow   : ${SLIDE_STATE}"
-    "$EIPS" 2 13 "Touch Flip  : ${TOUCH_STATE}"
-    "$EIPS" 2 16 "Kindle IP   : $IP"
-    "$EIPS" 2 18 "Battery     : $BATT"
-    "$EIPS" 2 20 "Web Remote  : $WEB_STATE"
-    "$EIPS" 2 23 "Phone Remote & Config URL:"
-    "$EIPS" 2 25 "http://${IP}:${WEB_PORT}/cgi-bin/config.cgi"
-    "$EIPS" 2 29 "Touch Flip Gestures:"
-    "$EIPS" 2 31 "  Right / Swipe Left  -> Next Page"
-    "$EIPS" 2 32 "  Left  / Swipe Right -> Prev Page"
-    "$EIPS" 2 33 "  Center Tap          -> Toggle Slideshow"
-    "$EIPS" 2 34 "  Top Bar Tap         -> Exit Touch Mode"
-    "$EIPS" 2 37 "(Tap screen or press power to return)"
+    "$EIPS" 2 9  "Sync Rule   : ${ALIGN_LABEL}"
+    "$EIPS" 2 11 "Quiet Hours : ${QUIET_LABEL}"
+    "$EIPS" 2 13 "Slideshow   : ${SLIDE_STATE}"
+    "$EIPS" 2 15 "Touch Flip  : ${TOUCH_STATE}"
+    "$EIPS" 2 18 "Kindle IP   : $IP"
+    "$EIPS" 2 20 "Battery     : $BATT"
+    "$EIPS" 2 22 "Web Remote  : $WEB_STATE"
+    "$EIPS" 2 25 "Phone Remote & Config URL:"
+    "$EIPS" 2 27 "http://${IP}:${WEB_PORT}/cgi-bin/config.cgi"
+    "$EIPS" 2 30 "Touch Flip Gestures:"
+    "$EIPS" 2 32 "  Right / Swipe Left  -> Next Page"
+    "$EIPS" 2 33 "  Left  / Swipe Right -> Prev Page"
+    "$EIPS" 2 34 "  Center Tap          -> Toggle Slideshow"
+    "$EIPS" 2 35 "  Top Bar Tap         -> Exit Touch Mode"
+    "$EIPS" 2 38 "(Tap screen or press power to return)"
 }
 
 stop_web_server() {
