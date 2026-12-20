@@ -95,7 +95,7 @@ def get_curated_daily_brief(ai: AIClient, now: datetime, weather: WeatherInfo) -
     if cache_key in _BRIEF_CACHE:
         return _BRIEF_CACHE[cache_key]
 
-    raw_news = fetch_trending_news(max_items=32)
+    raw_news = fetch_trending_news(max_items=55)
     news_lines = (
         "\n".join(f"- [{n['source']}] {n['title']}" for n in raw_news)
         if raw_news
@@ -112,9 +112,9 @@ def get_curated_daily_brief(ai: AIClient, now: datetime, weather: WeatherInfo) -
             f"当前时间：{now.strftime('%Y年%m月%d日')} {WEEKDAYS_ZH[now.weekday()]} {now.strftime('%H:%M')}。\n"
             f"城市：{weather.city}，天气：{weather.condition}，当前 {weather.temp_c:.0f}°C"
             f"（{weather.min_c:.0f}°C ~ {weather.max_c:.0f}°C），湿度 {weather.humidity}%。\n\n"
-            f"以下是刚刚从多源抓取的实时原始标题：\n{news_lines}\n\n"
-            "请一次精选 **10 条完全不同事件** 的重磅热点（1~5 条放第 1 页封面，6~10 条放第 2 页深度续刊；"
-            "**同一事件即使不同媒体报了多次也绝对只能选 1 条，严禁两页出现重复话题！** 英文请地道译成中文），严格返回 JSON：\n"
+            f"以下是刚刚从 10 个国内外平台抓取的 {len(raw_news)} 条实时候选标题：\n{news_lines}\n\n"
+            "请从这批丰富的多平台候选中，精选 **10 条最具价值、涵盖不同领域（AI/科技/财经/宏观/商业/国际/社会热点）、完全不同事件** 的重磅热点（1~5 条放第 1 页封面，6~10 条放第 2 页深度续刊；"
+            "**同一事件即使多个平台都报了也绝对只能选 1 条，严禁两页出现重复话题，优先选大事件、避开水文广告！** 英文请地道译成中文），严格返回 JSON：\n"
             '1. "weather_tip": 结合天气的穿衣/出行建议（严格 10-16 字，一句话说完不截断）\n'
             '2. "quote": 第 1 页报尾金句（严格 18-36 字，完整一句）\n'
             '3. "trend_keyword": 第 2 页今日核心趋势关键词（4-8 字）\n'
