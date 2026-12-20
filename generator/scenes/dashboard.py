@@ -239,7 +239,8 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     color: #555;
   }}
   .d-big {{
-    font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
+    font-family: "Liberation Serif", "Noto Serif", Georgia, serif;
+    font-variant-numeric: lining-nums;
     font-size: 62px;
     font-weight: 700;
     line-height: 0.86;
@@ -266,7 +267,8 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     gap: 7px;
   }}
   .w-temp {{
-    font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
+    font-family: "Liberation Serif", "Noto Serif", Georgia, serif;
+    font-variant-numeric: lining-nums;
     font-size: 52px;
     font-weight: 700;
     line-height: 0.88;
@@ -345,16 +347,16 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     color: #fff !important;
   }}
   .lead-h {{
-    font-size: 20px !important;
+    font-size: 19.5px !important;
   }}
   .lead-p {{
-    color: #111111 !important;
+    color: #1c1c1c !important;
   }}
 
   /* Secondary Stories #2-#5 */
   .row {{
     padding: 6px 2px 7px 2px;
-    border-bottom: 1px solid #cccccc;
+    border-bottom: 1px solid #d4d4d4;
   }}
   .row:last-child {{
     border-bottom: none;
@@ -367,28 +369,28 @@ def _build_bento_html(now: datetime, weather: WeatherInfo, data: dict) -> str:
     margin-bottom: 4px;
   }}
   .pill {{
-    font-size: 12px;
-    font-weight: 800;
-    background: #000;
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #111;
     color: #fff;
     border-radius: 4px;
     padding: 2px 7px;
     flex-shrink: 0;
   }}
   .r-h {{
-    font-size: 19px;
+    font-size: 18.5px;
     font-weight: 900;
-    line-height: 1.24;
-    color: #000000;
+    line-height: 1.25;
+    color: #0b0b0b;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }}
   .r-p {{
-    font-size: 14.5px;
-    font-weight: 500;
-    color: #1c1c1c;
-    line-height: 1.42;
+    font-size: 14px;
+    font-weight: 400;
+    color: #242424;
+    line-height: 1.44;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;

@@ -116,7 +116,8 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
   }}
 
   .clock-big {{
-    font-family: Georgia, "Liberation Serif", "Noto Serif", serif;
+    font-family: "Liberation Serif", "Noto Serif", Georgia, serif;
+    font-variant-numeric: lining-nums;
     font-size: 124px;
     font-weight: 700;
     line-height: 0.94;
@@ -154,10 +155,10 @@ def _build_clock_html(now: datetime, weather: WeatherInfo, content: dict) -> str
     margin-bottom: 14px;
   }}
   .passage-txt {{
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1.66;
-    color: #000000;
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.68;
+    color: #111111;
     letter-spacing: 0.5px;
     text-align: justify;
   }}
