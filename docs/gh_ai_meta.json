@@ -1,0 +1,16 @@
+{
+  "title": "Sculta：面向AI智能体的纯Rust轻量3D建模引擎",
+  "short_title": "Sculta 引擎",
+  "category": "开发工具",
+  "sub_badge": "★33.8k · Rust · GPL-3.0 · wrong-nebula/sculta",
+  "updated_at": "2026-12-21 00:39",
+  "pages": [
+    "gh_1.png",
+    "gh_2.png",
+    "gh_3.png"
+  ],
+  "history": [
+    "wrong-nebula/sculta"
+  ],
+  "repo": "wrong-nebula/sculta"
+}

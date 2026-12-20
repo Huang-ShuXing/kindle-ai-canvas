@@ -31,7 +31,9 @@ _load_dotenv_file(ROOT_DIR / ".env")
 from generator.ai_client import AIClient
 from generator.eink_render import save_kindle_png
 from generator.scenes import SCENES, pick_scene_by_time
+from generator.scenes.ai_business import generate_ai_business_deck
 from generator.scenes.deep_read import generate_deep_read_deck
+from generator.scenes.github_ai import generate_github_ai_deck
 from generator.weather import fetch_weather
 
 SCENE_OUTPUT_FILENAMES = {
@@ -127,6 +129,22 @@ def main() -> None:
         except Exception as exc:
             print(f"[Kindle AI Canvas WARN] Deep Read failed, keeping prior deep pages if any: {exc}")
             for existing in sorted(p.name for p in out_dir.glob("deep_*.png"))[:5]:
+                deck_files.append(existing)
+
+        try:
+            gh_pages = generate_github_ai_deck(now, ai, out_dir)
+            deck_files.extend(gh_pages)
+        except Exception as exc:
+            print(f"[Kindle AI Canvas WARN] GitHub AI failed, keeping prior gh pages if any: {exc}")
+            for existing in sorted(p.name for p in out_dir.glob("gh_*.png"))[:5]:
+                deck_files.append(existing)
+
+        try:
+            biz_pages = generate_ai_business_deck(now, ai, out_dir)
+            deck_files.extend(biz_pages)
+        except Exception as exc:
+            print(f"[Kindle AI Canvas WARN] AI Business failed, keeping prior biz pages if any: {exc}")
+            for existing in sorted(p.name for p in out_dir.glob("biz_*.png"))[:5]:
                 deck_files.append(existing)
 
         if deck_files:

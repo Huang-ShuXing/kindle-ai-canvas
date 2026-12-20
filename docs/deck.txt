@@ -6,3 +6,9 @@ deck_5.png
 deep_1.png
 deep_2.png
 deep_3.png
+gh_1.png
+gh_2.png
+gh_3.png
+biz_1.png
+biz_2.png
+biz_3.png

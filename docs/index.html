@@ -100,29 +100,41 @@
     </figure>
   </main>
 
-  <div class="section-label" id="deep-title" style="display:none;">本期热点深度专题（动态 1～5 页）</div>
+  <div class="section-label" id="deep-title" style="display:none;">本期热点深度专题</div>
   <section class="grid" id="deep-grid"></section>
+
+  <div class="section-label" id="gh-title" style="display:none;">GitHub AI 热门项目解读</div>
+  <section class="grid" id="gh-grid"></section>
+
+  <div class="section-label" id="biz-title" style="display:none;">AI 商业产品拆解与国人落地方案</div>
+  <section class="grid" id="biz-grid"></section>
 
   <footer>Powered by GitHub Actions + GitHub Pages + Gemini 2.5 Flash + Pollinations FLUX</footer>
 
   <script>
-    fetch('./deep_read_meta.json?t=' + Date.now())
-      .then(r => r.ok ? r.json() : null)
-      .then(meta => {
-        if (!meta || !Array.isArray(meta.pages) || !meta.pages.length) return;
-        const titleEl = document.getElementById('deep-title');
-        const gridEl = document.getElementById('deep-grid');
-        titleEl.style.display = 'block';
-        titleEl.textContent = `本期热点深度专题：${meta.title || ''}（共 ${meta.pages.length} 页 · 更新于 ${meta.updated_at || ''}）`;
-        meta.pages.forEach((fname, i) => {
-          const fig = document.createElement('figure');
-          fig.className = 'bezel';
-          fig.innerHTML = `<a href="./${fname}"><img src="./${fname}?t=${Date.now()}" alt="Deep Read ${i + 1}" /></a>`
-            + `<figcaption class="cap">深度解读 ${i + 1} / ${meta.pages.length}<span>${fname}</span></figcaption>`;
-          gridEl.appendChild(fig);
-        });
-      })
-      .catch(() => {});
+    function loadSerial(metaFile, titleId, gridId, label) {
+      fetch('./' + metaFile + '?t=' + Date.now())
+        .then(r => r.ok ? r.json() : null)
+        .then(meta => {
+          if (!meta || !Array.isArray(meta.pages) || !meta.pages.length) return;
+          const titleEl = document.getElementById(titleId);
+          const gridEl = document.getElementById(gridId);
+          titleEl.style.display = 'block';
+          const badge = meta.sub_badge ? ` · ${meta.sub_badge}` : '';
+          titleEl.textContent = `${label}：${meta.title || ''}${badge}（共 ${meta.pages.length} 页 · ${meta.updated_at || ''}）`;
+          meta.pages.forEach((fname, i) => {
+            const fig = document.createElement('figure');
+            fig.className = 'bezel';
+            fig.innerHTML = `<a href="./${fname}"><img src="./${fname}?t=${Date.now()}" alt="${label} ${i + 1}" /></a>`
+              + `<figcaption class="cap">${label} ${i + 1} / ${meta.pages.length}<span>${fname}</span></figcaption>`;
+            gridEl.appendChild(fig);
+          });
+        })
+        .catch(() => {});
+    }
+    loadSerial('deep_read_meta.json', 'deep-title', 'deep-grid', '热点深度专题');
+    loadSerial('gh_ai_meta.json', 'gh-title', 'gh-grid', 'GitHub AI 项目解读');
+    loadSerial('biz_ai_meta.json', 'biz-title', 'biz-grid', 'AI 商业化与国人落地');
   </script>
 </body>
 </html>
