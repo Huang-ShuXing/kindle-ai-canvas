@@ -220,16 +220,19 @@ def _fetch_sh_kline(days: int = 20) -> list[float]:
 
 def _infer_market_status(now: datetime, quote_date: str) -> str:
     today_mmdd = now.strftime("%m.%d")
+    hhmm = now.strftime("%H:%M")
     if now.weekday() >= 5:
         return f"{quote_date} 收盘" if quote_date else "周末休市"
     hm = now.hour * 100 + now.minute
-    if 930 <= hm <= 1130 or 1300 <= hm <= 1500:
-        return "盘中实时"
+    if 930 <= hm <= 1130 or 1300 <= hm < 1500:
+        return f"{today_mmdd} {hhmm} 盘中"
     if 1130 < hm < 1300:
-        return "午间休市"
+        return f"{today_mmdd} {hhmm} 午休"
+    if hm >= 1500:
+        return f"{quote_date or today_mmdd} 收盘"
     if quote_date and quote_date != today_mmdd:
         return f"{quote_date} 收盘"
-    return "收盘定格"
+    return f"{today_mmdd} 盘前"
 
 
 def fetch_ashare_snapshot(now: datetime) -> AShareSnapshot:

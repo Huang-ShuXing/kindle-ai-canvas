@@ -8,6 +8,8 @@
 
 from datetime import datetime
 import html as html_lib
+import json
+from pathlib import Path
 from PIL import Image
 
 from generator.ai_client import AIClient
@@ -21,6 +23,56 @@ from generator.html_render import render_html_to_kindle_image
 from generator.news_curation import fit_complete_text
 from generator.stocks import AShareSnapshot, QuoteItem, fetch_ashare_snapshot
 from generator.weather import WeatherInfo
+
+STOCK_META_FILE = "stock_meta.json"
+
+
+def should_refresh_stock_board(now: datetime, out_dir: Path) -> tuple[bool, str]:
+    """Refresh A-share board every hour on weekdays 10:00-15:59 (10,11,12,13,14,15).
+    Outside trading hours / weekends, reuse the already-saved closing snapshot to save AI quota.
+    """
+    deck_img = out_dir / "deck_5.png"
+    meta_path = out_dir / STOCK_META_FILE
+    if not deck_img.is_file() or not meta_path.is_file():
+        return True, "no cached stock image yet"
+
+    # Weekday 10:00 ~ 15:59 -> ALWAYS refresh every hour (covers 10:00, 11:00, 12:00, 13:00, 14:00, 15:00)
+    is_weekday = now.weekday() < 5
+    if is_weekday and 10 <= now.hour <= 15:
+        return True, f"weekday trading window ({now.strftime('%H:%M')})"
+
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except Exception:
+        return True, "corrupt stock meta"
+
+    # After 15:00 on a weekday, ensure we captured today's official close at least once
+    today_mmdd = now.strftime("%m.%d")
+    if is_weekday and now.hour >= 16:
+        if meta.get("quote_date") == today_mmdd and meta.get("is_closed"):
+            return False, f"already saved {today_mmdd} official close"
+        return True, f"capturing {today_mmdd} closing snapshot"
+
+    # Weekday before 10:00 or weekend -> reuse previous closing snapshot (0 tokens!)
+    return False, f"market closed ({meta.get('market_status', 'closed')}); reusing cached close"
+
+
+def record_stock_meta(now: datetime, out_dir: Path, snap: AShareSnapshot) -> None:
+    is_closed = ("收盘" in snap.market_status) or (now.weekday() >= 5) or (now.hour >= 15)
+    payload = {
+        "quote_date": snap.quote_date or now.strftime("%m.%d"),
+        "market_status": snap.market_status,
+        "is_closed": is_closed,
+        "updated_at": now.strftime("%Y-%m-%d %H:%M"),
+        "sh_price": snap.sh_index.price,
+    }
+    try:
+        (out_dir / STOCK_META_FILE).write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
 
 
 def _fmt_turnover(yi: float) -> str:
@@ -436,15 +488,15 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     flex: 1;
     display: flex;
     flex-direction: column;
-    padding: 10px 14px 9px 14px;
+    padding: 9px 14px 8px 14px;
     min-height: 0;
   }}
   .sec-head {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-bottom: 6px;
-    margin-bottom: 3px;
+    padding-bottom: 5px;
+    margin-bottom: 2px;
     border-bottom: 2px solid #111;
     flex-shrink: 0;
   }}
@@ -484,7 +536,7 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
     grid-template-columns: 1.18fr 1.18fr 1.48fr 0.88fr;
     align-items: center;
     gap: 4px;
-    padding: 4px 2px;
+    padding: 2.5px 2px;
     border-bottom: 1px solid #e2e2e2;
   }}
   .st-row:last-child {{ border-bottom: none; }}
@@ -570,8 +622,8 @@ def _build_stock_html(now: datetime, snap: AShareSnapshot, ai_note: str) -> str:
 
   /* Sector Wind Vane Strip */
   .sector-bar {{
-    margin-top: 5px;
-    padding-top: 7px;
+    margin-top: 4px;
+    padding-top: 6px;
     border-top: 1.5px solid #111;
     display: flex;
     align-items: center;
@@ -718,12 +770,18 @@ def _pillow_fallback_stock(now: datetime, snap: AShareSnapshot, ai_note: str) ->
     return img
 
 
-def render_stock_board(now: datetime, weather: WeatherInfo, ai: AIClient) -> Image.Image:
+def render_stock_board(
+    now: datetime,
+    weather: WeatherInfo,
+    ai: AIClient,
+    out_dir: Path | None = None,
+) -> Image.Image:
     _ = weather
     snap = fetch_ashare_snapshot(now)
     ai_note = _compose_market_note(ai, now, snap)
     html_doc = _build_stock_html(now, snap, ai_note)
     rendered = render_html_to_kindle_image(html_doc)
-    if rendered is not None:
-        return rendered
-    return _pillow_fallback_stock(now, snap, ai_note)
+    img = rendered if rendered is not None else _pillow_fallback_stock(now, snap, ai_note)
+    if out_dir is not None and snap.live_ok:
+        record_stock_meta(now, out_dir, snap)
+    return img

@@ -11,6 +11,7 @@ from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 from PIL import Image, ImageOps
 import random
+import time
 
 
 CAPTION_VIBES: dict[str, dict[str, str]] = {
@@ -250,6 +251,7 @@ class AIClient:
         parts: list[dict],
         system_instruction: str = "",
         want_image: bool = False,
+        json_mode: bool = False,
         temperature: float = 0.85,
         timeout: int = 90,
     ) -> dict:
@@ -257,7 +259,7 @@ class AIClient:
         headers = {
             "x-goog-api-key": self.api_key,
             "Content-Type": "application/json",
-            "User-Agent": "KindleAICanvas/2.1",
+            "User-Agent": "KindleAICanvas/3.5",
         }
         payload: dict = {
             "contents": [{"role": "user", "parts": parts}],
@@ -265,6 +267,8 @@ class AIClient:
         }
         if system_instruction:
             payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
+        if json_mode and not want_image:
+            payload["generationConfig"]["responseMimeType"] = "application/json"
         if want_image:
             payload["generationConfig"]["responseModalities"] = ["TEXT", "IMAGE"]
         return self._http_post_json(url, headers, payload, timeout=timeout)
@@ -309,26 +313,67 @@ class AIClient:
         return self._http_post_json(f"{self.base_url}{endpoint}", headers, payload, timeout=timeout)
 
     # ---------------- Public Unified API ----------------
-    def generate_text(self, system_prompt: str, user_prompt: str, temperature: float = 0.85) -> Optional[str]:
+    def generate_text(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float = 0.85,
+        json_mode: bool = False,
+    ) -> Optional[str]:
         if not self.has_text:
             return None
         try:
             if self.is_gemini:
-                for cand_model in dict.fromkeys([self.text_model, "gemini-2.5-flash-lite", "gemini-2.0-flash"]):
-                    try:
-                        data = self._gemini_generate(
-                            cand_model,
-                            parts=[{"text": user_prompt}],
-                            system_instruction=system_prompt,
-                            temperature=temperature,
-                            timeout=45,
-                        )
-                        txt, _ = self._extract_gemini_text_and_image(data)
-                        if txt:
-                            return txt
-                    except Exception as exc:
-                        if "HTTP 429" not in str(exc) and "HTTP 404" not in str(exc):
+                # Live-verified 2026 fallback chain (retired 2.5-flash-lite & 2.0-flash removed)
+                candidates = list(
+                    dict.fromkeys(
+                        [
+                            self.text_model,
+                            "gemini-3.5-flash-lite",
+                            "gemini-3.1-flash-lite",
+                            "gemini-3.8-flash",
+                        ]
+                    )
+                )
+                last_err: Optional[Exception] = None
+                for idx, cand_model in enumerate(candidates):
+                    for attempt in range(2):
+                        try:
+                            data = self._gemini_generate(
+                                cand_model,
+                                parts=[{"text": user_prompt}],
+                                system_instruction=system_prompt,
+                                json_mode=json_mode,
+                                temperature=temperature,
+                                timeout=60,
+                            )
+                            txt, _ = self._extract_gemini_text_and_image(data)
+                            if txt:
+                                if idx > 0:
+                                    print(f"[AI Text INFO] Switched to fallback model: {cand_model}")
+                                return txt
+                        except Exception as exc:
+                            last_err = exc
+                            msg = str(exc)
+                            # Retry transient 429/500/502/503/504/timeout once before falling back
+                            is_transient = any(
+                                code in msg
+                                for code in ("HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504", "timed out", "timeout")
+                            )
+                            is_missing = "HTTP 404" in msg
+                            if is_missing:
+                                break
+                            if is_transient and attempt == 0:
+                                wait_s = 3.0 if "HTTP 429" in msg else 2.0
+                                print(f"[AI Text WARN] {cand_model} transient error ({msg[:90]}), retrying in {wait_s:.0f}s...")
+                                time.sleep(wait_s)
+                                continue
+                            if is_transient:
+                                print(f"[AI Text WARN] {cand_model} unavailable, trying next fallback model...")
+                                break
                             raise
+                if last_err:
+                    print(f"[AI Text WARN] All Gemini models failed: {last_err}")
                 return None
 
             data = self._openai_post(
@@ -340,9 +385,9 @@ class AIClient:
                         {"role": "user", "content": user_prompt},
                     ],
                     "temperature": temperature,
-                    "max_tokens": 500,
+                    "max_tokens": 1800,
                 },
-                timeout=35,
+                timeout=45,
             )
             return data["choices"][0]["message"]["content"].strip()
         except Exception as exc:
@@ -353,6 +398,7 @@ class AIClient:
         raw = self.generate_text(
             system_prompt + "\n请严格只输出合法的 JSON 对象，不要包含 Markdown 代码块或任何多余说明。",
             user_prompt,
+            json_mode=True,
         )
         return _parse_json_block(raw or "")
 
@@ -383,7 +429,7 @@ class AIClient:
         if self.is_gemini:
             last_err: Optional[Exception] = None
             data = None
-            for cand_model in dict.fromkeys([model, "gemini-2.5-flash-lite", "gemini-2.0-flash"]):
+            for cand_model in dict.fromkeys([model, "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]):
                 try:
                     data = self._gemini_generate(
                         cand_model,

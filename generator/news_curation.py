@@ -9,6 +9,8 @@ Why unified?
 """
 
 from datetime import datetime
+import json
+from pathlib import Path
 import re
 from typing import Any
 
@@ -20,6 +22,40 @@ WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", 
 
 # In-process cache keyed by (YYYYMMDDHH, city) so Page 1 & Page 2 share one atomic curation
 _BRIEF_CACHE: dict[tuple[str, str], dict[str, Any]] = {}
+_DISK_CACHE_PATH = Path(__file__).resolve().parent.parent / "docs" / "brief_cache.json"
+
+
+def _save_disk_brief_cache(bundle: dict[str, Any]) -> None:
+    try:
+        _DISK_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        _DISK_CACHE_PATH.write_text(
+            json.dumps(bundle, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    except Exception:
+        pass
+
+
+def _load_disk_brief_cache(weather: WeatherInfo) -> dict[str, Any] | None:
+    if not _DISK_CACHE_PATH.exists():
+        return None
+    try:
+        data = json.loads(_DISK_CACHE_PATH.read_text(encoding="utf-8"))
+        if (
+            isinstance(data, dict)
+            and isinstance(data.get("page1_stories"), list)
+            and len(data["page1_stories"]) >= 3
+        ):
+            # Keep live weather tip fresh while preserving last valid AI-curated stories
+            data["weather_tip"] = fit_complete_text(
+                f"{weather.condition}，温差{weather.min_c:.0f}°~{weather.max_c:.0f}°C注意添衣",
+                18.5,
+                is_sentence=False,
+            )
+            return data
+    except Exception:
+        pass
+    return None
 
 
 def display_units(text: str) -> float:
@@ -185,9 +221,17 @@ def get_curated_daily_brief(ai: AIClient, now: datetime, weather: WeatherInfo) -
             "ai_powered": True,
         }
         _BRIEF_CACHE[cache_key] = bundle
+        _save_disk_brief_cache(bundle)
         return bundle
 
-    # Fallback (offline / no API key) — still strictly deduplicated between Page 1 & Page 2
+    # If AI transiently failed, reuse the last successful AI-curated brief on disk rather than showing placeholder text!
+    cached_disk = _load_disk_brief_cache(weather)
+    if cached_disk is not None:
+        print("[News Curation] AI transiently unavailable; reusing last AI-curated brief instead of placeholder text.")
+        _BRIEF_CACHE[cache_key] = cached_disk
+        return cached_disk
+
+    # Last-resort fallback (first-ever offline run with no disk cache)
     fallback_all = _dedupe_stories(
         [
             {

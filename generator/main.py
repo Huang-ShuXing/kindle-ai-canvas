@@ -34,6 +34,7 @@ from generator.scenes import SCENES, pick_scene_by_time
 from generator.scenes.ai_business import generate_ai_business_deck
 from generator.scenes.deep_read import generate_deep_read_deck
 from generator.scenes.github_ai import generate_github_ai_deck
+from generator.scenes.stock_board import render_stock_board, should_refresh_stock_board
 from generator.weather import fetch_weather
 
 SCENE_OUTPUT_FILENAMES = {
@@ -96,9 +97,19 @@ def main() -> None:
 
     if args.all_scenes:
         rendered_images = {}
+        reused_files: set[str] = set()
         for name, render_fn in SCENES.items():
             try:
-                img = render_fn(now, weather, ai)
+                if name == "stock_board":
+                    do_refresh, reason = should_refresh_stock_board(now, out_dir)
+                    if not do_refresh and (out_dir / "deck_5.png").is_file():
+                        print(f"[Kindle AI Canvas] Stock board skipped ({reason}); reusing docs/deck_5.png (0 tokens)")
+                        reused_files.add("stock_board")
+                        continue
+                    print(f"[Kindle AI Canvas] Refreshing stock board ({reason})")
+                    img = render_stock_board(now, weather, ai, out_dir=out_dir)
+                else:
+                    img = render_fn(now, weather, ai)
                 rendered_images[name] = img
                 fname = SCENE_OUTPUT_FILENAMES.get(name, f"{name}.png")
                 saved = save_kindle_png(img, out_dir / fname)
@@ -115,13 +126,16 @@ def main() -> None:
         else:
             raise RuntimeError("All scenes failed to render.")
 
-        # Export ordered multi-page deck (deck_1.png .. deck_5.png + dynamic 1..5 deep_read pages)
+        # Export ordered multi-page deck (deck_1.png .. deck_5.png + dynamic 1..5 serial columns)
         deck_files: list[str] = []
         for scene_name, deck_fname in DECK_ORDER:
             if scene_name in rendered_images:
                 saved_deck = save_kindle_png(rendered_images[scene_name], out_dir / deck_fname)
                 deck_files.append(deck_fname)
                 print(f"[Kindle AI Canvas] Saved deck page -> {saved_deck}")
+            elif scene_name in reused_files and (out_dir / deck_fname).is_file():
+                deck_files.append(deck_fname)
+                print(f"[Kindle AI Canvas] Kept cached deck page -> {out_dir / deck_fname}")
 
         try:
             deep_pages = generate_deep_read_deck(now, weather, ai, out_dir)
