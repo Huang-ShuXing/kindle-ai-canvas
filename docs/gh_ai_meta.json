@@ -1,9 +1,9 @@
 {
-  "title": "freefall：语音加屏幕的原生智能体",
-  "short_title": "freefall解读",
-  "category": "开源AI",
-  "sub_badge": "★36.6k · Python · MIT · walidboulanouar/freefall",
-  "updated_at": "2026-12-21 12:01",
+  "title": "zword：面向AI智能体的二进制逆向引擎",
+  "short_title": "zword逆向引擎",
+  "category": "开发工具",
+  "sub_badge": "★4.7k · Rust · Apache-2.0 · sai2fast/zword",
+  "updated_at": "2026-12-21 17:01",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -12,7 +12,8 @@
   "history": [
     "wrong-nebula/sculta",
     "alesha-pro/llm.asm",
-    "walidboulanouar/freefall"
+    "walidboulanouar/freefall",
+    "sai2fast/zword"
   ],
-  "repo": "walidboulanouar/freefall"
+  "repo": "sai2fast/zword"
 }
