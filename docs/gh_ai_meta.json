@@ -1,9 +1,9 @@
 {
-  "title": "Mobile Agent Testers",
-  "short_title": "Mobile Agent",
-  "category": "Agent",
-  "sub_badge": "★5.1k · Python · MIT · pierridotite/mobile-agent-testers",
-  "updated_at": "2026-12-21 21:01",
+  "title": "PopostAI/popost：多平台链接一键转AI爆款剪辑",
+  "short_title": "PopostAI",
+  "category": "多模态",
+  "sub_badge": "★8.1k · TypeScript · NOASSERTION · PopostAI/popost",
+  "updated_at": "2026-12-22 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -14,7 +14,8 @@
     "alesha-pro/llm.asm",
     "walidboulanouar/freefall",
     "sai2fast/zword",
-    "pierridotite/mobile-agent-testers"
+    "pierridotite/mobile-agent-testers",
+    "PopostAI/popost"
   ],
-  "repo": "pierridotite/mobile-agent-testers"
+  "repo": "PopostAI/popost"
 }
