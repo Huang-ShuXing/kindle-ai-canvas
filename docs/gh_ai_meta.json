@@ -1,9 +1,9 @@
 {
-  "title": "zword：面向AI智能体的二进制逆向引擎",
-  "short_title": "zword逆向引擎",
-  "category": "开发工具",
-  "sub_badge": "★4.7k · Rust · Apache-2.0 · sai2fast/zword",
-  "updated_at": "2026-12-21 17:01",
+  "title": "Mobile Agent Testers",
+  "short_title": "Mobile Agent",
+  "category": "Agent",
+  "sub_badge": "★5.1k · Python · MIT · pierridotite/mobile-agent-testers",
+  "updated_at": "2026-12-21 21:01",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -13,7 +13,8 @@
     "wrong-nebula/sculta",
     "alesha-pro/llm.asm",
     "walidboulanouar/freefall",
-    "sai2fast/zword"
+    "sai2fast/zword",
+    "pierridotite/mobile-agent-testers"
   ],
-  "repo": "sai2fast/zword"
+  "repo": "pierridotite/mobile-agent-testers"
 }
