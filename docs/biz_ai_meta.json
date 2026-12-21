@@ -1,9 +1,9 @@
 {
-  "title": "AI多机并行测试代理：小团队的高毛利SaaS变现",
-  "short_title": "AI多机测试SaaS",
+  "title": "AI设计祛魅剂：批量修复AI风界面与UI/UX的独立变现沙",
+  "short_title": "AI设计祛魅SaaS",
   "category": "出海SaaS",
-  "sub_badge": "模式：按量订阅 · 路径：全球出海 · 门槛：1-2人",
-  "updated_at": "2026-12-21 04:09",
+  "sub_badge": "模式：按次/订阅 · 路径：全球出海 · 门槛：1-2人",
+  "updated_at": "2026-12-21 08:00",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -11,7 +11,8 @@
   ],
   "history": [
     "AI游戏资产与超级代理SaaS",
-    "Mobile Agent Testers"
+    "Mobile Agent Testers",
+    "unslop-anything-ai-ui-fixer"
   ],
-  "product_key": "Mobile Agent Testers"
+  "product_key": "unslop-anything-ai-ui-fixer"
 }

@@ -1,9 +1,9 @@
 {
-  "title": "llm.asm：裸金属纯汇编大模型操作系统",
-  "short_title": "llm.asm 深度解读",
-  "category": "系统内核",
-  "sub_badge": "★9.2k · Assembly · NOASSERTION · alesha-pro/llm.asm",
-  "updated_at": "2026-12-21 04:09",
+  "title": "sculta：面向AI智能体的纯Rust轻量3D建模引擎",
+  "short_title": "sculta 3D引擎",
+  "category": "开发工具",
+  "sub_badge": "★34.1k · Rust · GPL-3.0 · wrong-nebula/sculta",
+  "updated_at": "2026-12-21 08:00",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -13,5 +13,5 @@
     "wrong-nebula/sculta",
     "alesha-pro/llm.asm"
   ],
-  "repo": "alesha-pro/llm.asm"
+  "repo": "wrong-nebula/sculta"
 }
