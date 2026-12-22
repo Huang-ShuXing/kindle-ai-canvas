@@ -1,9 +1,9 @@
 {
-  "title": "利用 Flash 模型降本差价，掘金轻量 AI 任务变现",
-  "short_title": "Flash 降本套利 SaaS",
+  "title": "AI 语音原生录屏 SaaS：把碎碎念变专业交付物",
+  "short_title": "AI 录屏交付 SaaS",
   "category": "出海SaaS",
-  "sub_badge": "模式：按次计费 · 路径：全球出海 · 门槛：1-2人",
-  "updated_at": "2026-12-22 18:02",
+  "sub_badge": "模式：按月订阅 · 路径：出海 Stripe · 门槛：1-2人",
+  "updated_at": "2026-12-22 22:01",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -18,7 +18,8 @@
     "AI Agent Pay-Per-Task Micro-Billing SaaS",
     "AI-Code-Decompiler-SaaS",
     "AI Agent 3D Modeling Engine",
-    "AI-Flash-Cost-Arbitrage-SaaS"
+    "AI-Flash-Cost-Arbitrage-SaaS",
+    "AI-Voice-Screen-Recorder-Transcript-SaaS"
   ],
-  "product_key": "AI-Flash-Cost-Arbitrage-SaaS"
+  "product_key": "AI-Voice-Screen-Recorder-Transcript-SaaS"
 }
