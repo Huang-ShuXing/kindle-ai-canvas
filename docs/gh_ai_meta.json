@@ -1,9 +1,9 @@
 {
-  "title": "PopostAI/popost：多平台链接一键转AI爆款剪辑",
-  "short_title": "PopostAI",
-  "category": "多模态",
-  "sub_badge": "★8.1k · TypeScript · NOASSERTION · PopostAI/popost",
-  "updated_at": "2026-12-22 06:01",
+  "title": "opengame：面向AI编程代理的超级游戏引擎",
+  "short_title": "opengame引擎",
+  "category": "开发工具",
+  "sub_badge": "★7.4k · TypeScript · Apache-2.0 · nexu-io/opengame",
+  "updated_at": "2026-12-22 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -15,7 +15,8 @@
     "walidboulanouar/freefall",
     "sai2fast/zword",
     "pierridotite/mobile-agent-testers",
-    "PopostAI/popost"
+    "PopostAI/popost",
+    "nexu-io/opengame"
   ],
-  "repo": "PopostAI/popost"
+  "repo": "nexu-io/opengame"
 }

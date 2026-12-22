@@ -1,9 +1,9 @@
 {
-  "title": "AI视频重构SaaS：用自动化多平台搬运变现",
-  "short_title": "AI视频重构变现",
+  "title": "AI 逆向二进制还原引擎：技术流独立开发者的暴利新蓝",
+  "short_title": "AI逆向引擎SaaS",
   "category": "出海SaaS",
-  "sub_badge": "模式：按次消费 · 路径：全球出海 · 门槛：1-3人",
-  "updated_at": "2026-12-22 06:01",
+  "sub_badge": "模式：按次/订阅 · 路径：海外Tech · 门槛：1-2人",
+  "updated_at": "2026-12-22 10:00",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -15,7 +15,8 @@
     "unslop-anything-ai-ui-fixer",
     "AI Astrological & Divination SaaS",
     "AI-Video-Remake-SaaS",
-    "AI Agent Pay-Per-Task Micro-Billing SaaS"
+    "AI Agent Pay-Per-Task Micro-Billing SaaS",
+    "AI-Code-Decompiler-SaaS"
   ],
-  "product_key": "AI Agent Pay-Per-Task Micro-Billing SaaS"
+  "product_key": "AI-Code-Decompiler-SaaS"
 }
