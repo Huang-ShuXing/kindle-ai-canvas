@@ -1,9 +1,9 @@
 {
-  "title": "AI 逆向二进制还原引擎：技术流独立开发者的暴利新蓝",
-  "short_title": "AI逆向引擎SaaS",
+  "title": "纯 Rust 3D 引擎 SaaS：用极速 AI",
+  "short_title": "3D引擎AI代理",
   "category": "出海SaaS",
-  "sub_badge": "模式：按次/订阅 · 路径：海外Tech · 门槛：1-2人",
-  "updated_at": "2026-12-22 10:00",
+  "sub_badge": "模式：API按次 · 路径：全球出海 · 门槛：1-2人",
+  "updated_at": "2026-12-22 14:01",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -16,7 +16,8 @@
     "AI Astrological & Divination SaaS",
     "AI-Video-Remake-SaaS",
     "AI Agent Pay-Per-Task Micro-Billing SaaS",
-    "AI-Code-Decompiler-SaaS"
+    "AI-Code-Decompiler-SaaS",
+    "AI Agent 3D Modeling Engine"
   ],
-  "product_key": "AI-Code-Decompiler-SaaS"
+  "product_key": "AI Agent 3D Modeling Engine"
 }

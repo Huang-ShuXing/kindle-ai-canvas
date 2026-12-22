@@ -1,9 +1,9 @@
 {
-  "title": "opengame：面向AI编程代理的超级游戏引擎",
-  "short_title": "opengame引擎",
-  "category": "开发工具",
-  "sub_badge": "★7.4k · TypeScript · Apache-2.0 · nexu-io/opengame",
-  "updated_at": "2026-12-22 10:00",
+  "title": "Linger：打破巨头垄断的开源个人AI助手",
+  "short_title": "Linger",
+  "category": "开源AI",
+  "sub_badge": "★6.9k · TypeScript · NOASSERTION · simplexai-labs/linger",
+  "updated_at": "2026-12-22 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -16,7 +16,8 @@
     "sai2fast/zword",
     "pierridotite/mobile-agent-testers",
     "PopostAI/popost",
-    "nexu-io/opengame"
+    "nexu-io/opengame",
+    "simplexai-labs/linger"
   ],
-  "repo": "nexu-io/opengame"
+  "repo": "simplexai-labs/linger"
 }
