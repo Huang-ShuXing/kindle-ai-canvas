@@ -169,14 +169,14 @@ def sanitize_serial_article(
         "category": fit_complete_text(str(payload.get("category", default_category)), 9.0) or default_category,
         "title": fit_complete_text(str(payload.get("title", default_title)), 25.0),
         "short_title": fit_complete_text(str(payload.get("short_title", default_short)), 15.0),
-        "sub_badge": fit_complete_text(str(payload.get("sub_badge", "")), 34.0),
+        "sub_badge": fit_complete_text(str(payload.get("sub_badge", "")), 42.0),
         "lead_summary": fit_complete_text(str(payload.get("lead_summary", "")), 90.0, is_sentence=True),
         "pages": clean_pages[:max_pages],
         "closing_note": fit_complete_text(
             str(payload.get("closing_note", "")).strip('“”" '), 42.0, is_sentence=True
         )
         or default_closing,
-        "bullet_heading": fit_complete_text(str(payload.get("bullet_heading", "")), 16.0)
+        "bullet_heading": fit_complete_text(str(payload.get("bullet_heading", "")), 24.0)
         or "核心看点与要点提炼",
     }
 
