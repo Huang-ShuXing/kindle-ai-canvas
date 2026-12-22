@@ -1,9 +1,9 @@
 {
-  "title": "3FS：专为AI训练与推理设计的超高性能分布式文件系统",
-  "short_title": "3FS文件系统",
+  "title": "Decepticon：红队自主渗透攻击智能体框架",
+  "short_title": "Decepticon",
   "category": "开源AI",
-  "sub_badge": "★12.0k(+830/周) · C++ · 本周飙升 · deepseek-ai/3FS",
-  "updated_at": "2026-12-23 02:05",
+  "sub_badge": "★22.6k(+8,514/周) · Python · 本周飙升 · BitterSecurity/Decepticon",
+  "updated_at": "2026-12-23 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -19,7 +19,8 @@
     "simplexai-labs/linger",
     "erkamyaman/unslop-anything",
     "Graphify-Labs/graphify",
-    "deepseek-ai/3FS"
+    "deepseek-ai/3FS",
+    "BitterSecurity/Decepticon"
   ],
-  "repo": "deepseek-ai/3FS"
+  "repo": "BitterSecurity/Decepticon"
 }
