@@ -114,9 +114,14 @@ get_wifi_ip() {
 wait_for_wifi() {
     lipc-set-prop com.lab126.cmd wirelessEnable 1 2>/dev/null || true
     TRIES=0
-    while [ "$TRIES" -lt 25 ]; do
+    while [ "$TRIES" -lt 40 ]; do
         if [ -n "$(get_wifi_ip)" ]; then
+            # Give Kindle DHCP gateway & DNS 3s to settle so the first curl never hits exit (7)
+            sleep 3
             return 0
+        fi
+        if [ "$TRIES" -eq 15 ]; then
+            lipc-set-prop com.lab126.cmd wirelessEnable 1 2>/dev/null || true
         fi
         sleep 1
         TRIES=$((TRIES + 1))
@@ -131,18 +136,30 @@ download_url() {
     case "$URL" in
         *\?*) SEP="&" ;;
     esac
-    FETCH_URL="${URL}${SEP}t=$(date +%s)"
-    rm -f "$OUT"
-    if command -v curl >/dev/null 2>&1; then
-        curl -k -L -f -sS --connect-timeout 10 --max-time 30 -o "$OUT" "$FETCH_URL" 2>>"$LOG_FILE"
-        return $?
-    elif command -v wget >/dev/null 2>&1; then
-        wget --no-check-certificate -T 20 -O "$OUT" "$FETCH_URL" 2>>"$LOG_FILE"
-        return $?
-    else
-        log "ERROR: Neither curl nor wget found"
-        return 1
-    fi
+
+    ATTEMPT=1
+    while [ "$ATTEMPT" -le 3 ]; do
+        FETCH_URL="${URL}${SEP}t=$(date +%s)"
+        rm -f "$OUT"
+        if command -v curl >/dev/null 2>&1; then
+            if curl -k -L -f -sS --connect-timeout 12 --max-time 35 -o "$OUT" "$FETCH_URL" 2>>"$LOG_FILE"; then
+                return 0
+            fi
+        elif command -v wget >/dev/null 2>&1; then
+            if wget --no-check-certificate -T 25 -O "$OUT" "$FETCH_URL" 2>>"$LOG_FILE"; then
+                return 0
+            fi
+        else
+            log "ERROR: Neither curl nor wget found"
+            return 1
+        fi
+        if [ "$ATTEMPT" -lt 3 ]; then
+            log "WARN: Download attempt ${ATTEMPT} failed for ${URL}, retrying in 3s..."
+            sleep 3
+        fi
+        ATTEMPT=$((ATTEMPT + 1))
+    done
+    return 1
 }
 
 # ==========================================================
@@ -280,16 +297,22 @@ sync_deck() {
         fi
     fi
 
-    # Fallback to single IMAGE_URL if deck.txt was absent or empty
+    # Only fall back to single IMAGE_URL in custom mode OR when local cache has no multi-page deck yet.
+    # Never overwrite an existing multi-page cache/deck.txt with 1 page on transient network glitches!
+    EXISTING_CNT=$(get_deck_count)
     if [ "$SYNCED_CNT" -eq 0 ] && [ -n "$IMAGE_URL" ]; then
-        log "Falling back to single image sync: $IMAGE_URL"
-        TMP_DL="${CACHE_DIR}/deck_1.png.tmp"
-        if download_url "$IMAGE_URL" "$TMP_DL" && [ -s "$TMP_DL" ]; then
-            mv "$TMP_DL" "${CACHE_DIR}/deck_1.png"
-            echo "deck_1.png" > "$SYNCED_LIST"
-            SYNCED_CNT=1
+        if [ "$SOURCE" = "custom" ] || [ "$EXISTING_CNT" -le 1 ]; then
+            log "Falling back to single image sync: $IMAGE_URL"
+            TMP_DL="${CACHE_DIR}/deck_1.png.tmp"
+            if download_url "$IMAGE_URL" "$TMP_DL" && [ -s "$TMP_DL" ]; then
+                mv "$TMP_DL" "${CACHE_DIR}/deck_1.png"
+                echo "deck_1.png" > "$SYNCED_LIST"
+                SYNCED_CNT=1
+            else
+                rm -f "$TMP_DL"
+            fi
         else
-            rm -f "$TMP_DL"
+            log "WARN: Manifest download failed; preserving existing ${EXISTING_CNT}-page local deck!"
         fi
     fi
 
