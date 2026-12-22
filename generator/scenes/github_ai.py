@@ -1,8 +1,12 @@
-"""Column 2: GitHub AI Hot Project Deep-Dive (`gh_1..K.png` + `gh_ai_meta.json`, 1 to 5 pages max).
+"""Column 2: Concise 2-Page GitHub AI Hot & High-Star Project Briefing
+(`gh_1..K.png` + `gh_ai_meta.json`, 2 pages default, max 5).
 
-Fetches live breakout GitHub AI/LLM/Agent repositories and renders a multi-page
-technical & product teardown. If no worthy new repo appears (or API fails), keeps
-the previous edition intact.
+Upgrades in v2:
+- Pulls from 3 tiers: breakout newcomers (<35d), rising mid-term (<180d), AND evergreen
+  blockbusters (10,000+ stars, actively maintained).
+- Hard-filters ALL previously covered repos in Python BEFORE sending candidates to AI
+  so repeats are impossible.
+- Razor-sharp 2-page format: cuts all filler and explains ONLY what matters most.
 """
 
 from datetime import datetime
@@ -32,75 +36,63 @@ def _curate_github_ai(
     ai: AIClient,
     now: datetime,
     repos: list[dict],
-    prev_repo: str,
-    history: list[str],
 ) -> tuple[dict[str, Any] | None, str]:
     if not ai.api_key or not repos:
         return None, ""
 
     repo_lines = "\n".join(
-        f"- {r['full_name']} | ★{_fmt_stars(r['stars'])} | {r['language']} | {r['license']} | 创建:{r['created_at']} | {r['description']}"
-        for r in repos[:16]
-    )
-    covered = list(history[-8:])
-    if prev_repo and prev_repo not in covered:
-        covered.append(prev_repo)
-    prev_hint = (
-        f"最近几期已经解读过的 GitHub 项目有：{', '.join(covered)}。请务必挑选一个**未解读过的、近期最火或最具技术启发性的新 AI 开源项目**；"
-        "如果候选列表里全是已解读过的旧项目或没有值得深度剖析的新亮点，请直接返回 `{\"has_new_topic\": false}` 以维持上一期展示。"
-        if covered
-        else "这是首期 GitHub AI 热门项目专栏，请务必从候选列表中挑选最爆火或最具启发性的 1 个项目进行深度解读。"
+        f"- [{r['tier']}] {r['full_name']} | ★{_fmt_stars(r['stars'])} | {r['language']} | {r['license']} | {r['description']}"
+        for r in repos[:18]
     )
 
     payload = ai.generate_json(
         system_prompt=(
-            "你是顶级开源架构师与 AI 工程专栏主编，擅长从 GitHub 热门 AI 开源项目中看穿其真正解决的工程痛点、"
-            "底层架构巧妙之处、适用边界与二次开发价值。所有句子必须精炼完整，严禁省略号，不要编造仓库里不存在的虚假版本号。"
+            "你是极度惜字如金的资深开源架构师。读者在 6 寸 Kindle 墨水屏上只有 1 分钟阅读时间，"
+            "因此严禁任何假大空铺垫、官话套话（如'标志着''赋能''生态闭环'等），"
+            "必须用最直白精炼的大白话把项目的核心原理、真正价值和最大局限讲透，绝不编造仓库不存在的功能，绝不出现省略号。"
         ),
         user_prompt=(
             f"当前时间：{now.strftime('%Y年%m月%d日 %H:%M')}。\n"
-            f"{prev_hint}\n\n"
-            f"以下是实时抓取的 GitHub AI 热门/飙升项目列表：\n{repo_lines}\n\n"
-            "请从中精选 **1 个** 最值得开发者与产品人了解的 AI 热门开源项目，输出 **2 到 4 页（最多不超过 5 页）** 深度解读，严格返回 JSON：\n"
+            "以下候选仓库已经自动排除了历史写过的所有旧项目，包含【近期新星】和【高星顶流（1万星以上）】两类：\n"
+            f"{repo_lines}\n\n"
+            "请从中挑选 **1 个** 对开发者或 AI 玩家最有实用价值的热门项目（优先选真正实用、能拿来用或有技术含金量的，不限于新项目，高星顶流同样优先！），"
+            "严格精炼为 **2 页** 说透（信息极大时最多 3 页，绝不凑字数），严格返回 JSON：\n"
             "{\n"
             '  "has_new_topic": true,\n'
-            '  "repo_full_name": "所选仓库完整名，如 owner/repo（必须严格来自上面列表）",\n'
-            '  "category": "开源AI / Agent / 开发工具 / 多模态（4字内）",\n'
-            '  "title": "主标题：项目名 + 一句话核心定位（严格 12-22 字，无省略号）",\n'
-            '  "short_title": "页眉短标题（如项目短名，6-12字）",\n'
-            '  "sub_badge": "★星标 · 语言 · 协议 · owner/repo（严格32字内）",\n'
-            '  "lead_summary": "一句话讲清它为什么在 GitHub 爆火及核心价值（严格 52-78 字，完整句号收尾）",\n'
-            '  "bullet_heading": "实操上手与二开建议",\n'
+            '  "repo_full_name": "严格从上面列表选一个 owner/repo",\n'
+            '  "category": "开源AI / Agent / 效率工具 / 大模型（4字内）",\n'
+            '  "title": "项目名：一句话直说它是什么（严格 12-20 字，无省略号）",\n'
+            '  "short_title": "页眉短名（6-12字）",\n'
+            '  "lead_summary": "一句话讲透它干嘛用、凭什么拿到这么多星（严格 45-70 字，句号收尾）",\n'
+            '  "bullet_heading": "3 句话看懂上手与避坑",\n'
             '  "pages": [\n'
             "    {\n"
-            '      "section_title": "01 · 它到底解决了什么痛点（6-14字）",\n'
-            '      "paragraphs": ["第1段（68-94字，交代痛点与传统方案局限）", "第2段（68-94字，该项目如何破局）"],\n'
+            '      "section_title": "01 · 解决什么痛点 & 核心原理（6-14字）",\n'
+            '      "paragraphs": [\n'
+            '        "第1段（65-95字）：直白说清以前怎么做很麻烦，它用什么具体方式解决了。",\n'
+            '        "第2段（65-95字）：拆解它最硬核的技术/架构亮点（用了什么核心技术、为什么比竞品好用）。"\n'
+            "      ],\n"
             '      "expert_box": null,\n'
             '      "bullets": []\n'
             "    },\n"
             "    {\n"
-            '      "section_title": "02 · 核心架构与技术亮点（6-14字）",\n'
-            '      "paragraphs": ["第1段（78-110字，拆解技术路线、语言选型与设计哲学）", "第2段（78-110字，分析优势与当前的局限/坑点）"],\n'
+            '      "section_title": "02 · 真实适用场景与局限（6-14字）",\n'
+            '      "paragraphs": [\n'
+            '        "1段干货（75-108字）：明确指出哪类人/项目用它最省事，以及它当前的明显短板或别踩的坑。"\n'
+            "      ],\n"
             '      "expert_box": {\n'
-            '        "role": "开源架构师视角 / 一线开发者锐评",\n'
-            '        "quote": "客观犀利的技术含金量判断与选型建议（52-78字，完整句号收尾）"\n'
+            '        "role": "工程师直白锐评",\n'
+            '        "quote": "一句不客气的含金量判断：值不值得学/上生产、跟主流方案比赢在哪（45-72字，句号收尾）"\n'
             "      },\n"
-            '      "bullets": []\n'
-            "    },\n"
-            "    {\n"
-            '      "section_title": "03 · 落地场景与二次开发机会（6-14字）",\n'
-            '      "paragraphs": ["1段分析谁最适合用它、能衍生出什么实用工具或工作流（80-112字）"],\n'
-            '      "expert_box": null,\n'
             '      "bullets": [\n'
-            '        "适用场景：精炼描述（24-38字）",\n'
-            '        "二开方向：精炼描述（24-38字）",\n'
-            '        "避坑提示：精炼描述（24-38字）"\n'
+            '        "最适合：具体1个高频实用场景（20-34字）",\n'
+            '        "怎么用：最快体验或二开切入点（20-34字）",\n'
+            '        "局限坑点：明确指出1个真实限制（20-34字）"\n'
             "      ]\n"
             "    }\n"
             "  ],\n"
-            '  "closing_note": "尾页编者点评（严格 18-38 字，完整句号收尾）"\n'
-            "}\n"
-            "注意：pages 长度必须为 2~5（推荐 3 页，复杂项目可 4~5 页，绝不超过 5 页）。"
+            '  "closing_note": "一句浓缩结论（16-34字，句号收尾）"\n'
+            "}"
         ),
     )
 
@@ -110,20 +102,19 @@ def _curate_github_ai(
         return {"keep_previous": True}, ""
 
     chosen_repo = str(payload.get("repo_full_name") or "").strip()
-    # Match exact live star/lang metadata if available so sub_badge is 100% factual
     matched = next((r for r in repos if r["full_name"].lower() == chosen_repo.lower()), None)
     if matched:
         payload["sub_badge"] = (
-            f"★{_fmt_stars(matched['stars'])} · {matched['language']} · {matched['license']} · {matched['full_name']}"
+            f"★{_fmt_stars(matched['stars'])} · {matched['language']} · {matched['tier']} · {matched['full_name']}"
         )
         chosen_repo = matched["full_name"]
 
     article = sanitize_serial_article(
         payload,
         default_category="开源AI",
-        default_title="GitHub AI 热门项目解读",
+        default_title="GitHub AI 热门项目速读",
         default_short="GitHub AI 项目",
-        default_closing="看懂开源社区的星标流向，往往能提前半年看见下一代产品形态。",
+        default_closing="好工具不在概念多炫，而在能不能直接省掉你每天半小时重复劳动。",
     )
     return article, chosen_repo
 
@@ -143,8 +134,18 @@ def generate_github_ai_deck(
         print(f"[GitHub AI] Cooldown active ({reason}); reusing {len(prev_pages)} pages (0 tokens).")
         return prev_pages
 
-    repos = fetch_trending_ai_repos(now, max_items=18)
-    article, chosen_repo = _curate_github_ai(ai, now, repos, prev_repo=prev_repo, history=history)
+    exclude_list = list(history)
+    if prev_repo and prev_repo not in exclude_list:
+        exclude_list.append(prev_repo)
+
+    repos = fetch_trending_ai_repos(now, max_items=20, exclude_repos=exclude_list)
+    if not repos:
+        if prev_pages:
+            print("[GitHub AI] All fetched repos already covered; preserving previous edition.")
+            return prev_pages
+        return []
+
+    article, chosen_repo = _curate_github_ai(ai, now, repos)
 
     if article is None or article.get("keep_previous"):
         if prev_pages:

@@ -1,13 +1,12 @@
 {
-  "title": "AI 语音原生录屏 SaaS：把碎碎念变专业交付物",
-  "short_title": "AI 录屏交付 SaaS",
-  "category": "出海SaaS",
-  "sub_badge": "模式：按月订阅 · 路径：出海 Stripe · 门槛：1-2人",
-  "updated_at": "2026-12-22 22:01",
+  "title": "中小女装店主AI换装商拍，日赚千元实操",
+  "short_title": "AI服装商拍变现",
+  "category": "小B服务",
+  "sub_badge": "客单价：299元/月 · 获客：闲鱼/微信 · 团队：1人",
+  "updated_at": "2026-12-23 01:46",
   "pages": [
     "biz_1.png",
-    "biz_2.png",
-    "biz_3.png"
+    "biz_2.png"
   ],
   "history": [
     "AI游戏资产与超级代理SaaS",
@@ -19,7 +18,8 @@
     "AI-Code-Decompiler-SaaS",
     "AI Agent 3D Modeling Engine",
     "AI-Flash-Cost-Arbitrage-SaaS",
-    "AI-Voice-Screen-Recorder-Transcript-SaaS"
+    "AI-Voice-Screen-Recorder-Transcript-SaaS",
+    "淘宝中小女装AI服装商拍与详情页生成"
   ],
-  "product_key": "AI-Voice-Screen-Recorder-Transcript-SaaS"
+  "product_key": "淘宝中小女装AI服装商拍与详情页生成"
 }

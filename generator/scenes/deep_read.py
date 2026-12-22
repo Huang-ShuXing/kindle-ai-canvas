@@ -601,7 +601,7 @@ def render_and_save_serial(
         history = []
     if history_key and history_key not in history:
         history.append(history_key)
-    history = history[-12:]
+    history = history[-80:]
 
     meta_payload: dict[str, Any] = {
         "title": article["title"],

@@ -1,13 +1,12 @@
 {
-  "title": "sculta：专为AI代理设计的纯Rust无头3D建模引擎",
-  "short_title": "sculta 3D引擎",
-  "category": "开源AI / Agent",
-  "sub_badge": "★35.8k · Rust · GPL-3.0 · wrong-nebula/sculta",
-  "updated_at": "2026-12-22 22:01",
+  "title": "graphify：把任何代码库转为可查询知识图谱",
+  "short_title": "graphify 图谱解析",
+  "category": "开源AI",
+  "sub_badge": "★163.9k · Python · 高星顶流 · Graphify-Labs/graphify",
+  "updated_at": "2026-12-23 01:48",
   "pages": [
     "gh_1.png",
-    "gh_2.png",
-    "gh_3.png"
+    "gh_2.png"
   ],
   "history": [
     "wrong-nebula/sculta",
@@ -18,7 +17,8 @@
     "PopostAI/popost",
     "nexu-io/opengame",
     "simplexai-labs/linger",
-    "erkamyaman/unslop-anything"
+    "erkamyaman/unslop-anything",
+    "Graphify-Labs/graphify"
   ],
-  "repo": "wrong-nebula/sculta"
+  "repo": "Graphify-Labs/graphify"
 }
