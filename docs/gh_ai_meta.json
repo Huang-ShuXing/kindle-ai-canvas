@@ -1,9 +1,9 @@
 {
-  "title": "graphify：把任何代码库转为可查询知识图谱",
-  "short_title": "graphify 图谱解析",
+  "title": "3FS：专为AI训练与推理设计的超高性能分布式文件系统",
+  "short_title": "3FS文件系统",
   "category": "开源AI",
-  "sub_badge": "★163.9k · Python · 高星顶流 · Graphify-Labs/graphify",
-  "updated_at": "2026-12-23 01:48",
+  "sub_badge": "★12.0k(+830/周) · C++ · 本周飙升 · deepseek-ai/3FS",
+  "updated_at": "2026-12-23 02:05",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -18,7 +18,8 @@
     "nexu-io/opengame",
     "simplexai-labs/linger",
     "erkamyaman/unslop-anything",
-    "Graphify-Labs/graphify"
+    "Graphify-Labs/graphify",
+    "deepseek-ai/3FS"
   ],
-  "repo": "Graphify-Labs/graphify"
+  "repo": "deepseek-ai/3FS"
 }

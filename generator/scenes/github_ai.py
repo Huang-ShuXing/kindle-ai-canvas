@@ -40,10 +40,16 @@ def _curate_github_ai(
     if not ai.api_key or not repos:
         return None, ""
 
-    repo_lines = "\n".join(
-        f"- [{r['tier']}] {r['full_name']} | ★{_fmt_stars(r['stars'])} | {r['language']} | {r['license']} | {r['description']}"
-        for r in repos[:18]
-    )
+    def _fmt_repo_line(r: dict) -> str:
+        prio = r.get("priority", 1)
+        tag = "优先·近10天热门" if prio == 1 else ("次选·近3月热点" if prio == 2 else "兜底·高星顶流")
+        gain = f" ({r['stars_period']})" if r.get("stars_period") else ""
+        return (
+            f"- [{tag} | {r['tier']}] {r['full_name']} | ★{_fmt_stars(r['stars'])}{gain} | "
+            f"{r['language']} | {r['description']}"
+        )
+
+    repo_lines = "\n".join(_fmt_repo_line(r) for r in repos[:18])
 
     payload = ai.generate_json(
         system_prompt=(
@@ -53,10 +59,12 @@ def _curate_github_ai(
         ),
         user_prompt=(
             f"当前时间：{now.strftime('%Y年%m月%d日 %H:%M')}。\n"
-            "以下候选仓库已经自动排除了历史写过的所有旧项目，包含【近期新星】和【高星顶流（1万星以上）】两类：\n"
+            "以下候选仓库已经自动排除了历史写过的所有旧项目，并按时间热度分为三档：\n"
             f"{repo_lines}\n\n"
-            "请从中挑选 **1 个** 对开发者或 AI 玩家最有实用价值的热门项目（优先选真正实用、能拿来用或有技术含金量的，不限于新项目，高星顶流同样优先！），"
-            "严格精炼为 **2 页** 说透（信息极大时最多 3 页，绝不凑字数），严格返回 JSON：\n"
+            "【选品铁律】：\n"
+            "1. 严格优先从【优先·近10天热门】中挑选本周上升最快、讨论度高且真正有技术或实用看点的 1 个 AI 项目（跳过纯 awesome 列表/搬运文档/水项目）；\n"
+            "2. 只有当【优先·近10天热门】为空或确实没有值得细讲的硬核项目时，才退而求其次从【次选·近3月热点】或【兜底·高星顶流】中选 1 个！\n"
+            "请严格精炼为 **2 页** 说透（绝不凑字数），返回 JSON：\n"
             "{\n"
             '  "has_new_topic": true,\n'
             '  "repo_full_name": "严格从上面列表选一个 owner/repo",\n'
@@ -104,8 +112,9 @@ def _curate_github_ai(
     chosen_repo = str(payload.get("repo_full_name") or "").strip()
     matched = next((r for r in repos if r["full_name"].lower() == chosen_repo.lower()), None)
     if matched:
+        gain = f"({matched['stars_period']})" if matched.get("stars_period") else ""
         payload["sub_badge"] = (
-            f"★{_fmt_stars(matched['stars'])} · {matched['language']} · {matched['tier']} · {matched['full_name']}"
+            f"★{_fmt_stars(matched['stars'])}{gain} · {matched['language']} · {matched['tier']} · {matched['full_name']}"
         )
         chosen_repo = matched["full_name"]
 
