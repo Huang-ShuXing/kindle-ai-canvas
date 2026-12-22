@@ -1,9 +1,9 @@
 {
-  "title": "纯 Rust 3D 引擎 SaaS：用极速 AI",
-  "short_title": "3D引擎AI代理",
+  "title": "利用 Flash 模型降本差价，掘金轻量 AI 任务变现",
+  "short_title": "Flash 降本套利 SaaS",
   "category": "出海SaaS",
-  "sub_badge": "模式：API按次 · 路径：全球出海 · 门槛：1-2人",
-  "updated_at": "2026-12-22 14:01",
+  "sub_badge": "模式：按次计费 · 路径：全球出海 · 门槛：1-2人",
+  "updated_at": "2026-12-22 18:02",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -17,7 +17,8 @@
     "AI-Video-Remake-SaaS",
     "AI Agent Pay-Per-Task Micro-Billing SaaS",
     "AI-Code-Decompiler-SaaS",
-    "AI Agent 3D Modeling Engine"
+    "AI Agent 3D Modeling Engine",
+    "AI-Flash-Cost-Arbitrage-SaaS"
   ],
-  "product_key": "AI Agent 3D Modeling Engine"
+  "product_key": "AI-Flash-Cost-Arbitrage-SaaS"
 }

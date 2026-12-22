@@ -1,9 +1,9 @@
 {
-  "title": "Linger：打破巨头垄断的开源个人AI助手",
-  "short_title": "Linger",
-  "category": "开源AI",
-  "sub_badge": "★6.9k · TypeScript · NOASSERTION · simplexai-labs/linger",
-  "updated_at": "2026-12-22 14:01",
+  "title": "unslop-anything：一键修复AI生成的僵硬低质UI与产",
+  "short_title": "unslop-anything",
+  "category": "开发工具",
+  "sub_badge": "★5.0k · JavaScript · MIT · erkamyaman/unslop-anything",
+  "updated_at": "2026-12-22 18:02",
   "pages": [
     "gh_1.png",
     "gh_2.png",
@@ -17,7 +17,8 @@
     "pierridotite/mobile-agent-testers",
     "PopostAI/popost",
     "nexu-io/opengame",
-    "simplexai-labs/linger"
+    "simplexai-labs/linger",
+    "erkamyaman/unslop-anything"
   ],
-  "repo": "simplexai-labs/linger"
+  "repo": "erkamyaman/unslop-anything"
 }
