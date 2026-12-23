@@ -1,9 +1,9 @@
 {
-  "title": "anarlog：本地优先的私密AI会议笔记本",
-  "short_title": "anarlog",
-  "category": "效率工具",
-  "sub_badge": "★13.4k(+2,823/周) · Rust · 本周飙升 · fastrepl/anarlog",
-  "updated_at": "2026-12-23 14:01",
+  "title": "HexStrike AI：让大模型自主渗透测试的安全智能体",
+  "short_title": "HexStrike AI",
+  "category": "开源AI / Agent",
+  "sub_badge": "★16.5k(+1,867/周) · Python · 本周飙升 · 0x4m4/hexstrike-ai",
+  "updated_at": "2026-12-23 18:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -22,7 +22,8 @@
     "deepseek-ai/3FS",
     "BitterSecurity/Decepticon",
     "Leonxlnx/cinetic",
-    "fastrepl/anarlog"
+    "fastrepl/anarlog",
+    "0x4m4/hexstrike-ai"
   ],
-  "repo": "fastrepl/anarlog"
+  "repo": "0x4m4/hexstrike-ai"
 }
