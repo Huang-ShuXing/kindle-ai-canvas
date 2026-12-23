@@ -1,9 +1,9 @@
 {
-  "title": "Matt Pocock 个人技能库",
-  "short_title": "Matt Pocock 技能库",
-  "category": "AI Agent 工具",
-  "sub_badge": "★355.9k(+7,707/周) · Shell · 本周飙升 · mattpocock/skills",
-  "updated_at": "2026-12-23 22:01",
+  "title": "skyfall：Mac端本地Computer Use智能体",
+  "short_title": "skyfall",
+  "category": "开源AI",
+  "sub_badge": "★1.8k · Swift · 近10天新星 · PycKamil/skyfall",
+  "updated_at": "2026-12-24 06:04",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -24,7 +24,8 @@
     "Leonxlnx/cinetic",
     "fastrepl/anarlog",
     "0x4m4/hexstrike-ai",
-    "mattpocock/skills"
+    "mattpocock/skills",
+    "PycKamil/skyfall"
   ],
-  "repo": "mattpocock/skills"
+  "repo": "PycKamil/skyfall"
 }
