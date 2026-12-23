@@ -1,9 +1,9 @@
 {
-  "title": "cinetic：用代码指令驱动AI智能体自动生成影视大片",
-  "short_title": "cinetic",
-  "category": "开源AI",
-  "sub_badge": "★10.5k(+8,028/周) · TypeScript · 本周飙升 · Leonxlnx/cinetic",
-  "updated_at": "2026-12-23 10:00",
+  "title": "anarlog：本地优先的私密AI会议笔记本",
+  "short_title": "anarlog",
+  "category": "效率工具",
+  "sub_badge": "★13.4k(+2,823/周) · Rust · 本周飙升 · fastrepl/anarlog",
+  "updated_at": "2026-12-23 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -21,7 +21,8 @@
     "Graphify-Labs/graphify",
     "deepseek-ai/3FS",
     "BitterSecurity/Decepticon",
-    "Leonxlnx/cinetic"
+    "Leonxlnx/cinetic",
+    "fastrepl/anarlog"
   ],
-  "repo": "Leonxlnx/cinetic"
+  "repo": "fastrepl/anarlog"
 }
