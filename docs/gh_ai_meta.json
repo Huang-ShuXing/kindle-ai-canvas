@@ -1,9 +1,9 @@
 {
-  "title": "Decepticon：红队自主渗透攻击智能体框架",
-  "short_title": "Decepticon",
+  "title": "cinetic：用代码指令驱动AI智能体自动生成影视大片",
+  "short_title": "cinetic",
   "category": "开源AI",
-  "sub_badge": "★22.6k(+8,514/周) · Python · 本周飙升 · BitterSecurity/Decepticon",
-  "updated_at": "2026-12-23 06:01",
+  "sub_badge": "★10.5k(+8,028/周) · TypeScript · 本周飙升 · Leonxlnx/cinetic",
+  "updated_at": "2026-12-23 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -20,7 +20,8 @@
     "erkamyaman/unslop-anything",
     "Graphify-Labs/graphify",
     "deepseek-ai/3FS",
-    "BitterSecurity/Decepticon"
+    "BitterSecurity/Decepticon",
+    "Leonxlnx/cinetic"
   ],
-  "repo": "BitterSecurity/Decepticon"
+  "repo": "Leonxlnx/cinetic"
 }
