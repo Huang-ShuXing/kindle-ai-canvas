@@ -1,9 +1,9 @@
 {
-  "title": "HexStrike AI：让大模型自主渗透测试的安全智能体",
-  "short_title": "HexStrike AI",
-  "category": "开源AI / Agent",
-  "sub_badge": "★16.5k(+1,867/周) · Python · 本周飙升 · 0x4m4/hexstrike-ai",
-  "updated_at": "2026-12-23 18:01",
+  "title": "Matt Pocock 个人技能库",
+  "short_title": "Matt Pocock 技能库",
+  "category": "AI Agent 工具",
+  "sub_badge": "★355.9k(+7,707/周) · Shell · 本周飙升 · mattpocock/skills",
+  "updated_at": "2026-12-23 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -23,7 +23,8 @@
     "BitterSecurity/Decepticon",
     "Leonxlnx/cinetic",
     "fastrepl/anarlog",
-    "0x4m4/hexstrike-ai"
+    "0x4m4/hexstrike-ai",
+    "mattpocock/skills"
   ],
-  "repo": "0x4m4/hexstrike-ai"
+  "repo": "mattpocock/skills"
 }
