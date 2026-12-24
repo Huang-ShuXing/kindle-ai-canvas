@@ -1,9 +1,9 @@
 {
-  "title": "Vibe-Trading：开箱即用的个人智能量化交易Agent",
-  "short_title": "Vibe-Trading",
-  "category": "开源AI",
-  "sub_badge": "★43.2k(+2,785/周) · Python · 本周飙升 · HKUDS/Vibe-Trading",
-  "updated_at": "2026-12-24 14:01",
+  "title": "Physika：专为AI智能体打造的高性能物理引擎",
+  "short_title": "Physika引擎",
+  "category": "物理引擎",
+  "sub_badge": "★648 · C++ · 近10天新星 · voyager-so/physika",
+  "updated_at": "2026-12-24 18:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -27,7 +27,8 @@
     "mattpocock/skills",
     "PycKamil/skyfall",
     "kalil0321/reverse-api-engineer",
-    "HKUDS/Vibe-Trading"
+    "HKUDS/Vibe-Trading",
+    "voyager-so/physika"
   ],
-  "repo": "HKUDS/Vibe-Trading"
+  "repo": "voyager-so/physika"
 }
