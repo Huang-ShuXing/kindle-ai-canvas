@@ -1,9 +1,9 @@
 {
-  "title": "reverse-api-engineer",
-  "short_title": "API逆向工具",
+  "title": "Vibe-Trading：开箱即用的个人智能量化交易Agent",
+  "short_title": "Vibe-Trading",
   "category": "开源AI",
-  "sub_badge": "★8.7k(+2,748/周) · Python · 本周飙升 · kalil0321/reverse-api-engineer",
-  "updated_at": "2026-12-24 10:00",
+  "sub_badge": "★43.2k(+2,785/周) · Python · 本周飙升 · HKUDS/Vibe-Trading",
+  "updated_at": "2026-12-24 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -26,7 +26,8 @@
     "0x4m4/hexstrike-ai",
     "mattpocock/skills",
     "PycKamil/skyfall",
-    "kalil0321/reverse-api-engineer"
+    "kalil0321/reverse-api-engineer",
+    "HKUDS/Vibe-Trading"
   ],
-  "repo": "kalil0321/reverse-api-engineer"
+  "repo": "HKUDS/Vibe-Trading"
 }
