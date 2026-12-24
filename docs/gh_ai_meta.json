@@ -1,9 +1,9 @@
 {
-  "title": "Physika：专为AI智能体打造的高性能物理引擎",
-  "short_title": "Physika引擎",
-  "category": "物理引擎",
-  "sub_badge": "★648 · C++ · 近10天新星 · voyager-so/physika",
-  "updated_at": "2026-12-24 18:01",
+  "title": "lowb：AI订阅卡网与API中转站比价雷达",
+  "short_title": "AI比价雷达",
+  "category": "开源AI",
+  "sub_badge": "★1.1k · TypeScript · 近10天新星 · xuliang2024/lowb",
+  "updated_at": "2026-12-24 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -28,7 +28,8 @@
     "PycKamil/skyfall",
     "kalil0321/reverse-api-engineer",
     "HKUDS/Vibe-Trading",
-    "voyager-so/physika"
+    "voyager-so/physika",
+    "xuliang2024/lowb"
   ],
-  "repo": "voyager-so/physika"
+  "repo": "xuliang2024/lowb"
 }
