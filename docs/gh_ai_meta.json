@@ -1,9 +1,9 @@
 {
-  "title": "lowb：AI订阅卡网与API中转站比价雷达",
-  "short_title": "AI比价雷达",
-  "category": "开源AI",
-  "sub_badge": "★1.1k · TypeScript · 近10天新星 · xuliang2024/lowb",
-  "updated_at": "2026-12-24 22:01",
+  "title": "NVIDIA garak：大模型漏洞扫描与红蓝对抗工具",
+  "short_title": "garak大模型安全扫描",
+  "category": "大模型安全",
+  "sub_badge": "★13.0k(+2,364/周) · Python · 本周飙升 · NVIDIA/garak",
+  "updated_at": "2026-12-25 06:25",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -29,7 +29,8 @@
     "kalil0321/reverse-api-engineer",
     "HKUDS/Vibe-Trading",
     "voyager-so/physika",
-    "xuliang2024/lowb"
+    "xuliang2024/lowb",
+    "NVIDIA/garak"
   ],
-  "repo": "xuliang2024/lowb"
+  "repo": "NVIDIA/garak"
 }
