@@ -1,9 +1,9 @@
 {
-  "title": "Bob：单文件无依赖的 AI 智能体 3D 渲染引擎",
-  "short_title": "Bob 3D引擎",
-  "category": "开源AI",
-  "sub_badge": "★3.9k · Python · 近10天新星 · Bndrwe/bob",
-  "updated_at": "2026-12-25 14:01",
+  "title": "Alma：全平台大模型代理与跨端桌面客户端",
+  "short_title": "Alma 跨端AI客户端",
+  "category": "AI Agent",
+  "sub_badge": "★3.2k · Go · 近10天新星 · yetone/alma",
+  "updated_at": "2026-12-25 18:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -32,7 +32,8 @@
     "xuliang2024/lowb",
     "NVIDIA/garak",
     "google-gemini/gemini-skills",
-    "Bndrwe/bob"
+    "Bndrwe/bob",
+    "yetone/alma"
   ],
-  "repo": "Bndrwe/bob"
+  "repo": "yetone/alma"
 }
