@@ -1,9 +1,9 @@
 {
-  "title": "jcode：专为重度多智能体工作流设计的 Rust 编码助手",
-  "short_title": "Rust 编码助手",
-  "category": "效率工具",
-  "sub_badge": "★24.0k(+1,402/周) · Rust · 本周飙升 · 1jehuang/jcode",
-  "updated_at": "2026-12-25 22:01",
+  "title": "transitions.dev：专为UI动效打造的智能体动作库",
+  "short_title": "UI动效智能体库",
+  "category": "开源AI / Agent",
+  "sub_badge": "★8.0k(+1,036/周) · HTML · 本周飙升 · Jakubantalik/transitions.dev",
+  "updated_at": "2026-12-26 06:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -34,7 +34,8 @@
     "google-gemini/gemini-skills",
     "Bndrwe/bob",
     "yetone/alma",
-    "1jehuang/jcode"
+    "1jehuang/jcode",
+    "Jakubantalik/transitions.dev"
   ],
-  "repo": "1jehuang/jcode"
+  "repo": "Jakubantalik/transitions.dev"
 }
