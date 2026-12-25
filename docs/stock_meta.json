@@ -1,7 +1,7 @@
 {
   "quote_date": "12.25",
-  "market_status": "12.25 14:01 盘中",
-  "is_closed": false,
-  "updated_at": "2026-12-25 14:01",
-  "sh_price": 3564.12
+  "market_status": "12.25 收盘",
+  "is_closed": true,
+  "updated_at": "2026-12-25 15:00",
+  "sh_price": 3557.74
 }
