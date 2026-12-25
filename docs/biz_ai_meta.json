@@ -1,9 +1,9 @@
 {
-  "title": "针对欧美家庭盆栽与园艺爱好者的AI植物病害自动诊断",
-  "short_title": "AI植物养护诊断APP",
-  "category": "出海App",
-  "sub_badge": "市场：欧美/日韩 · 定价：$9.9/月 · 渠道：TikTok/SEO",
-  "updated_at": "2026-12-25 18:00",
+  "title": "YouTube 运营 AI 自动化提炼与多语种本地化分发插件",
+  "short_title": "YouTube AI 摘要插件",
+  "category": "生态插件",
+  "sub_badge": "市场：欧美等 · 定价：$19/月 · 渠道：Chrome应用商店",
+  "updated_at": "2026-12-25 22:01",
   "pages": [
     "biz_1.png",
     "biz_2.png"
@@ -35,7 +35,8 @@
     "美国小诊所AI前台电话预约与漏接追呼系统",
     "欧美播客与长语音AI双语精修与短视切片App",
     "海外育儿家庭AI儿童填色册定制工具",
-    "欧美居家园艺AI植物病害诊断与养护助手"
+    "欧美居家园艺AI植物病害诊断与养护助手",
+    "Chrome-YouTube-Summary-SEO-Plugin"
   ],
-  "product_key": "欧美居家园艺AI植物病害诊断与养护助手"
+  "product_key": "Chrome-YouTube-Summary-SEO-Plugin"
 }

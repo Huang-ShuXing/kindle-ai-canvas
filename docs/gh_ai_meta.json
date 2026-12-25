@@ -1,9 +1,9 @@
 {
-  "title": "Alma：全平台大模型代理与跨端桌面客户端",
-  "short_title": "Alma 跨端AI客户端",
-  "category": "AI Agent",
-  "sub_badge": "★3.2k · Go · 近10天新星 · yetone/alma",
-  "updated_at": "2026-12-25 18:00",
+  "title": "jcode：专为重度多智能体工作流设计的 Rust 编码助手",
+  "short_title": "Rust 编码助手",
+  "category": "效率工具",
+  "sub_badge": "★24.0k(+1,402/周) · Rust · 本周飙升 · 1jehuang/jcode",
+  "updated_at": "2026-12-25 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -33,7 +33,8 @@
     "NVIDIA/garak",
     "google-gemini/gemini-skills",
     "Bndrwe/bob",
-    "yetone/alma"
+    "yetone/alma",
+    "1jehuang/jcode"
   ],
-  "repo": "yetone/alma"
+  "repo": "1jehuang/jcode"
 }
