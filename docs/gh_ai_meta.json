@@ -1,9 +1,9 @@
 {
-  "title": "piratecontextprotocol：用HTTP超链接替代笨重插件",
-  "short_title": "PCP 协议",
+  "title": "inferrax：苹果芯片专属的高性能大模型推理引擎",
+  "short_title": "inferrax推理",
   "category": "开源AI",
-  "sub_badge": "★943 · Python · 近10天新星 · thom-heinrich/piratecontextprotocol",
-  "updated_at": "2026-12-26 10:00",
+  "sub_badge": "★804 · Rust · 近10天新星 · erfanzar/inferrax",
+  "updated_at": "2026-12-26 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -36,7 +36,8 @@
     "yetone/alma",
     "1jehuang/jcode",
     "Jakubantalik/transitions.dev",
-    "thom-heinrich/piratecontextprotocol"
+    "thom-heinrich/piratecontextprotocol",
+    "erfanzar/inferrax"
   ],
-  "repo": "thom-heinrich/piratecontextprotocol"
+  "repo": "erfanzar/inferrax"
 }
