@@ -1,9 +1,9 @@
 {
-  "title": "Horizon：打造专属AI新闻雷达并自动生成中英简报",
-  "short_title": "Horizon 雷达",
-  "category": "开源AI",
-  "sub_badge": "★18.9k(+2,685/周) · Python · 本周飙升 · Thysrael/Horizon",
-  "updated_at": "2026-12-26 22:01",
+  "title": "MLflow：面向大模型与智能体的开源AI工程平台",
+  "short_title": "MLflow",
+  "category": "AI工程平台",
+  "sub_badge": "★30.5k(+934/周) · Python · 本周飙升 · mlflow/mlflow",
+  "updated_at": "2026-12-27 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -39,7 +39,8 @@
     "thom-heinrich/piratecontextprotocol",
     "erfanzar/inferrax",
     "sickn33/agentic-awesome-skills",
-    "Thysrael/Horizon"
+    "Thysrael/Horizon",
+    "mlflow/mlflow"
   ],
-  "repo": "Thysrael/Horizon"
+  "repo": "mlflow/mlflow"
 }
