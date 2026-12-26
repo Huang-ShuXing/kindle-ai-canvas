@@ -1,9 +1,9 @@
 {
-  "title": "Agentic Skills：主流AI编码助手的可复用技能库",
-  "short_title": "AI技能库",
-  "category": "Agent",
-  "sub_badge": "★55.1k(+3,351/周) · Python · 本周飙升 · sickn33/agentic-awesome-skills",
-  "updated_at": "2026-12-26 18:00",
+  "title": "Horizon：打造专属AI新闻雷达并自动生成中英简报",
+  "short_title": "Horizon 雷达",
+  "category": "开源AI",
+  "sub_badge": "★18.9k(+2,685/周) · Python · 本周飙升 · Thysrael/Horizon",
+  "updated_at": "2026-12-26 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -38,7 +38,8 @@
     "Jakubantalik/transitions.dev",
     "thom-heinrich/piratecontextprotocol",
     "erfanzar/inferrax",
-    "sickn33/agentic-awesome-skills"
+    "sickn33/agentic-awesome-skills",
+    "Thysrael/Horizon"
   ],
-  "repo": "sickn33/agentic-awesome-skills"
+  "repo": "Thysrael/Horizon"
 }
