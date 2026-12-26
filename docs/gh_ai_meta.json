@@ -1,9 +1,9 @@
 {
-  "title": "transitions.dev：专为UI动效打造的智能体动作库",
-  "short_title": "UI动效智能体库",
-  "category": "开源AI / Agent",
-  "sub_badge": "★8.0k(+1,036/周) · HTML · 本周飙升 · Jakubantalik/transitions.dev",
-  "updated_at": "2026-12-26 06:00",
+  "title": "piratecontextprotocol：用HTTP超链接替代笨重插件",
+  "short_title": "PCP 协议",
+  "category": "开源AI",
+  "sub_badge": "★943 · Python · 近10天新星 · thom-heinrich/piratecontextprotocol",
+  "updated_at": "2026-12-26 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -35,7 +35,8 @@
     "Bndrwe/bob",
     "yetone/alma",
     "1jehuang/jcode",
-    "Jakubantalik/transitions.dev"
+    "Jakubantalik/transitions.dev",
+    "thom-heinrich/piratecontextprotocol"
   ],
-  "repo": "Jakubantalik/transitions.dev"
+  "repo": "thom-heinrich/piratecontextprotocol"
 }
