@@ -1,9 +1,9 @@
 {
-  "title": "inferrax：苹果芯片专属的高性能大模型推理引擎",
-  "short_title": "inferrax推理",
-  "category": "开源AI",
-  "sub_badge": "★804 · Rust · 近10天新星 · erfanzar/inferrax",
-  "updated_at": "2026-12-26 14:01",
+  "title": "Agentic Skills：主流AI编码助手的可复用技能库",
+  "short_title": "AI技能库",
+  "category": "Agent",
+  "sub_badge": "★55.1k(+3,351/周) · Python · 本周飙升 · sickn33/agentic-awesome-skills",
+  "updated_at": "2026-12-26 18:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -37,7 +37,8 @@
     "1jehuang/jcode",
     "Jakubantalik/transitions.dev",
     "thom-heinrich/piratecontextprotocol",
-    "erfanzar/inferrax"
+    "erfanzar/inferrax",
+    "sickn33/agentic-awesome-skills"
   ],
-  "repo": "erfanzar/inferrax"
+  "repo": "sickn33/agentic-awesome-skills"
 }
