@@ -1,9 +1,9 @@
 {
-  "title": "预训练知识库：Markdown驱动的轻量图谱",
-  "short_title": "pretrain-index",
-  "category": "开源AI",
-  "sub_badge": "★1.8k · TypeScript · 近10天新星 · Sudhendra/pretrain-index",
-  "updated_at": "2026-12-27 18:01",
+  "title": "Opencode AI：Rust 构建的终端端到端编程智能体",
+  "short_title": "Opencode AI",
+  "category": "开源Agent",
+  "sub_badge": "★443 · Rust · 近10天新星 · putramartins6/opencode-ai",
+  "updated_at": "2026-12-27 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -43,7 +43,8 @@
     "mlflow/mlflow",
     "shanraisshan/claude-code-best-practice",
     "cscsearching/ai-api-price-calculator",
-    "Sudhendra/pretrain-index"
+    "Sudhendra/pretrain-index",
+    "putramartins6/opencode-ai"
   ],
-  "repo": "Sudhendra/pretrain-index"
+  "repo": "putramartins6/opencode-ai"
 }
