@@ -1,9 +1,9 @@
 {
-  "title": "Claude Code最佳实践：从Vibe",
-  "short_title": "Claude Code最佳实践",
-  "category": "开源AI",
-  "sub_badge": "★76.2k(+2,180/周) · HTML · 本周飙升 · shanraisshan/claude-code-best-practi",
-  "updated_at": "2026-12-27 10:00",
+  "title": "ai-api-price-calculator",
+  "short_title": "AI中转站比价计算器",
+  "category": "API比价与评测",
+  "sub_badge": "★462 · JavaScript · 近10天新星 · cscsearching/ai-api-price-calculator",
+  "updated_at": "2026-12-27 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -41,7 +41,8 @@
     "sickn33/agentic-awesome-skills",
     "Thysrael/Horizon",
     "mlflow/mlflow",
-    "shanraisshan/claude-code-best-practice"
+    "shanraisshan/claude-code-best-practice",
+    "cscsearching/ai-api-price-calculator"
   ],
-  "repo": "shanraisshan/claude-code-best-practice"
+  "repo": "cscsearching/ai-api-price-calculator"
 }
