@@ -1,9 +1,9 @@
 {
-  "title": "Opencode AI：Rust 构建的终端端到端编程智能体",
-  "short_title": "Opencode AI",
-  "category": "开源Agent",
-  "sub_badge": "★443 · Rust · 近10天新星 · putramartins6/opencode-ai",
-  "updated_at": "2026-12-27 22:01",
+  "title": "GPT-Researcher：多步网页搜索与自动引用报告生成工",
+  "short_title": "GPT研究员",
+  "category": "开源AI",
+  "sub_badge": "★441 · Rust · 近10天新星 · GreenCoreFast/gpt-researcher",
+  "updated_at": "2026-12-28 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -44,7 +44,8 @@
     "shanraisshan/claude-code-best-practice",
     "cscsearching/ai-api-price-calculator",
     "Sudhendra/pretrain-index",
-    "putramartins6/opencode-ai"
+    "putramartins6/opencode-ai",
+    "GreenCoreFast/gpt-researcher"
   ],
-  "repo": "putramartins6/opencode-ai"
+  "repo": "GreenCoreFast/gpt-researcher"
 }
