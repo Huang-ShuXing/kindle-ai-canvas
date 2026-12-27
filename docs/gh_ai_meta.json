@@ -1,9 +1,9 @@
 {
-  "title": "ai-api-price-calculator",
-  "short_title": "AI中转站比价计算器",
-  "category": "API比价与评测",
-  "sub_badge": "★462 · JavaScript · 近10天新星 · cscsearching/ai-api-price-calculator",
-  "updated_at": "2026-12-27 14:01",
+  "title": "预训练知识库：Markdown驱动的轻量图谱",
+  "short_title": "pretrain-index",
+  "category": "开源AI",
+  "sub_badge": "★1.8k · TypeScript · 近10天新星 · Sudhendra/pretrain-index",
+  "updated_at": "2026-12-27 18:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -42,7 +42,8 @@
     "Thysrael/Horizon",
     "mlflow/mlflow",
     "shanraisshan/claude-code-best-practice",
-    "cscsearching/ai-api-price-calculator"
+    "cscsearching/ai-api-price-calculator",
+    "Sudhendra/pretrain-index"
   ],
-  "repo": "cscsearching/ai-api-price-calculator"
+  "repo": "Sudhendra/pretrain-index"
 }
