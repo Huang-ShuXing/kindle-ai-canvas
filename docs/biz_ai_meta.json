@@ -1,9 +1,9 @@
 {
-  "title": "欧美复古音响与中古乐器AI声学鉴定App",
-  "short_title": "复古音响鉴定App",
-  "category": "出海App",
-  "sub_badge": "市场：美欧日 · 定价：$19.9/月 · 渠道：TikTok/Reddit",
-  "updated_at": "2026-12-27 06:01",
+  "title": "领英外企猎头AI精准寻访与自动破冰插件",
+  "short_title": "领英AI猎头插件",
+  "category": "生态插件",
+  "sub_badge": "市场：欧美等 · 定价：$49/月 · 渠道：Chrome商店",
+  "updated_at": "2026-12-27 10:00",
   "pages": [
     "biz_1.png",
     "biz_2.png"
@@ -41,7 +41,8 @@
     "国内工厂AI工业外贸独立站全流程交付",
     "美国小型牙科美容院AI前台预约与漏接追呼系统",
     "海外宠物AI写真与拟人化数字肖像App",
-    "欧美中古乐器与复古音响AI声学鉴定与估价App"
+    "欧美中古乐器与复古音响AI声学鉴定与估价App",
+    "Chrome-LinkedIn-Recruiting-AI-Extension"
   ],
-  "product_key": "欧美中古乐器与复古音响AI声学鉴定与估价App"
+  "product_key": "Chrome-LinkedIn-Recruiting-AI-Extension"
 }

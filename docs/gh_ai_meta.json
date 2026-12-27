@@ -1,9 +1,9 @@
 {
-  "title": "MLflow：面向大模型与智能体的开源AI工程平台",
-  "short_title": "MLflow",
-  "category": "AI工程平台",
-  "sub_badge": "★30.5k(+934/周) · Python · 本周飙升 · mlflow/mlflow",
-  "updated_at": "2026-12-27 06:01",
+  "title": "Claude Code最佳实践：从Vibe",
+  "short_title": "Claude Code最佳实践",
+  "category": "开源AI",
+  "sub_badge": "★76.2k(+2,180/周) · HTML · 本周飙升 · shanraisshan/claude-code-best-practi",
+  "updated_at": "2026-12-27 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -40,7 +40,8 @@
     "erfanzar/inferrax",
     "sickn33/agentic-awesome-skills",
     "Thysrael/Horizon",
-    "mlflow/mlflow"
+    "mlflow/mlflow",
+    "shanraisshan/claude-code-best-practice"
   ],
-  "repo": "mlflow/mlflow"
+  "repo": "shanraisshan/claude-code-best-practice"
 }
