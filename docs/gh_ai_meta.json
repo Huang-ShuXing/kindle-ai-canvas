@@ -1,9 +1,9 @@
 {
-  "title": "Devika：开源本地AI编程助手，让自然语言直达代码",
-  "short_title": "Devika代码助手",
+  "title": "Superdesk：大模型驱动的资产与终端一体化分析台",
+  "short_title": "Superdesk",
   "category": "开源AI",
-  "sub_badge": "★454 · Rust · 近10天新星 · pixelgood8656/devika",
-  "updated_at": "2026-12-28 14:00",
+  "sub_badge": "★2.1k · Multi · 近10天新星 · superdesk-one/superdesk",
+  "updated_at": "2026-12-28 18:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -47,7 +47,8 @@
     "putramartins6/opencode-ai",
     "GreenCoreFast/gpt-researcher",
     "zeeekh35k/deepseek-pojia",
-    "pixelgood8656/devika"
+    "pixelgood8656/devika",
+    "superdesk-one/superdesk"
   ],
-  "repo": "pixelgood8656/devika"
+  "repo": "superdesk-one/superdesk"
 }
