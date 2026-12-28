@@ -1,9 +1,9 @@
 {
-  "title": "Superdesk：大模型驱动的资产与终端一体化分析台",
-  "short_title": "Superdesk",
+  "title": "Agent精灵工坊：把需求直接变成2D游戏美术与网页端可",
+  "short_title": "Agent精灵工坊",
   "category": "开源AI",
-  "sub_badge": "★2.1k · Multi · 近10天新星 · superdesk-one/superdesk",
-  "updated_at": "2026-12-28 18:01",
+  "sub_badge": "★10.1k(+1,780/周) · Python · 本周飙升 · 0x0funky/agent-sprite-forge",
+  "updated_at": "2026-12-28 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -48,7 +48,8 @@
     "GreenCoreFast/gpt-researcher",
     "zeeekh35k/deepseek-pojia",
     "pixelgood8656/devika",
-    "superdesk-one/superdesk"
+    "superdesk-one/superdesk",
+    "0x0funky/agent-sprite-forge"
   ],
-  "repo": "superdesk-one/superdesk"
+  "repo": "0x0funky/agent-sprite-forge"
 }
