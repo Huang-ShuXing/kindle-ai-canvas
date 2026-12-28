@@ -1,9 +1,9 @@
 {
-  "title": "GPT-Researcher：多步网页搜索与自动引用报告生成工",
-  "short_title": "GPT研究员",
-  "category": "开源AI",
-  "sub_badge": "★441 · Rust · 近10天新星 · GreenCoreFast/gpt-researcher",
-  "updated_at": "2026-12-28 06:01",
+  "title": "deepseek破甲：深度解析大模型预设与重锚机制",
+  "short_title": "DeepSeek破甲",
+  "category": "大模型",
+  "sub_badge": "★711 · Python · 近10天新星 · zeeekh35k/deepseek-pojia",
+  "updated_at": "2026-12-28 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -45,7 +45,8 @@
     "cscsearching/ai-api-price-calculator",
     "Sudhendra/pretrain-index",
     "putramartins6/opencode-ai",
-    "GreenCoreFast/gpt-researcher"
+    "GreenCoreFast/gpt-researcher",
+    "zeeekh35k/deepseek-pojia"
   ],
-  "repo": "GreenCoreFast/gpt-researcher"
+  "repo": "zeeekh35k/deepseek-pojia"
 }
