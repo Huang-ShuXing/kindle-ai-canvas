@@ -1,9 +1,9 @@
 {
-  "title": "deepseek破甲：深度解析大模型预设与重锚机制",
-  "short_title": "DeepSeek破甲",
-  "category": "大模型",
-  "sub_badge": "★711 · Python · 近10天新星 · zeeekh35k/deepseek-pojia",
-  "updated_at": "2026-12-28 10:00",
+  "title": "Devika：开源本地AI编程助手，让自然语言直达代码",
+  "short_title": "Devika代码助手",
+  "category": "开源AI",
+  "sub_badge": "★454 · Rust · 近10天新星 · pixelgood8656/devika",
+  "updated_at": "2026-12-28 14:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -46,7 +46,8 @@
     "Sudhendra/pretrain-index",
     "putramartins6/opencode-ai",
     "GreenCoreFast/gpt-researcher",
-    "zeeekh35k/deepseek-pojia"
+    "zeeekh35k/deepseek-pojia",
+    "pixelgood8656/devika"
   ],
-  "repo": "zeeekh35k/deepseek-pojia"
+  "repo": "pixelgood8656/devika"
 }
