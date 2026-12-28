@@ -1,9 +1,9 @@
 {
-  "title": "Agent精灵工坊：把需求直接变成2D游戏美术与网页端可",
-  "short_title": "Agent精灵工坊",
+  "title": "UI-UX-Pro-Max：全平台多端智能设计专精技能",
+  "short_title": "UIUX技能",
   "category": "开源AI",
-  "sub_badge": "★10.1k(+1,780/周) · Python · 本周飙升 · 0x0funky/agent-sprite-forge",
-  "updated_at": "2026-12-28 22:01",
+  "sub_badge": "★174.7k(+7,935/周) · Python · 本周飙升 · nextlevelbuilder/ui-ux-pro-max-sk",
+  "updated_at": "2026-12-29 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -49,7 +49,8 @@
     "zeeekh35k/deepseek-pojia",
     "pixelgood8656/devika",
     "superdesk-one/superdesk",
-    "0x0funky/agent-sprite-forge"
+    "0x0funky/agent-sprite-forge",
+    "nextlevelbuilder/ui-ux-pro-max-skill"
   ],
-  "repo": "0x0funky/agent-sprite-forge"
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
 }
