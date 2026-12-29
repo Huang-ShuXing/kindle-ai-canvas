@@ -1,9 +1,9 @@
 {
-  "title": "Bungee：带时光倒流功能的桌面 AI 智能体",
-  "short_title": "Bungee 桌面智能体",
+  "title": "Agent-Reach：赋予AI代理联网抓取全网社交数据能力",
+  "short_title": "Agent-Reach",
   "category": "开源AI",
-  "sub_badge": "★698 · TypeScript · 近10天新星 · sherwinvishesh/bungee",
-  "updated_at": "2026-12-29 18:00",
+  "sub_badge": "★129.7k(+5,726/周) · Python · 本周飙升 · Panniantong/Agent-Reach",
+  "updated_at": "2026-12-29 22:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -53,7 +53,8 @@
     "nextlevelbuilder/ui-ux-pro-max-skill",
     "oy-ai/konyok",
     "banerjee-xin623/playwright-mcp",
-    "sherwinvishesh/bungee"
+    "sherwinvishesh/bungee",
+    "Panniantong/Agent-Reach"
   ],
-  "repo": "sherwinvishesh/bungee"
+  "repo": "Panniantong/Agent-Reach"
 }
