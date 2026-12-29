@@ -1,9 +1,9 @@
 {
-  "title": "Agent-Reach：赋予AI代理联网抓取全网社交数据能力",
-  "short_title": "Agent-Reach",
-  "category": "开源AI",
-  "sub_badge": "★129.7k(+5,726/周) · Python · 本周飙升 · Panniantong/Agent-Reach",
-  "updated_at": "2026-12-29 22:00",
+  "title": "NVIDIA/NOCA：英伟达官方开源的隔离环境电脑使用智能",
+  "short_title": "NVIDIA NOCA",
+  "category": "开源Agent",
+  "sub_badge": "★14.5k(+7,304/周) · Python · 本周飙升 · NVIDIA/NOCA",
+  "updated_at": "2026-12-30 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -54,7 +54,8 @@
     "oy-ai/konyok",
     "banerjee-xin623/playwright-mcp",
     "sherwinvishesh/bungee",
-    "Panniantong/Agent-Reach"
+    "Panniantong/Agent-Reach",
+    "NVIDIA/NOCA"
   ],
-  "repo": "Panniantong/Agent-Reach"
+  "repo": "NVIDIA/NOCA"
 }
