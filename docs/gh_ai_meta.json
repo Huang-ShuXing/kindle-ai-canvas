@@ -1,9 +1,9 @@
 {
-  "title": "Playwright MCP：让AI大模型直控浏览器的自动化服务",
-  "short_title": "Playwright MCP",
+  "title": "Bungee：带时光倒流功能的桌面 AI 智能体",
+  "short_title": "Bungee 桌面智能体",
   "category": "开源AI",
-  "sub_badge": "★487 · Rust · 近10天新星 · banerjee-xin623/playwright-mcp",
-  "updated_at": "2026-12-29 14:01",
+  "sub_badge": "★698 · TypeScript · 近10天新星 · sherwinvishesh/bungee",
+  "updated_at": "2026-12-29 18:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -52,7 +52,8 @@
     "0x0funky/agent-sprite-forge",
     "nextlevelbuilder/ui-ux-pro-max-skill",
     "oy-ai/konyok",
-    "banerjee-xin623/playwright-mcp"
+    "banerjee-xin623/playwright-mcp",
+    "sherwinvishesh/bungee"
   ],
-  "repo": "banerjee-xin623/playwright-mcp"
+  "repo": "sherwinvishesh/bungee"
 }
