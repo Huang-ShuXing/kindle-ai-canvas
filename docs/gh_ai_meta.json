@@ -1,9 +1,9 @@
 {
-  "title": "UI-UX-Pro-Max：全平台多端智能设计专精技能",
-  "short_title": "UIUX技能",
-  "category": "开源AI",
-  "sub_badge": "★174.7k(+7,935/周) · Python · 本周飙升 · nextlevelbuilder/ui-ux-pro-max-sk",
-  "updated_at": "2026-12-29 06:01",
+  "title": "konyok：苹果芯片专用的极速本地大模型推理引擎",
+  "short_title": "konyok引擎",
+  "category": "大模型",
+  "sub_badge": "★745 · Rust · 近10天新星 · oy-ai/konyok",
+  "updated_at": "2026-12-29 10:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -50,7 +50,8 @@
     "pixelgood8656/devika",
     "superdesk-one/superdesk",
     "0x0funky/agent-sprite-forge",
-    "nextlevelbuilder/ui-ux-pro-max-skill"
+    "nextlevelbuilder/ui-ux-pro-max-skill",
+    "oy-ai/konyok"
   ],
-  "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+  "repo": "oy-ai/konyok"
 }
