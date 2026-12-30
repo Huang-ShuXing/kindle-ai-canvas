@@ -1,9 +1,9 @@
 {
-  "title": "MinerU：复杂PDF一键转LLM可用Markdown",
-  "short_title": "MinerU解析",
-  "category": "PDF解析",
-  "sub_badge": "★89.1k(+3,455/周) · Python · 本周飙升 · opendatalab/MinerU",
-  "updated_at": "2026-12-30 10:00",
+  "title": "linkedin-skills：12款命令行AI技能让领英运营自动",
+  "short_title": "LinkedIn Skills",
+  "category": "社交媒体",
+  "sub_badge": "★9.5k(+2,594/周) · Python · 本周飙升 · sergebulaev/linkedin-skills",
+  "updated_at": "2026-12-30 14:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -56,7 +56,8 @@
     "sherwinvishesh/bungee",
     "Panniantong/Agent-Reach",
     "NVIDIA/NOCA",
-    "opendatalab/MinerU"
+    "opendatalab/MinerU",
+    "sergebulaev/linkedin-skills"
   ],
-  "repo": "opendatalab/MinerU"
+  "repo": "sergebulaev/linkedin-skills"
 }
