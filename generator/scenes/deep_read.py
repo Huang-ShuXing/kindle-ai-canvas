@@ -125,7 +125,7 @@ def sanitize_serial_article(
         if not isinstance(pg, dict):
             continue
         is_first = idx == 0
-        max_para_units = 104.0 if is_first else 124.0
+        max_para_units = 118.0 if is_first else 138.0
         raw_paras = pg.get("paragraphs") or []
         paras = [
             fit_complete_text(str(p), max_para_units, is_sentence=True)
