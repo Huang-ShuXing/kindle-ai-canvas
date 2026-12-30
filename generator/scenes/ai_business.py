@@ -1,12 +1,14 @@
-"""Column 3: Grounded 2-Page Global-First AI Commercialization Playbook
+"""Column 3: Overseas Self-Serve AI Web Tool Radar & Execution Playbook
 (`biz_1..K.png` + `biz_ai_meta.json`, 2 pages default, max 5).
 
-Focus (~75% overseas high-WTP markets + ~25% cross-border / high-margin domestic B2B):
-- Explains WHAT overseas users genuinely pay for (high human-labor cost, strong software WTP),
-  HOW AI creates an unfair 10x speed/cost edge, and HOW a 1-3 person Chinese team can build,
-  monetize (Paddle/LemonSqueezy/Creem/App Store IAP), and acquire first paying users
-  (SEO / TikTok UGC / Reddit / App Store ASO / Shopify & Chrome marketplaces).
-- Completely decoupled from raw GitHub dev toys; strictly bans generic filler.
+100% focused on overseas self-serve AI web tools (websites users land on, try in 30s,
+and pay directly via credits / one-time pass / light subscription):
+- Designed as a solo indie-maker's daily direction radar for picking & validating an
+  overseas paid AI website idea.
+- Covers 8 rotating web-tool categories (visual, PDF/doc/data, audio/video, vertical pro,
+  marketing/SEO, dev/design, lifestyle/study, and real profitable indie web-tool teardowns).
+- Always provides concrete English Google search keywords, try-before-buy paywall hook,
+  1-2 week solo stack + MoR checkout (Creem/LemonSqueezy/Paddle), and 3-step validation.
 - Crisp 2-page briefing format with zero ellipsis.
 """
 
@@ -27,46 +29,46 @@ from generator.scenes.deep_read import (
 
 META_FILENAME = "biz_ai_meta.json"
 
-# 8 rotating commercialization tracks: 6 global/overseas high-WTP + 1 cross-border + 1 domestic high-margin B2B
-COMMERCIAL_TRACKS = [
+# 8 rotating tracks — 100% overseas self-serve Web AI tools (open URL -> try -> pay directly)
+WEB_TOOL_TRACKS = [
     (
-        "海外高付费小B替人工",
-        "瞄准欧美人工极贵的细分小微企业（房产经纪虚拟软装/房源文案、牙科诊所/美容院AI电话预约、装修水电工报价单与发票、Airbnb房东自动客服、小律所/会计文档抽取），客户原本雇人月花数千美元，用AI工具收 $49–$299/月 极易成单且留存高",
+        "海外图像/视觉单点工具站",
+        "用户打开网页上传照片或输入描述，30秒出带水印预览图、付费解锁高清下载：如护照/签证/领英证件照、庭院/室内/外立面翻新、户型图转3D效果图、纹身/Logo/填色画/贴纸/刺绣图案生成、商品白底换场景与高清无损放大（靠视觉“哇塞时刻”实现高冲动转化，适合 $9-$29 积分包或一次性买断）",
     ),
     (
-        "海外爆款AI产品拆解与切分",
-        "拆解海外已跑通高ARR的真实赚钱AI产品（如 Cal AI 拍照算热量、PhotoAI/HeadshotPro 职业照、Gamma PPT、Plaud 录音卡、TurboLearn AI 学习笔记、InteriorAI 室内翻新、Remini），讲清国外用户为何爽快付 $9.9/周 或 $29/月，以及国人如何切垂直子市场用 TikTok UGC/ASO 复刻",
+        "海外文档/PDF/表格刚需工具站",
+        "海外搜索意图极强的浏览器文件处理站：上传PDF/扫描件一键输出结构化成品——如银行流水/发票/收据PDF转Excel/CSV、租房/劳动/NDA合同风险条款高亮审查、论文/教材PDF转思维导图或Anki记忆卡、简历ATS关键词匹配改写、保险/签证/税务表格白话解读（用户为省几小时枯燥劳动爽快买单）",
     ),
     (
-        "海外长尾SEO刚需小工具",
-        "避开大厂正面竞争，专攻 Google 英文/小语种高购买意图长尾词（如特定格式 PDF/音视频处理、特定职业合同/简历/求职信/商业计划书、庭院/纹身/Logo/填色画AI生成、老照片/商品图精修），靠长尾 SEO 免费流量 + 按次积分/一次性买断（LemonSqueezy/Paddle/Creem收款）稳定变现",
+        "海外音视频/播客在线处理站",
+        "粘贴YouTube链接或上传音视频文件直接在网页出结果：播客自动生成节目单/时间戳/社媒金句、短视频自动加高转化字幕与多语种配音、人声/背景杂音/乐器分离、网课或会议录音转结构化纪要与待办、不露脸短视频脚本+分镜+配音一键生成（算力成本清晰，天然适合按分钟/积分阶梯付费）",
     ),
     (
-        "出海消费级AI App（欧美日韩）",
-        "针对欧美/日韩 App Store 与 Google Play 强订阅习惯（拍照识别食物热量/皮肤/植物/古董/错题、AI口语外教/面试陪练、AI宠物/婚纱/写真、情绪陪伴与睡眠冥想），靠 TikTok/Reels 短视频 UGC 挂钩痛点冷启动，走苹果/谷歌内购（IAP）解决收款难题",
+        "海外细分职业在线小工具",
+        "服务欧美高时薪垂直职业的单点网页工具，客户搜Google进来直接刷卡报销：房产经纪房源文案+虚拟软装站、中小学老师出题/教案/评分表生成器、独立水电装修工报价单/合同生成器、Etsy/Amazon卖家选品关键词与Mockup图站、心理咨询师/HR面试记录整理工具（客单价 $15-$49/月 且不敏感）",
     ),
     (
-        "海外平台生态插件（自带流量）",
-        "不从零买量，直接寄生在成熟商业平台应用商店里收钱：Shopify 卖家 AI 商品详情/客服/转化插件、Chrome 浏览器插件（针对 LinkedIn 获客/Gmail 自动回信/Amazon 选品评分析/YouTube 摘要）、WordPress/Notion/Figma 垂直效率插件，靠平台搜索自然出单",
+        "海外营销/社媒/SEO成品工具站",
+        "粘贴网址或主题直接产出能发出去赚钱的成品素材：YouTube高点击缩略图与标题AB测试站、LinkedIn轮播图/X长推/Newsletter一键改写站、落地页转化率毒舌诊断与文案重写工具、长尾SEO博客+FAQ结构化数据批量生成、广告投放钩子与素材变体生成器",
     ),
     (
-        "海外创作者与广告素材AI",
-        "服务欧美 YouTuber、播客主、DTC 独立站与广告投手（直接帮客户省外包费或提 ROI）：AI UGC 口播带货视频、不露脸 YouTube/TikTok 自动切片成片、多语种口型同步配音出海、高转化广告图批量生成，靠分销联盟（Affiliate 30%分佣）裂变获客",
+        "海外开发者/设计师在线轻工具",
+        "极客与设计师高频搜索的轻量Web工具：截图/草图转Tailwind/React代码、SQL/正则/Cron/JSON可视化生成与排错、OpenAPI文档与Mock数据生成器、SVG图标/Favicon/OG分享图AI成套生成、网站无障碍/配色对比度/UI文案审查（天然适合 Product Hunt / Hacker News / Reddit 冷启动）",
     ),
     (
-        "中国供应链×海外跨境AI",
-        "发挥国人懂电商和供应链的优势服务出海卖家/外贸工厂：多语种产品短视频与独立站本地化、外贸英文询盘自动跟进与报价单、Etsy/Shopify AI 定制文创/POD 印花选品出图，客单价高且需求极其真实",
+        "海外生活/学习/兴趣高搜索工具站",
+        "欧美日韩搜索量巨大的生活与备考网页工具：雅思/托福/SAT/JLPT作文与口语AI打分批改、拍冰箱食材生成一周减脂食谱与采购清单、按预算生成可编辑旅行路线图、婚礼致辞/演讲稿/悼词等高情感文书定制、宠物/植物/穿搭/家谱在线分析工具（长尾词极多、社媒易传播）",
     ),
     (
-        "国内高毛利小B交付（避卷C端）",
-        "避开国内免费的卷王 C 端，专做企业/垂直商家按结果付费的交付：用 Dify/Coze/ComfyUI 给外贸/律所/教培/电商卖家搭建私有知识库、AI 商拍工作流或行业情报雷达，按项目收 5000–30000 元实施费 + 年维护费",
+        "海外已验证赚钱工具站拆解与微创新",
+        "只拆解真实已跑通月入数千至数万美元的海外独立AI工具站（如 HeadshotPro、InteriorAI、PDF.ai、FormulaBot、Submagic、Tattoo/ColoringPage AI、LogoAI、Remove.bg细分替代），讲透它的核心SEO关键词、首页免费试用→付费墙钩子、定价结构，并指出 1 个还没卷透、1人现在就能切入的子方向",
     ),
 ]
 
 
 def _pick_track(now: datetime, history: list[str]) -> tuple[str, str]:
-    idx = (int(now.strftime("%Y%m%d")) + len(history)) % len(COMMERCIAL_TRACKS)
-    return COMMERCIAL_TRACKS[idx]
+    idx = (int(now.strftime("%Y%m%d")) + len(history)) % len(WEB_TOOL_TRACKS)
+    return WEB_TOOL_TRACKS[idx]
 
 
 def _curate_ai_business(
@@ -80,62 +82,64 @@ def _curate_ai_business(
         return None, ""
 
     track_name, track_desc = _pick_track(now, history)
-    news_lines = "\n".join(f"- [{n['source']}] {n['title']}" for n in raw_news[:18])
-    hn_lines = "\n".join(f"- [ShowHN ▲{p['score']}] {p['title']}" for p in show_hn[:8])
-    covered_str = "、".join(history[-25:]) if history else "无"
+    news_lines = "\n".join(f"- [{n['source']}] {n['title']}" for n in raw_news[:15])
+    hn_lines = "\n".join(f"- [ShowHN ▲{p['score']}] {p['title']}" for p in show_hn[:10])
+    covered_str = "、".join(history[-45:]) if history else "无"
 
     payload = ai.generate_json(
         system_prompt=(
-            "你是一位既做过欧美出海产品、又懂中国独立开发者优势的实战派 AI 商业化操盘手。"
-            "你的读者想跳出国内低价内卷，看清【国外哪些真实需求用户愿意爽快掏钱】、结合【AI 带来的降维优势】，找到 1-3 人团队真能跑通的商业落地方案。"
-            "【核心铁律】：\n"
-            "1. 严禁拿晦涩极客开源库硬凑虚构 SaaS，严禁堆砌空洞咨询词（如'赋能''生态闭环'）或千篇一律的套话！\n"
-            "2. 必须讲透三个关键：第一，目标市场（尤其是欧美/日韩）用户现在为这个痛点花多少钱、为什么愿意付费；第二，AI 具体怎么把原来贵/慢的流程变成一键结果；第三，国人小团队具体怎么落地（用什么API/开源栈2周出MVP、走什么收款通道如 Paddle/LemonSqueezy/Creem/App Store IAP、去哪个具体海外渠道拿前100个付费用户、最容易踩什么坑）。\n"
-            "3. 极致精炼，严格 2 页讲透最核心的赚钱逻辑与实操打法，绝不凑字数，绝不出现省略号。"
+            "你是一位专门做海外独立 AI 工具站（Web Micro-SaaS）并跑通美元现金流的实战派独立开发者导师。"
+            "你的读者正准备做一个面向海外用户的【在线 AI 工具网站】，目前正在寻找靠谱方向，核心诉求是："
+            "让海外用户通过搜索或社媒点进网页，几十秒内直接体验到价值，满意就直接刷卡付费（无需人工销售、无需线下交付）。"
+            "【绝对铁律】：\n"
+            "1. 100% 必须是【海外自助付费的网页工具站（Web Tool）】！严禁推荐国内项目、严禁推荐线下小B代运营/外包服务、严禁推荐纯原生手机App或需要销售团队谈单的重型企业软件！\n"
+            "2. 拒绝空泛大概念（如“通用AI写作/AI聊天助手”），必须聚焦单一清晰痛点：说清用户进来上传/输入什么、30秒拿到什么结果、给出 1-2 个老外真实在 Google 搜的英文关键词（方便读者直接去查搜索量），以及首页怎么设计“免费预览/水印→付费解锁”的转化钩子。\n"
+            "3. 落地必须贴合 1 人独立开发：明确 1-2 周 MVP 技术栈（如 Next.js/Cloudflare + 具体模型API）、个人可直接接入的海外收款 MoR（如 Creem / LemonSqueezy / Paddle，无需先注册美国公司）、具体冷启动渠道（长尾SEO落地页/AI导航站/Reddit/Product Hunt/TikTok对比视频）与致命避坑点。\n"
+            "4. 极致精炼，严格 2 页说透，绝不凑废话，绝不出现省略号。"
         ),
         user_prompt=(
             f"当前时间：{now.strftime('%Y年%m月%d日 %H:%M')}。\n"
-            f"本期指定切入方向：【{track_name}】—— {track_desc}\n"
-            f"历史已写过的案例（绝对禁止重复）：{covered_str}\n\n"
-            f"可参考的今日真实商业/Show HN 动态（若贴合本期方向可借势，不贴合则直接选本期方向里最真实成熟的细分生意，切勿硬凑）：\n"
-            f"{news_lines}\n{hn_lines}\n\n"
-            "请围绕本期切入方向，挑选 **1 个具体、付费意愿经验证、国人 1-3 人团队可落地的细分 AI 商业机会**，严格精炼为 **2 页** 硬核拆解，返回 JSON：\n"
+            f"本期指定方向：【{track_name}】—— {track_desc}\n"
+            f"历史已写过的案例（严禁重复或高度雷同）：{covered_str}\n\n"
+            f"可参考的今日 Show HN / 科技动态（贴合网页工具方向可借鉴，不贴合则直接从本期方向里精选最适合 1 人做的海外 AI 工具站，切勿硬凑）：\n"
+            f"{hn_lines}\n{news_lines}\n\n"
+            "请围绕本期方向，挑选 **1 个具体、细分、海外用户打开网页就愿意直接付费的 AI 工具站方向**，严格精炼为 **2 页** 选品与落地蓝图，返回 JSON：\n"
             "{\n"
             '  "has_new_topic": true,\n'
-            '  "product_key": "简短唯一中文标识（如：欧美房产经纪AI虚拟软装与房源图工具）",\n'
-            '  "category": "4字标签（如：出海小B / 出海App / 出海SEO / 爆款拆解 / 生态插件 / 跨境提效 / 小B服务）",\n'
-            '  "title": "直白有力的主标题（严格 12-20 字，一看就懂赚谁的钱，无省略号）",\n'
+            '  "product_key": "简短唯一中文标识（如：银行流水PDF一键转Excel在线工具站）",\n'
+            '  "category": "4字标签（如：视觉工具 / 文档工具 / 音视频站 / 职业工具 / 营销工具 / 开发工具 / 生活工具 / 标杆拆解）",\n'
+            '  "title": "直白具体的工具站名/方向（严格 12-20 字，一看就懂是什么网站，无省略号）",\n'
             '  "short_title": "页眉短名（6-12字）",\n'
-            '  "sub_badge": "市场：欧美等 · 定价：$29/月 · 渠道：SEO/Reddit（严格26字内，简短精准）",\n'
-            '  "lead_summary": "一句话讲透国外/目标客户为什么愿为这事掏钱、AI 怎么解决痛点以及为何适合小团队切入（严格 48-74 字，句号收尾）",\n'
-            '  "bullet_heading": "从 0 到前 100 付费用户 3 步打法",\n'
+            '  "sub_badge": "定价：$9.9积分包 · 流量：Google SEO · 1人2周MVP（严格28字内，简短精准）",\n'
+            '  "lead_summary": "一句话讲透这个网站让老外输入什么、拿到什么成品，以及为何搜索进来就愿刷卡付费（严格 48-74 字，句号收尾）",\n'
+            '  "bullet_heading": "本周验证这个方向的 3 步动作",\n'
             '  "pages": [\n'
             "    {\n"
-            '      "section_title": "01 · 为什么愿意付费 & AI 降维优势（6-16字）",\n'
+            '      "section_title": "01 · 网站干嘛用 & 老外为何直接付钱（6-16字）",\n'
             '      "paragraphs": [\n'
-            '        "第1段（68-96字）：交代目标客户是谁、在海外原本花多少钱雇人或买旧方案，以及具体的产品定价策略（如周订阅/按次积分/月费及毛利）。",\n'
-            '        "第2段（68-96字）：讲清结合 AI 的核心优势——不是给个聊天框，而是用 AI 直接交付什么成品结果，比传统方式快/便宜多少倍，为什么客户不自己用 ChatGPT。"\n'
+            '        "第1段（68-96字）：说清具体工具形态（用户打开网页输入/上传X，30秒得Y）、附1-2个真实英文Google搜索词（用引号标出），以及为什么老外不自己用ChatGPT而愿用你的单点网站。",\n'
+            '        "第2段（68-96字）：写明首页付费墙转化钩子（如免费生成1次带水印/限3页预览，解锁高清或批量导出收费）与最合理的定价（按次积分/一次性Pass/轻订阅及大致API成本毛利）。"\n'
             "      ],\n"
             '      "expert_box": null,\n'
             '      "bullets": []\n'
             "    },\n"
             "    {\n"
-            '      "section_title": "02 · 国人出海落地：搭产品、收款与冷启动（6-16字）",\n'
+            '      "section_title": "02 · 1人2周建站：技术栈、收款与获客（6-16字）",\n'
             '      "paragraphs": [\n'
-            '        "1段实操干货（80-112字）：具体写清用什么现成模型API/框架2周拼出MVP、用什么渠道合规收款（如App Store IAP/Paddle/LemonSqueezy/Creem或微信支付），以及前100个种子用户去哪抓（具体到 Reddit 板块/TikTok UGC/Google长尾词/Shopify商店等）。"\n'
+            '        "1段实操干货（80-112字）：具体写清前端与AI接口栈（如Next.js/Cloudflare Pages + 具体模型API/开源库）、海外个人收款接入（Creem/LemonSqueezy/Paddle免美司），以及第一批精准海外流量怎么来（具体SEO功能页/AI工具导航站/Reddit板块/Product Hunt）。"\n'
             "      ],\n"
             '      "expert_box": {\n'
-            '        "role": "落地避坑 · 致命死穴",\n'
-            '        "quote": "一针见血点出做这个方向最容易死在哪一步（如获客CAC过高/只用一次就退订/套壳无壁垒/合规拒付风险）及应对解法（48-76字，句号收尾）"\n'
+            '        "role": "选型避坑 · 致命死穴",\n'
+            '        "quote": "一针见血点出做这个工具站最容易踩的坑（如大词SEO卷不动/低频工具硬做月订阅导致高退订/算力成本倒挂/同质化）及破局写法（48-76字，句号收尾）"\n'
             "      },\n"
             '      "bullets": [\n'
-            '        "第1步验证：低成本测需求与收首单（22-36字）",\n'
-            '        "第2步产品：MVP核心工作流与付费墙设计（22-36字）",\n'
-            '        "第3步获客：低成本放大自然流量与复购（22-36字）"\n'
+            '        "查需求：写码前怎么用搜索量/竞品验证（22-36字）",\n'
+            '        "搭MVP：只做哪1个核心页+付费墙就上线（22-36字）",\n'
+            '        "测首单：去哪发帖/投目录拿前500精准访客（22-36字）"\n'
             "      ]\n"
             "    }\n"
             "  ],\n"
-            '  "closing_note": "一句犀利总结（16-34字，句号收尾）"\n'
+            '  "closing_note": "一句帮你做方向判断的犀利结论（16-34字，句号收尾）"\n'
             "}"
         ),
     )
@@ -148,10 +152,10 @@ def _curate_ai_business(
     product_key = str(payload.get("product_key") or "").strip()
     article = sanitize_serial_article(
         payload,
-        default_category="AI落地",
-        default_title="AI 实战变现与落地方案",
-        default_short="AI 商业落地",
-        default_closing="别卖AI概念，直接把客户省下的时间或赚到的钱打包成成品去卖。",
+        default_category="海外工具站",
+        default_title="海外可付费 AI 工具站选品拆解",
+        default_short="海外AI工具站",
+        default_closing="好工具站不靠大而全，只靠把老外一个具体麻烦做成打开网页30秒解决。",
     )
     return article, product_key
 
@@ -168,18 +172,18 @@ def generate_ai_business_deck(
 
     skip, reason = should_skip_serial_refresh(now, prev_meta, prev_pages)
     if skip:
-        print(f"[AI 商业落地] Cooldown active ({reason}); reusing {len(prev_pages)} pages (0 tokens).")
+        print(f"[AI 工具站] Cooldown active ({reason}); reusing {len(prev_pages)} pages (0 tokens).")
         return prev_pages
 
-    raw_news = fetch_trending_news(max_items=20)
-    show_hn = fetch_show_hn_products(limit=8)
+    raw_news = fetch_trending_news(max_items=15)
+    show_hn = fetch_show_hn_products(limit=10)
     article, product_key = _curate_ai_business(ai, now, raw_news, show_hn, history=history)
 
     if article is None or article.get("keep_previous"):
         if prev_pages:
-            print(f"[AI 商业落地] Preserved previous edition ({len(prev_pages)} pages): {prev_product or prev_pages}")
+            print(f"[AI 工具站] Preserved previous edition ({len(prev_pages)} pages): {prev_product or prev_pages}")
             return prev_pages
-        print("[AI 商业落地] No new case and no previous edition cached; skipping.")
+        print("[AI 工具站] No new case and no previous edition cached; skipping.")
         return []
 
     return render_and_save_serial(
@@ -188,7 +192,7 @@ def generate_ai_business_deck(
         out_dir=out_dir,
         prefix="biz",
         meta_filename=META_FILENAME,
-        series_label="AI 商业落地",
+        series_label="海外AI工具站",
         prev_meta=prev_meta,
         history_key=product_key or article["title"],
         extra_meta={"product_key": product_key},
