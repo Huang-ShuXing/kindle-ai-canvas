@@ -1,9 +1,9 @@
 {
-  "title": "NVIDIA/NOCA：英伟达官方开源的隔离环境电脑使用智能",
-  "short_title": "NVIDIA NOCA",
-  "category": "开源Agent",
-  "sub_badge": "★14.5k(+7,304/周) · Python · 本周飙升 · NVIDIA/NOCA",
-  "updated_at": "2026-12-30 06:01",
+  "title": "MinerU：复杂PDF一键转LLM可用Markdown",
+  "short_title": "MinerU解析",
+  "category": "PDF解析",
+  "sub_badge": "★89.1k(+3,455/周) · Python · 本周飙升 · opendatalab/MinerU",
+  "updated_at": "2026-12-30 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -55,7 +55,8 @@
     "banerjee-xin623/playwright-mcp",
     "sherwinvishesh/bungee",
     "Panniantong/Agent-Reach",
-    "NVIDIA/NOCA"
+    "NVIDIA/NOCA",
+    "opendatalab/MinerU"
   ],
-  "repo": "NVIDIA/NOCA"
+  "repo": "opendatalab/MinerU"
 }
