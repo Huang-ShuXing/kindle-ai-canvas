@@ -1,9 +1,9 @@
 {
-  "title": "gflow4ai：免费开源的AI生图视频控制台",
-  "short_title": "gflow4ai",
-  "category": "开源AI",
-  "sub_badge": "★2.1k · TypeScript · 近10天新星 · andrew-babo/gflow4ai",
-  "updated_at": "2026-12-30 18:01",
+  "title": "ai-pose-gallery-zh：开源AI角色与动作参考库",
+  "short_title": "AI角色与动作库",
+  "category": "AI绘画工作台",
+  "sub_badge": "★13.3k(+2,195/周) · TypeScript · 本周飙升 · anhao/ai-pose-gallery-zh",
+  "updated_at": "2026-12-30 23:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -58,7 +58,8 @@
     "NVIDIA/NOCA",
     "opendatalab/MinerU",
     "sergebulaev/linkedin-skills",
-    "andrew-babo/gflow4ai"
+    "andrew-babo/gflow4ai",
+    "anhao/ai-pose-gallery-zh"
   ],
-  "repo": "andrew-babo/gflow4ai"
+  "repo": "anhao/ai-pose-gallery-zh"
 }
