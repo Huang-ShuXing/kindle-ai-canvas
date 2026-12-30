@@ -10,3 +10,4 @@ gh_1.png
 gh_2.png
 biz_1.png
 biz_2.png
+biz_3.png

@@ -1,15 +1,14 @@
 """Column 3: Overseas Self-Serve AI Web Tool Radar & Execution Playbook
-(`biz_1..K.png` + `biz_ai_meta.json`, 2 pages default, max 5).
+(`biz_1..K.png` + `biz_ai_meta.json`, flexible 2-4 pages, max 5).
 
 100% focused on overseas self-serve AI web tools (websites users land on, try in 30s,
 and pay directly via credits / one-time pass / light subscription):
-- Designed as a solo indie-maker's daily direction radar for picking & validating an
-  overseas paid AI website idea.
+- Powered by 4 live overseas signals (Product Hunt, Show HN, Google US Suggest, IndieNews).
 - Covers 8 rotating web-tool categories (visual, PDF/doc/data, audio/video, vertical pro,
   marketing/SEO, dev/design, lifestyle/study, and real profitable indie web-tool teardowns).
-- Always provides concrete English Google search keywords, try-before-buy paywall hook,
-  1-2 week solo stack + MoR checkout (Creem/LemonSqueezy/Paddle), and 3-step validation.
-- Crisp 2-page briefing format with zero ellipsis.
+- Flexibly uses 2-4 pages (up to 5) so rich keywords, paywall design, competitor wedge,
+  solo tech stack, MoR payment, cold-start channels & validation steps are explained cleanly
+  without cramming or filler. Zero ellipsis.
 """
 
 from datetime import datetime
@@ -110,7 +109,7 @@ def _curate_ai_business(
             "1. 100% 必须是【海外自助付费的网页工具站（Web Tool）】！严禁推荐国内项目、严禁推荐线下小B代运营/外包服务、严禁推荐纯原生手机App或需要销售团队谈单的重型企业软件！\n"
             "2. 必须强锚定下面【实时抓回来的海外一手线索】——优先直接引用【Google 美国站实时联想词】里的真实长尾搜索词，或直接拆解【Product Hunt / Show HN】刚上线的高赞工具并给出 1 人可切分的细分工具站机会，并在正文中明确注明所依据的实时线索（如 'Google实测热词' 或 '参考PH/ShowHN新品xxx'），绝不脱离线索瞎编！\n"
             "3. 落地必须贴合 1 人独立开发：明确 1-2 周 MVP 技术栈（如 Next.js/Cloudflare + 具体模型API）、个人可直接接入的海外收款 MoR（如 Creem / LemonSqueezy / Paddle，免美司）、具体冷启动渠道与致命避坑点。\n"
-            "4. 极致精炼，严格 2 页说透，绝不凑废话，绝不出现省略号。"
+            "4. 按实际信息量弹性安排 **2–4 页（通常 3 页，最多不超过 5 页）**：装不下就自然拆页，把每个关键点讲清楚、绝不硬挤砍干货，但也绝不注水凑字数，绝不出现省略号。"
         ),
         user_prompt=(
             f"当前时间：{now.strftime('%Y年%m月%d日 %H:%M')}。\n"
@@ -121,43 +120,53 @@ def _curate_ai_business(
             f"【Product Hunt 今日新上线产品】：\n{ph_lines}\n\n"
             f"【Hacker News Show HN 近期高赞网页工具】：\n{hn_lines}\n\n"
             f"【海外独立开发与 AI 工具动态】：\n{gn_lines}\n\n"
-            "请结合上面的【实时 Google 英文搜索词】或【Product Hunt / Show HN 实时新品】，围绕本期品类精选 **1 个具体、细分、海外用户打开网页就愿意直接付费的 AI 工具站方向**，严格精炼为 **2 页** 选品与落地蓝图，返回 JSON：\n"
+            "请结合上面的【实时 Google 英文搜索词】或【Product Hunt / Show HN 实时新品】，围绕本期品类精选 **1 个具体、细分、海外用户打开网页就愿意直接付费的 AI 工具站方向**，"
+            "按内容量弹性组织为 **3 页（极简方向可 2 页，信息特别丰富可扩至 4 页，最多 5 页）** 选品与落地蓝图，确保每页呼吸感好、每段讲透不截断，返回 JSON：\n"
             "{\n"
             '  "has_new_topic": true,\n'
             '  "product_key": "简短唯一中文标识（如：银行流水PDF一键转Excel在线工具站）",\n'
             '  "category": "4字标签（如：视觉工具 / 文档工具 / 音视频站 / 职业工具 / 营销工具 / 开发工具 / 生活工具 / 标杆拆解）",\n'
             '  "title": "直白具体的工具站名/方向（严格 12-20 字，一看就懂是什么网站，无省略号）",\n'
             '  "short_title": "页眉短名（6-12字）",\n'
-            '  "sub_badge": "定价：$9.9积分包 · 线索：Google实词/PH · 1人2周（严格28字内，简短精准）",\n'
-            '  "lead_summary": "一句话讲透依据哪条海外实时线索、网站让老外输入什么得什么成品，以及为何打开网页就愿付费（严格 48-74 字，句号收尾）",\n'
+            '  "sub_badge": "定价：$9.9积分包 · 线索：Google实词/PH · 1人2周（严格32字内，简短精准）",\n'
+            '  "lead_summary": "一句话讲透依据哪条海外实时线索、网站让老外输入什么得什么成品，以及为何打开网页就愿付费（严格 48-76 字，句号收尾）",\n'
             '  "bullet_heading": "本周验证这个方向的 3 步动作",\n'
             '  "pages": [\n'
             "    {\n"
-            '      "section_title": "01 · 实时需求线索 & 老外为何直接付钱（6-16字）",\n'
+            '      "section_title": "01 · 实时需求线索 & 网站核心体验（6-16字）",\n'
             '      "paragraphs": [\n'
-            '        "第1段（68-96字）：明确点出本方向锚定的实时线索（直接引用上面抓到的真实Google英文搜索词，或参考PH/ShowHN具体新品做细分切口），说清用户打开网页上传/输入X、30秒拿到Y，为何不自己用ChatGPT。",\n'
-            '        "第2段（68-96字）：写明首页付费墙转化钩子（如免登录免费预览1次带水印/限页数，解锁高清或批量导出收费）与最合理的定价（按次积分/一次性Pass/轻订阅及大致毛利）。"\n'
+            '        "第1段（70-105字）：明确点出本方向锚定的实时线索（直接引用上面抓到的真实 Google 英文搜索词，或参考 PH/ShowHN 具体新品名称），说清哪类海外用户正在搜它、原有痛点有多烦。",\n'
+            '        "第2段（70-105字）：写清网站首页的 30 秒极简交互（用户打开网页上传/输入什么、拿到什么成品结果），并讲透为什么老外不自己去用 ChatGPT 而愿意用你这个单点网站。"\n'
             "      ],\n"
             '      "expert_box": null,\n'
             '      "bullets": []\n'
             "    },\n"
             "    {\n"
-            '      "section_title": "02 · 1人2周建站：技术栈、收款与获客（6-16字）",\n'
+            '      "section_title": "02 · 付费墙钩子、定价与竞品切口（6-16字）",\n'
             '      "paragraphs": [\n'
-            '        "1段实操干货（80-112字）：具体写清前端与AI接口栈（如Next.js/Cloudflare Pages + 具体模型API/开源库）、海外个人收款接入（Creem/LemonSqueezy/Paddle免美司），以及第一批精准海外流量怎么来（围绕上述真实英文长尾词做SEO落地页/AI工具导航站/Reddit板块/Product Hunt）。"\n'
+            '        "第1段（75-115字）：写明首页怎么设计免登录试用→付费转化钩子（如免费预览带水印/前2页结果，解锁高清/批量导出收费），给出具体定价阶梯（按次积分/一次性Pass/月费）与单次 AI API 成本毛利。",\n'
+            '        "第2段（75-115字）：分析当前排名前列的海外竞品贵在哪或难用在哪，指出 1 人小站怎么靠更细分场景、更好看模板或免注册极速出图实现错位突围。"\n'
+            "      ],\n"
+            '      "expert_box": null,\n'
+            '      "bullets": []\n'
+            "    },\n"
+            "    {\n"
+            '      "section_title": "03 · 1人2周建站：技术栈、收款与获客（6-16字）",\n'
+            '      "paragraphs": [\n'
+            '        "1段实操干货（80-120字）：具体写清前端与 AI 接口栈（如 Next.js/Cloudflare Pages + 具体模型API/开源库）、个人海外收款通道（Creem/LemonSqueezy/Paddle 免注册美司），以及前 500 精准海外访客从哪来（围绕上述英文词做长尾SEO页/AI导航站/Reddit具体板块/Product Hunt）。"\n'
             "      ],\n"
             '      "expert_box": {\n'
             '        "role": "选型避坑 · 致命死穴",\n'
-            '        "quote": "一针见血点出做这个工具站最容易踩的坑（如大词SEO卷不动/低频工具硬做月订阅导致高退订/算力成本倒挂/同质化）及破局写法（48-76字，句号收尾）"\n'
+            '        "quote": "一针见血点出做这个工具站最容易踩的坑（如大词SEO卷不动/低频工具硬做月订阅导致高退订/算力成本倒挂/同质化）及破局写法（50-78字，句号收尾）"\n'
             "      },\n"
             '      "bullets": [\n'
-            '        "查需求：写码前怎么用上述英文词查量与看竞品（22-36字）",\n'
-            '        "搭MVP：只做哪1个核心页+付费墙就上线（22-36字）",\n'
-            '        "测首单：去哪发帖/投目录拿前500精准访客（22-36字）"\n'
+            '        "查需求：写码前怎么用上述英文词查量与看竞品（22-38字）",\n'
+            '        "搭MVP：只做哪1个核心页+付费墙就上线（22-38字）",\n'
+            '        "测首单：去哪发帖/投目录拿前500精准访客（22-38字）"\n'
             "      ]\n"
             "    }\n"
             "  ],\n"
-            '  "closing_note": "一句帮你做方向判断的犀利结论（16-34字，句号收尾）"\n'
+            '  "closing_note": "一句帮你做方向判断的犀利结论（16-36字，句号收尾）"\n'
             "}"
         ),
     )

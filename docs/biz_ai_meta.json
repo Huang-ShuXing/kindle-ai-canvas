@@ -1,12 +1,13 @@
 {
-  "title": "银行流水与发票 PDF 转 Excel 在线工具站",
-  "short_title": "PDF转表格站",
-  "category": "文档工具",
-  "sub_badge": "定价：$9.9按次包 · 线索：Google实词 · 1人2周",
-  "updated_at": "2026-12-30 21:53",
+  "title": "播客与长视频自动生成社媒金句与短文的AI工具站",
+  "short_title": "播客社媒金句生成器",
+  "category": "音视频站",
+  "sub_badge": "定价：$19/月或$9/次 · 线索：Google热词 · 1人2周",
+  "updated_at": "2026-12-30 21:59",
   "pages": [
     "biz_1.png",
-    "biz_2.png"
+    "biz_2.png",
+    "biz_3.png"
   ],
   "history": [
     "AI游戏资产与超级代理SaaS",
@@ -60,7 +61,8 @@
     "外贸英文询盘自动跟进与精准报价单工具",
     "国内律所跨境合同AI审查与合规交付系统",
     "AI手绘草图转3D微缩模型效果图在线工具站",
-    "AI-PDF-Table-to-Excel-Instant-SaaS"
+    "AI-PDF-Table-to-Excel-Instant-SaaS",
+    "播客视频自动转短文短句工具"
   ],
-  "product_key": "AI-PDF-Table-to-Excel-Instant-SaaS"
+  "product_key": "播客视频自动转短文短句工具"
 }
