@@ -1,9 +1,9 @@
 {
-  "title": "ai-pose-gallery-zh：开源AI角色与动作参考库",
-  "short_title": "AI角色与动作库",
-  "category": "AI绘画工作台",
-  "sub_badge": "★13.3k(+2,195/周) · TypeScript · 本周飙升 · anhao/ai-pose-gallery-zh",
-  "updated_at": "2026-12-30 23:00",
+  "title": "Wet Pixels：像素游戏支持动态光影与AI智能体",
+  "short_title": "Wet Pixels 像素光影",
+  "category": "开源AI / Agent",
+  "sub_badge": "★1.6k · Python · 近10天新星 · DeadInternetStudios/wet-pixels",
+  "updated_at": "2026-12-31 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -59,7 +59,8 @@
     "opendatalab/MinerU",
     "sergebulaev/linkedin-skills",
     "andrew-babo/gflow4ai",
-    "anhao/ai-pose-gallery-zh"
+    "anhao/ai-pose-gallery-zh",
+    "DeadInternetStudios/wet-pixels"
   ],
-  "repo": "anhao/ai-pose-gallery-zh"
+  "repo": "DeadInternetStudios/wet-pixels"
 }
