@@ -1,9 +1,9 @@
 {
-  "title": "cinematic-scroll：让AI生成可随滚动播放的动态网页",
-  "short_title": "cinematic-scroll",
-  "category": "开源AI / 效率工具",
-  "sub_badge": "★603 · JavaScript · 近10天新星 · Motionsites-AI/cinematic-scroll",
-  "updated_at": "2026-12-31 10:01",
+  "title": "Trapman：专为AI攻击代理设计的无尽蜜罐迷宫",
+  "short_title": "Trapman蜜罐",
+  "category": "AI安全",
+  "sub_badge": "★943 · JavaScript · 近10天新星 · colombo-77/Trapman",
+  "updated_at": "2026-12-31 14:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -61,7 +61,8 @@
     "andrew-babo/gflow4ai",
     "anhao/ai-pose-gallery-zh",
     "DeadInternetStudios/wet-pixels",
-    "Motionsites-AI/cinematic-scroll"
+    "Motionsites-AI/cinematic-scroll",
+    "colombo-77/Trapman"
   ],
-  "repo": "Motionsites-AI/cinematic-scroll"
+  "repo": "colombo-77/Trapman"
 }
