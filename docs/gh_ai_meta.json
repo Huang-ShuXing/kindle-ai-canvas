@@ -1,9 +1,9 @@
 {
-  "title": "OpenDevin：开源的全功能AI软件工程终端代理",
-  "short_title": "OpenDevin",
-  "category": "开源Agent",
-  "sub_badge": "★584 · Rust · 近10天新星 · preciousd37/opendevin",
-  "updated_at": "2026-12-31 18:00",
+  "title": "dsh-Go：把多模态Agent装进口袋随时遥控电脑",
+  "short_title": "dsh-Go",
+  "category": "开源AI",
+  "sub_badge": "★86.9k(+15,456/周) · Dart · 本周飙升 · ccch1mneyyy/dsh-Go",
+  "updated_at": "2026-12-31 22:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -63,7 +63,8 @@
     "DeadInternetStudios/wet-pixels",
     "Motionsites-AI/cinematic-scroll",
     "colombo-77/Trapman",
-    "preciousd37/opendevin"
+    "preciousd37/opendevin",
+    "ccch1mneyyy/dsh-Go"
   ],
-  "repo": "preciousd37/opendevin"
+  "repo": "ccch1mneyyy/dsh-Go"
 }
