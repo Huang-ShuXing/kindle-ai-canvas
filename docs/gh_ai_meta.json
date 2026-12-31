@@ -1,9 +1,9 @@
 {
-  "title": "Wet Pixels：像素游戏支持动态光影与AI智能体",
-  "short_title": "Wet Pixels 像素光影",
-  "category": "开源AI / Agent",
-  "sub_badge": "★1.6k · Python · 近10天新星 · DeadInternetStudios/wet-pixels",
-  "updated_at": "2026-12-31 06:01",
+  "title": "cinematic-scroll：让AI生成可随滚动播放的动态网页",
+  "short_title": "cinematic-scroll",
+  "category": "开源AI / 效率工具",
+  "sub_badge": "★603 · JavaScript · 近10天新星 · Motionsites-AI/cinematic-scroll",
+  "updated_at": "2026-12-31 10:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -60,7 +60,8 @@
     "sergebulaev/linkedin-skills",
     "andrew-babo/gflow4ai",
     "anhao/ai-pose-gallery-zh",
-    "DeadInternetStudios/wet-pixels"
+    "DeadInternetStudios/wet-pixels",
+    "Motionsites-AI/cinematic-scroll"
   ],
-  "repo": "DeadInternetStudios/wet-pixels"
+  "repo": "Motionsites-AI/cinematic-scroll"
 }

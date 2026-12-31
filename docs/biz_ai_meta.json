@@ -1,9 +1,9 @@
 {
-  "title": "YouTube高点击缩略图与标题AI分析及AB测试工具站",
-  "short_title": "油管封面AB测试站",
-  "category": "营销工具",
-  "sub_badge": "定价：$12积分包 · 线索：Google实词 · 1人2周",
-  "updated_at": "2026-12-31 06:01",
+  "title": "海外前端截图转Tailwind代码在线生成器",
+  "short_title": "截图转前端代码站",
+  "category": "开发工具",
+  "sub_badge": "定价：$12积分包 · 线索：Google热词 · 1人2周",
+  "updated_at": "2026-12-31 10:01",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -63,7 +63,8 @@
     "AI手绘草图转3D微缩模型效果图在线工具站",
     "AI-PDF-Table-to-Excel-Instant-SaaS",
     "播客视频自动转短文短句工具",
-    "AI-YouTube-Thumbnail-Analyzer-AB-SaaS"
+    "AI-YouTube-Thumbnail-Analyzer-AB-SaaS",
+    "AI-Screenshot-to-Tailwind-Code-SaaS"
   ],
-  "product_key": "AI-YouTube-Thumbnail-Analyzer-AB-SaaS"
+  "product_key": "AI-Screenshot-to-Tailwind-Code-SaaS"
 }
