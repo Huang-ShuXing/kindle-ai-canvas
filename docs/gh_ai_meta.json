@@ -1,9 +1,9 @@
 {
-  "title": "Trapman：专为AI攻击代理设计的无尽蜜罐迷宫",
-  "short_title": "Trapman蜜罐",
-  "category": "AI安全",
-  "sub_badge": "★943 · JavaScript · 近10天新星 · colombo-77/Trapman",
-  "updated_at": "2026-12-31 14:01",
+  "title": "OpenDevin：开源的全功能AI软件工程终端代理",
+  "short_title": "OpenDevin",
+  "category": "开源Agent",
+  "sub_badge": "★584 · Rust · 近10天新星 · preciousd37/opendevin",
+  "updated_at": "2026-12-31 18:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -62,7 +62,8 @@
     "anhao/ai-pose-gallery-zh",
     "DeadInternetStudios/wet-pixels",
     "Motionsites-AI/cinematic-scroll",
-    "colombo-77/Trapman"
+    "colombo-77/Trapman",
+    "preciousd37/opendevin"
   ],
-  "repo": "colombo-77/Trapman"
+  "repo": "preciousd37/opendevin"
 }

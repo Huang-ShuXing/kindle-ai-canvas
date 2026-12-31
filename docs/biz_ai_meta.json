@@ -1,9 +1,9 @@
 {
-  "title": "拍冰箱食材生成一周减脂食谱与采购清单网页工具",
-  "short_title": "AI减脂食谱生成站",
-  "category": "生活工具",
-  "sub_badge": "定价：$9.9一次性买断 · 线索：Google实词 · 1人2周",
-  "updated_at": "2026-12-31 14:01",
+  "title": "海外求职者 AI 简历智能重写与长尾排版在线工具站",
+  "short_title": "AI简历精修工具",
+  "category": "职业工具",
+  "sub_badge": "定价：$9.9单次解锁 · 线索：Google实词 · 1人2周",
+  "updated_at": "2026-12-31 18:00",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -65,7 +65,8 @@
     "播客视频自动转短文短句工具",
     "AI-YouTube-Thumbnail-Analyzer-AB-SaaS",
     "AI-Screenshot-to-Tailwind-Code-SaaS",
-    "ai-meal-planner-grocery-list-generator"
+    "ai-meal-planner-grocery-list-generator",
+    "AI简历优化与排版在线工具站"
   ],
-  "product_key": "ai-meal-planner-grocery-list-generator"
+  "product_key": "AI简历优化与排版在线工具站"
 }
