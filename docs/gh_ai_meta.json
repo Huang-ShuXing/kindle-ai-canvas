@@ -1,9 +1,9 @@
 {
-  "title": "dsh-Go：把多模态Agent装进口袋随时遥控电脑",
-  "short_title": "dsh-Go",
-  "category": "开源AI",
-  "sub_badge": "★86.9k(+15,456/周) · Dart · 本周飙升 · ccch1mneyyy/dsh-Go",
-  "updated_at": "2026-12-31 22:01",
+  "title": "assemblium：纯汇编语言打造的极致现代网页与AI代理",
+  "short_title": "极简汇编浏览器",
+  "category": "开源AI / 浏览器",
+  "sub_badge": "★511 · Assembly · 近10天新星 · abedelez/assemblium",
+  "updated_at": "2027-01-01 06:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -64,7 +64,8 @@
     "Motionsites-AI/cinematic-scroll",
     "colombo-77/Trapman",
     "preciousd37/opendevin",
-    "ccch1mneyyy/dsh-Go"
+    "ccch1mneyyy/dsh-Go",
+    "abedelez/assemblium"
   ],
-  "repo": "ccch1mneyyy/dsh-Go"
+  "repo": "abedelez/assemblium"
 }
