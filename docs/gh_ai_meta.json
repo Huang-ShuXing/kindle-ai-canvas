@@ -1,9 +1,9 @@
 {
-  "title": "assemblium：纯汇编语言打造的极致现代网页与AI代理",
-  "short_title": "极简汇编浏览器",
-  "category": "开源AI / 浏览器",
-  "sub_badge": "★511 · Assembly · 近10天新星 · abedelez/assemblium",
-  "updated_at": "2027-01-01 06:01",
+  "title": "raea：用TypeScript控制本地GPU渲染视频游戏",
+  "short_title": "raea渲染引擎",
+  "category": "开源AI",
+  "sub_badge": "★9.6k(+2,488/周) · TypeScript · 本周飙升 · shinyobjectz/raea",
+  "updated_at": "2027-01-01 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -65,7 +65,8 @@
     "colombo-77/Trapman",
     "preciousd37/opendevin",
     "ccch1mneyyy/dsh-Go",
-    "abedelez/assemblium"
+    "abedelez/assemblium",
+    "shinyobjectz/raea"
   ],
-  "repo": "abedelez/assemblium"
+  "repo": "shinyobjectz/raea"
 }
