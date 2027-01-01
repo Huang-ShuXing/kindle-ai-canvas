@@ -1,9 +1,9 @@
 {
-  "title": "raea：用TypeScript控制本地GPU渲染视频游戏",
-  "short_title": "raea渲染引擎",
-  "category": "开源AI",
-  "sub_badge": "★9.6k(+2,488/周) · TypeScript · 本周飙升 · shinyobjectz/raea",
-  "updated_at": "2027-01-01 10:00",
+  "title": "voicedive：纯Swift极小体积开源语音控Mac",
+  "short_title": "voicedive",
+  "category": "语音Agent",
+  "sub_badge": "★335 · Swift · 近10天新星 · KinGao294/voicedive",
+  "updated_at": "2027-01-01 14:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -66,7 +66,8 @@
     "preciousd37/opendevin",
     "ccch1mneyyy/dsh-Go",
     "abedelez/assemblium",
-    "shinyobjectz/raea"
+    "shinyobjectz/raea",
+    "KinGao294/voicedive"
   ],
-  "repo": "shinyobjectz/raea"
+  "repo": "KinGao294/voicedive"
 }
