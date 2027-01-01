@@ -1,9 +1,9 @@
 {
-  "title": "VoxCPM2：免分词器多语言语音生成与声音克隆",
-  "short_title": "VoxCPM2语音",
+  "title": "deer-flow：字节跳动开源的长周期超级智能体",
+  "short_title": "字节DeerFlow",
   "category": "开源AI",
-  "sub_badge": "★47.2k(+2,554/周) · Python · 本周飙升 · OpenBMB/VoxCPM",
-  "updated_at": "2027-01-01 22:00",
+  "sub_badge": "★88.6k(+1,368/周) · Python · 本周飙升 · bytedance/deer-flow",
+  "updated_at": "2027-01-02 06:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -69,7 +69,8 @@
     "shinyobjectz/raea",
     "KinGao294/voicedive",
     "sunmodza/picgrep",
-    "OpenBMB/VoxCPM"
+    "OpenBMB/VoxCPM",
+    "bytedance/deer-flow"
   ],
-  "repo": "OpenBMB/VoxCPM"
+  "repo": "bytedance/deer-flow"
 }
