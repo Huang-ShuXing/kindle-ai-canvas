@@ -1,9 +1,9 @@
 {
-  "title": "voicedive：纯Swift极小体积开源语音控Mac",
-  "short_title": "voicedive",
-  "category": "语音Agent",
-  "sub_badge": "★335 · Swift · 近10天新星 · KinGao294/voicedive",
-  "updated_at": "2027-01-01 14:00",
+  "title": "picgrep：终端里用多模态AI直接搜索本地图片的利器",
+  "short_title": "picgrep",
+  "category": "效率工具",
+  "sub_badge": "★342 · Rust · 近10天新星 · sunmodza/picgrep",
+  "updated_at": "2027-01-01 18:01",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -67,7 +67,8 @@
     "ccch1mneyyy/dsh-Go",
     "abedelez/assemblium",
     "shinyobjectz/raea",
-    "KinGao294/voicedive"
+    "KinGao294/voicedive",
+    "sunmodza/picgrep"
   ],
-  "repo": "KinGao294/voicedive"
+  "repo": "sunmodza/picgrep"
 }

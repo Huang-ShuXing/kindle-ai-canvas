@@ -1,9 +1,9 @@
 {
-  "title": "海外PDF收据发票一键转Excel工具站",
-  "short_title": "收据PDF转Excel",
-  "category": "文档工具",
+  "title": "海外AI短视频外语字幕一键生成器",
+  "short_title": "AI字幕生成站",
+  "category": "音视频站",
   "sub_badge": "定价：$9.9积分包 · 线索：Google实词 · 1人2周",
-  "updated_at": "2027-01-01 14:00",
+  "updated_at": "2027-01-01 18:01",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -70,7 +70,8 @@
     "AI逝去亲人照片生成与情绪重现在线工具站",
     "AI无浏览器HTML转视频工具站",
     "AI去世亲人照片生成与重现视觉工具站",
-    "AI PDF收据转表格在线工具站"
+    "AI PDF收据转表格在线工具站",
+    "AI短视频精准多语种字幕与翻译生成器"
   ],
-  "product_key": "AI PDF收据转表格在线工具站"
+  "product_key": "AI短视频精准多语种字幕与翻译生成器"
 }
