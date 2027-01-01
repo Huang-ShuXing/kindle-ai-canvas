@@ -1,9 +1,9 @@
 {
-  "title": "picgrep：终端里用多模态AI直接搜索本地图片的利器",
-  "short_title": "picgrep",
-  "category": "效率工具",
-  "sub_badge": "★342 · Rust · 近10天新星 · sunmodza/picgrep",
-  "updated_at": "2027-01-01 18:01",
+  "title": "VoxCPM2：免分词器多语言语音生成与声音克隆",
+  "short_title": "VoxCPM2语音",
+  "category": "开源AI",
+  "sub_badge": "★47.2k(+2,554/周) · Python · 本周飙升 · OpenBMB/VoxCPM",
+  "updated_at": "2027-01-01 22:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -68,7 +68,8 @@
     "abedelez/assemblium",
     "shinyobjectz/raea",
     "KinGao294/voicedive",
-    "sunmodza/picgrep"
+    "sunmodza/picgrep",
+    "OpenBMB/VoxCPM"
   ],
-  "repo": "sunmodza/picgrep"
+  "repo": "OpenBMB/VoxCPM"
 }
