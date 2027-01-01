@@ -1,7 +1,7 @@
 {
   "quote_date": "12.31",
-  "market_status": "01.01 10:00 盘中",
+  "market_status": "01.01 11:00 盘中",
   "is_closed": false,
-  "updated_at": "2027-01-01 10:00",
+  "updated_at": "2027-01-01 11:00",
   "sh_price": 3610.97
 }
