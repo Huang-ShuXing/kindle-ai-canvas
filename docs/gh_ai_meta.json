@@ -1,9 +1,9 @@
 {
-  "title": "spool：用Python定义、用Rust运行的AI智能体集群中",
-  "short_title": "Spool智能体中间件",
+  "title": "AnviLLM：端侧免服务器运行大模型的轻量聊天应用",
+  "short_title": "AnviLLM 端侧大模型",
   "category": "大模型",
-  "sub_badge": "★343 · Python · 近10天新星 · matt-quant-heads-io/spool",
-  "updated_at": "2027-01-02 10:00",
+  "sub_badge": "★320 · Rust · 近10天新星 · r00tw00t/AnviLLM",
+  "updated_at": "2027-01-02 14:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -71,7 +71,8 @@
     "sunmodza/picgrep",
     "OpenBMB/VoxCPM",
     "bytedance/deer-flow",
-    "matt-quant-heads-io/spool"
+    "matt-quant-heads-io/spool",
+    "r00tw00t/AnviLLM"
   ],
-  "repo": "matt-quant-heads-io/spool"
+  "repo": "r00tw00t/AnviLLM"
 }
