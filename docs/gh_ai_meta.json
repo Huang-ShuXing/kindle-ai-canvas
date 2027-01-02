@@ -1,9 +1,9 @@
 {
-  "title": "deepseek-jailbreak-proxy：开源DeepSeek越狱代理",
-  "short_title": "DeepSeek代理",
-  "category": "大模型",
-  "sub_badge": "★539 · Python · 近10天新星 · wellmade-play/deepseek-jailbreak-proxy",
-  "updated_at": "2027-01-02 18:00",
+  "title": "crayon-humans：浏览器端3D角色与动画生成器",
+  "short_title": "crayon-humans",
+  "category": "开源AI",
+  "sub_badge": "★364 · JavaScript · 近10天新星 · hyp3rclaw/crayon-humans",
+  "updated_at": "2027-01-02 22:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -73,7 +73,8 @@
     "bytedance/deer-flow",
     "matt-quant-heads-io/spool",
     "r00tw00t/AnviLLM",
-    "wellmade-play/deepseek-jailbreak-proxy"
+    "wellmade-play/deepseek-jailbreak-proxy",
+    "hyp3rclaw/crayon-humans"
   ],
-  "repo": "wellmade-play/deepseek-jailbreak-proxy"
+  "repo": "hyp3rclaw/crayon-humans"
 }
