@@ -1,9 +1,9 @@
 {
-  "title": "deer-flow：字节跳动开源的长周期超级智能体",
-  "short_title": "字节DeerFlow",
-  "category": "开源AI",
-  "sub_badge": "★88.6k(+1,368/周) · Python · 本周飙升 · bytedance/deer-flow",
-  "updated_at": "2027-01-02 06:00",
+  "title": "spool：用Python定义、用Rust运行的AI智能体集群中",
+  "short_title": "Spool智能体中间件",
+  "category": "大模型",
+  "sub_badge": "★343 · Python · 近10天新星 · matt-quant-heads-io/spool",
+  "updated_at": "2027-01-02 10:00",
   "pages": [
     "gh_1.png",
     "gh_2.png"
@@ -70,7 +70,8 @@
     "KinGao294/voicedive",
     "sunmodza/picgrep",
     "OpenBMB/VoxCPM",
-    "bytedance/deer-flow"
+    "bytedance/deer-flow",
+    "matt-quant-heads-io/spool"
   ],
-  "repo": "bytedance/deer-flow"
+  "repo": "matt-quant-heads-io/spool"
 }

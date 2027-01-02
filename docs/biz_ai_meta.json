@@ -1,9 +1,9 @@
 {
-  "title": "图片转可缩放精美SVG代码在线转换工具站",
-  "short_title": "图片转SVG工具",
-  "category": "开发工具",
-  "sub_badge": "定价：$9.9积分包 · 线索：Google实词 · 1人2周",
-  "updated_at": "2027-01-02 06:00",
+  "title": "PDF转AI学习闪卡与Quizlet工具站",
+  "short_title": "AI闪卡生成器",
+  "category": "学习工具",
+  "sub_badge": "定价：$9/月订阅 · 线索：Google实词 · 1人2周",
+  "updated_at": "2027-01-02 10:00",
   "pages": [
     "biz_1.png",
     "biz_2.png",
@@ -73,7 +73,8 @@
     "AI PDF收据转表格在线工具站",
     "AI短视频精准多语种字幕与翻译生成器",
     "美国地产经纪AI房源文案与图纸精修站",
-    "ai-svg-generator-from-image-saas"
+    "ai-svg-generator-from-image-saas",
+    "PDF制卡片AI闪卡在线工具站"
   ],
-  "product_key": "ai-svg-generator-from-image-saas"
+  "product_key": "PDF制卡片AI闪卡在线工具站"
 }
